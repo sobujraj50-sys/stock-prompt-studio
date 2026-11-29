@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Prompt Studio</title>
+<meta name="theme-color" content="#4fb3e8">
+<meta name="description" content="Adobe Stock-এর জন্য AI প্রম্পট, টাইটেল ও কিওয়ার্ড তৈরির অ্যাপ">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prompt Studio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm and exact, for a stock contributor making daily batches
+   IDEA a studio shot list: each prompt is one numbered shot card with its tags
+   PICTURE the live shot list itself, beside the control panel
+   COLOUR white ground, sky band #4fb3e8, ink #10223a, orange #ff7a1a for text-on shots; night #0b1726
+   TYPE Outfit 600 for heads, Hind Siliguri for Bengali UI, Inter for English prompts
+   LAYOUT laptop: sky band title, then controls 360px left (sticky) and shot list right; phone: title, controls, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6f0f9);--muted:light-dark(#4a5d73,#9db3c8);--sky:light-dark(#4fb3e8,#14476e);--panel:light-dark(#f1f7fc,#10233b);--line:light-dark(#cfe1ee,#25425f);--or:#ff7a1a;--card:light-dark(#ffffff,#0f1f34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri","Inter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Outfit","Hind Siliguri",sans-serif;font-weight:600;margin:0;line-height:1.1;letter-spacing:-.01em}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+.top{background:var(--sky);color:light-dark(#10223a,#f2f8fd)}
+.top .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:20px 40px;align-items:end}
+.top h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+.top p{margin:8px 0 0;font-size:17px;max-width:56ch}
+.rules-mini{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:460px}
+.rules-mini span{background:light-dark(#ffffffcc,#0b1726aa);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.app{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:360px minmax(0,1fr);gap:32px;padding:28px max(5vw,16px) 60px}
+.ctl{align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+@media(min-width:901px){.ctl{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.ctl h2{font-size:17px;margin:18px 0 10px}
+.ctl h2:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
+.chip:hover{border-color:var(--sky)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.7;margin-left:4px}
+.topics .chip{font-family:"Inter",sans-serif;font-size:14px;min-height:36px;padding:5px 12px}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts label{font-size:14px;color:var(--muted);display:grid;gap:4px}
+.go{margin-top:18px;width:100%;font:600 18px "Hind Siliguri",sans-serif;background:var(--or);color:#10223a;border:0;border-radius:12px;min-height:52px;cursor:pointer}
+.go:hover{filter:brightness(1.05)}
+.go:active{transform:translateY(1px)}
+.sel{margin-top:10px;font-size:15px;color:var(--muted)}
+.sel b{color:var(--ink);font-family:"Inter",sans-serif}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+details li{margin:4px 0}
+.hist{display:flex;flex-wrap:wrap;gap:6px}
+.hist .chip{font-size:13px;min-height:32px;padding:3px 10px;font-family:"Inter",sans-serif}
+.res-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.res-head h2{font-size:clamp(28px,4vw,40px);font-family:"Outfit","Inter",sans-serif}
+.res-head p{margin:6px 0 0;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:500 15px "Hind Siliguri",sans-serif;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:36px;font-size:14px;padding:4px 12px;border-color:var(--line)}
+.btn.ok{border-color:#1f9d5a;color:#1f9d5a}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:20px 0}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.box .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-weight:600}
+.box p{margin:0;font:14px/1.55 "Inter",sans-serif;color:var(--muted);overflow-wrap:anywhere}
+.list{display:grid;gap:14px;counter-reset:n}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;animation:in .35s ease both}
+.num{font:600 28px/1 "Outfit",sans-serif;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tag.t{background:var(--or);color:#10223a;border-color:var(--or);font-weight:600}
+.tag.nt{background:transparent;border-style:dashed}
+.pr{font:15px/1.6 "Inter",sans-serif;margin:0;overflow-wrap:anywhere}
+.ttl{margin:10px 0 0;font:14px/1.5 "Inter",sans-serif;color:var(--muted)}
+.ttl b{font-family:"Hind Siliguri",sans-serif;color:var(--ink);font-weight:600}
+.cardacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dot.good{background:#1f9d5a}.dot.ok{background:#e88a1a}.dot.avoid{background:#d33b3b}
+.lv{font-size:13px;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.lv.good{background:#d4f2e1;color:#0d5c32}.lv.ok{background:#ffe6cc;color:#8a3d00}.lv.avoid{background:#ffd9d9;color:#8f1b1b}
+.topics{max-height:260px;overflow:auto;padding:2px}
+body:not(.m-icon) .iconly{display:none!important}
+body.m-holo .txtopt{display:none!important}
+.cats .chip{font-size:14px;min-height:36px;padding:5px 12px}
+.more{font-size:13px;color:var(--muted);margin-top:6px}
+.pwa{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:15px;box-shadow:0 6px 24px #0004;z-index:9;max-width:calc(100vw - 32px)}
+.pwa[hidden]{display:none}
+.pwa button{font:600 14px "Hind Siliguri",sans-serif;border:0;border-radius:8px;padding:8px 12px;min-height:40px;background:var(--or);color:#10223a;cursor:pointer}
+.pwa .x{background:transparent;color:var(--bg);padding:8px}
+.offl{display:inline-block;font-size:13px;border-radius:999px;padding:2px 10px;margin-top:10px;background:light-dark(#ffffffcc,#0b1726aa)}
+</style>
+</head>
+<body class="m-holo">
+<header class="band top">
+  <div class="in">
+    <div>
+      <h1>Stock Prompt Studio</h1>
+      <p>Adobe Stock sitemap-এর আর আমার যোগ করা AI-বান্ধব ক্যাটাগরি মিলিয়ে মোট 67টা ক্যাটাগরি, 1290টা টপিক। টপিক বাছুন, আপনার নিয়ম মেনে বিস্তারিত প্রম্পট তৈরি হবে।</p>
+      <span class="offl" id="offl" hidden></span>
+    </div>
+    <div class="rules-mini" aria-label="সব প্রম্পটে যুক্ত নিয়ম">
+      <span>মুখ দেখা যাবে না</span><span>ল্যাপটপে লোগো নেই</span><span>ফোন শুধু সামনে থেকে</span><span>পরিষ্কার লাইন ও আইকন</span><span>৮০% প্রম্পটে টপিকের নাম</span>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="ctl">
+    <h2>কী বানাবেন</h2>
+    <div class="chips" id="modes"><button class="chip" data-m="holo">হলোগ্রাম ছবি</button><button class="chip" data-m="icon">আইকন সেট</button><button class="chip" data-m="gen">সাধারণ ছবি ও ইলাস্ট্রেশন</button></div>
+    <h2>বিভাগ</h2>
+    <select id="sec"></select>
+    <h2>ক্যাটাগরি</h2>
+    <div class="chips cats" id="cats"></div>
+    <h2>টপিক</h2>
+    <input id="q" type="text" placeholder="সব টপিকে খুঁজুন বা নিজের টপিক লিখুন" autocomplete="off">
+    <div class="chips topics" id="topics" style="margin-top:10px"></div>
+    <div class="sel" id="sel"></div>
+    <h2>সেটিংস</h2>
+    <div class="opts">
+      <label>সংখ্যা<select id="n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+      <label>AI টুল<select id="tool"><option value="mj">Midjourney</option><option value="ff">Firefly</option><option value="gen">ChatGPT / Gemini</option><option value="leo">Leonardo</option></select></label>
+      <label>সাইজ<select id="ar"><option>16:9</option><option>3:2</option><option>4:3</option><option>1:1</option><option>9:16</option></select></label>
+    </div>
+    <div class="opts" style="margin-top:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <label class="iconly">সেট সাইজ<select id="lay"><option value="mix">মিশ্র</option><option value="1">১টা আইকন</option><option value="9">৯টা (3×3)</option><option value="16">১৬টা (4×4)</option><option value="25">২৫টা (5×5)</option></select></label>
+      <label class="txtopt">টপিকের নাম<select id="itxt"><option value="0">লেখা ছাড়া</option><option value="1">৮০% লেখাসহ</option></select></label>
+    </div>
+    <button class="go" id="go">10টা প্রম্পট বানাও</button>
+    <details>
+      <summary>আপনার নিয়মগুলো (সব প্রম্পটে স্বয়ংক্রিয়ভাবে যুক্ত)</summary>
+      <ul>
+        <li>মানুষ থাকতে পারে, হাত-পা ও শরীর দেখা যাবে, কিন্তু মুখ কখনো দেখা যাবে না</li>
+        <li>ল্যাপটপ বা ডেস্কটপে কোনো লোগো বা ব্র্যান্ডের নাম থাকবে না</li>
+        <li>মোবাইল ফোন শুধু সামনের দিক থেকে দেখা যাবে</li>
+        <li>হলোগ্রাম, আইকন আর ইলাস্ট্রেশনের লাইন পরিষ্কার ও নিখুঁত হবে</li>
+        <li>হলোগ্রাম মোডে স্টাইল বদলাবে: ভাসছে বা ছুঁয়ে দেখছে, পুরুষ বা নারী, দাঁড়িয়ে বা বসে</li>
+        <li>হলোগ্রাম মোডে ৮০% প্রম্পটে টপিকের নাম থাকবে; আইকন ও সাধারণ মোডে চাইলে চালু করবেন</li>
+      </ul>
+    </details>
+    <details>
+      <summary>রঙের অর্থ</summary>
+      <ul>
+        <li><span class="dot good"></span>AI দিয়ে সহজ, রিজেক্ট কম</li>
+        <li><span class="dot ok"></span>সাবধানে করুন: মুখ, লোগো, অ্যানাটমি খেয়াল রাখুন</li>
+        <li><span class="dot avoid"></span>AI দিয়ে এড়িয়ে চলুন: পতাকা ও মানচিত্রে নির্ভুল তথ্য লাগে</li>
+      </ul>
+    </details>
+    <details>
+      <summary>সাম্প্রতিক টপিক</summary>
+      <div class="hist" id="hist" style="margin-top:8px"></div>
+    </details>
+  </aside>
+
+  <section>
+    <div class="res-head">
+      <div>
+        <h2 id="rt">SEO</h2>
+        <p id="rs"></p>
+      </div>
+      <div class="acts">
+        <button class="btn solid" id="copyAll">সব কপি করুন</button>
+        <button class="btn" id="again">নতুন ভ্যারিয়েশন</button>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="box"><div class="hd">Adobe Stock কিওয়ার্ড <button class="btn sm" data-copy="kw">কপি</button></div><p id="kw"></p></div>
+      <div class="box"><div class="hd">Negative prompt <button class="btn sm" data-copy="neg">কপি</button></div><p id="neg"></p></div>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="note" id="note"></p>
+  </section>
+</main>
+
+<script>
+{
+const TAX=[{"id":"ai","bn":"AI কনসেপ্ট (হলোগ্রাম)","en":"AI concept topics","src":"own","cats":[{"n":"Technology & AI","bn":"টেকনোলজি ও AI","lv":"good","kind":"tech","mode":"holo","items":["AI","AI Search","Generative AI","Machine Learning","Cloud Computing","Data Analysis","Big Data","Internet of Things","Blockchain","Metaverse","Automation","5G Network","Software Development"],"ic":{"AI":"AI chip, neural network brain, chat bubble, spark symbol, circuit lines","AI Search":"search bar, magnifying glass with spark symbol, answer cards, AI chip","Generative AI":"image frame, chat bubble, magic wand, spark symbol","Machine Learning":"neural network nodes, gear, data flow, growth graph","Cloud Computing":"cloud, server stack, upload arrow, download arrow, connected devices","Data Analysis":"bar chart, pie chart, line graph, magnifying glass","Big Data":"database, binary code, network nodes, analytics dashboard","Internet of Things":"smart home, wifi signal, sensor, smartwatch, connected network","Blockchain":"chain link, connected cubes, shield, digital ledger","Metaverse":"VR headset, 3D avatar outline, portal ring, globe","Automation":"robot arm, gears, workflow arrows, checkmark","5G Network":"signal tower, wave rings, speedometer, globe","Software Development":"code brackets, app window, bug, gear"},"kw":["artificial intelligence","innovation","computer","software"]},{"n":"Cyber Security","bn":"সাইবার সিকিউরিটি","lv":"good","kind":"tech","mode":"holo","items":["Cyber Security","Data Security","Data Protection","Password Security","Two-Factor Authentication","Privacy","Cloud Security","VPN","Identity Verification"],"ic":{"Cyber Security":"shield with padlock, fingerprint, warning triangle, key","Data Security":"padlock, database with shield, encrypted file, key","Data Protection":"shield over document, user profile, checkmark, padlock","Password Security":"password field with dots, key, padlock, shield","Two-Factor Authentication":"verification code dialog, fingerprint, checkmark, padlock","Privacy":"eye with slash, shield, padlock, user profile","Cloud Security":"cloud with padlock, shield, server, key","VPN":"globe, secure tunnel, padlock, location pin","Identity Verification":"ID card, fingerprint, checkmark, user profile"},"kw":["security","cybersecurity","protection","privacy","lock"]},{"n":"Digital Marketing","bn":"ডিজিটাল মার্কেটিং","lv":"good","kind":"tech","mode":"holo","items":["SEO","Digital Marketing","Social Media Marketing","Email Marketing","Content Marketing","Influencer Marketing","Affiliate Marketing","Online Advertising","Branding","Customer Engagement"],"ic":{"SEO":"magnifying glass, ranking bar chart, upward arrow, globe, link chain","Digital Marketing":"megaphone, target, growth chart, heart and comment icons","Social Media Marketing":"heart, comment bubble, share arrow, user profile, notification bell","Email Marketing":"envelope, inbox, send arrow, notification bell","Content Marketing":"document, pencil, video play button, image frame","Influencer Marketing":"star, user profile, heart, megaphone","Affiliate Marketing":"link chain, dollar coin, network nodes, handshake","Online Advertising":"ad banner frame, click cursor, target, growth chart","Branding":"diamond, star badge, color palette, target","Customer Engagement":"heart, chat bubble, star rating, user profile"},"kw":["marketing","advertising","strategy","growth","social media"]},{"n":"Business & Finance","bn":"বিজনেস ও ফাইন্যান্স","lv":"good","kind":"tech","mode":"holo","items":["Business Strategy","Project Management","Teamwork","Startup","Leadership","Business Growth","Investment","Stock Market","Cryptocurrency","Fintech","Online Banking","Accounting","Insurance","CRM","Recruitment","KPI"],"ic":{"Business Strategy":"chess piece, target, roadmap arrow, growth chart","Project Management":"gantt chart, calendar, checklist, team icons","Teamwork":"connected people icons, puzzle pieces, handshake, gear","Startup":"rocket, light bulb, growth chart, target","Leadership":"star, upward arrow, people icons, flag","Business Growth":"rising bar chart, upward arrow, dollar coin, target","Investment":"rising candlestick chart, coin stack, percentage sign, piggy bank","Stock Market":"candlestick chart, line graph, percentage sign, globe","Cryptocurrency":"generic crypto coin, blockchain cubes, wallet, rising chart","Fintech":"credit card, mobile wallet, coin, shield","Online Banking":"bank building, credit card, coin, padlock","Accounting":"calculator, invoice document, pie chart, coin","Insurance":"umbrella, shield, house, car, heart","CRM":"user profiles, database, chat bubble, sales funnel","Recruitment":"resume document, magnifying glass over people, checkmark, handshake","KPI":"gauge meter, target, bar chart, checkmark"},"kw":["business","finance","success","management","corporate"]},{"n":"Online Shopping","bn":"অনলাইন শপিং","lv":"good","kind":"tech","mode":"holo","items":["Online Shopping","E-commerce","Online Payment","Black Friday","Cyber Monday","Delivery Tracking","Customer Service","Digital Wallet"],"ic":{"Online Shopping":"shopping cart, shopping bag, credit card, delivery box","E-commerce":"online store, shopping cart, payment card, delivery truck","Online Payment":"credit card, contactless wave, checkmark, padlock","Black Friday":"shopping bag, discount tag, percentage sign, gift box","Cyber Monday":"shopping cart, discount tag, browser window, percentage sign","Delivery Tracking":"delivery box, location pin, route line, truck","Customer Service":"headset, chat bubble, star rating, question mark","Digital Wallet":"wallet, coin, credit card, contactless wave"},"kw":["shopping","ecommerce","retail","sale","customer","payment"]},{"n":"Education & Career","bn":"শিক্ষা ও ক্যারিয়ার","lv":"good","kind":"tech","mode":"holo","items":["E-learning","Online Course","Webinar","Skill Development","Career Growth","Coding"],"ic":{"E-learning":"graduation cap, book, video play button, certificate","Online Course":"video lesson window, book, checklist, certificate","Webinar":"video window, microphone, calendar, chat bubble","Skill Development":"light bulb, gear, upward arrow, star badge","Career Growth":"stairs with arrow, briefcase, star, target","Coding":"code brackets, terminal window, gear, bug"},"kw":["education","learning","online","study","knowledge"]},{"n":"Healthcare","bn":"হেলথকেয়ার","lv":"good","kind":"tech","mode":"holo","items":["Digital Health","Telemedicine","Medical Research","Health Insurance","Mental Health","Fitness Tracking"],"ic":{"Digital Health":"heartbeat line, heart, medical cross, smartwatch","Telemedicine":"video call window, stethoscope, medical cross, chat bubble","Medical Research":"DNA helix, microscope, molecule, chart","Health Insurance":"shield with medical cross, heart, umbrella, document","Mental Health":"brain, heart, lotus, calm wave line","Fitness Tracking":"heartbeat line, running figure icon, stopwatch, flame"},"kw":["healthcare","medical","health","wellness","medicine"]},{"n":"Lifestyle & Green Tech","bn":"লাইফস্টাইল ও গ্রিন টেক","lv":"good","kind":"tech","mode":"holo","items":["Smart Home","Remote Work","Travel Booking","Smart City","Renewable Energy","Sustainability","ESG"],"ic":{"Smart Home":"house, light bulb, thermostat, wifi signal, padlock","Remote Work":"house, laptop window, video call window, clock","Travel Booking":"airplane, location pin, calendar, suitcase","Smart City":"city buildings outline, wifi signal, traffic light, network nodes","Renewable Energy":"solar panel, wind turbine, leaf, battery","Sustainability":"leaf, recycle arrows, globe, water drop","ESG":"leaf, people icons, balance scale, globe"},"kw":["lifestyle","smart","eco","environment","future"]}]},{"id":"photo","bn":"স্টক ফটো","en":"Stock photos","src":"sitemap","cats":[{"n":"Discover Stock categories & themes","bn":"মূল থিম তালিকা","lv":"good","kind":"scene","mode":"gen","items":["Animals","Architecture","Backgrounds","Business","Clipart","Drawings","Education","Family","Flags","Food","Frames","Holidays","Icons","Logos","Maps","Mockups","Nature","Patterns","People","Plants & Flowers","PNGs","Signs","Silhouettes","Skylines","Sports","Technology","Textures","Travel","Wallpaper"]},{"n":"Technology","bn":"AI কাজের জন্য সবচেয়ে ভালো","lv":"good","kind":"tech","mode":"holo","items":["Technology","AI","Artificial Intelligence","Cloud computing","Computer","CPU","Graphic cards","Information Technology","iPhone","IT support","Laptop","Magnifying glass","Metaverse","Robot","SaaS","Science","Smartphone","Video game","Virtual reality"]},{"n":"Business","bn":"কনসেপ্ট ইমেজের জন্য দারুণ","lv":"good","kind":"scene","mode":"holo","items":["Business","Business woman","Businessman","Business card background","Business card","Inflation","Recession","Credit card","Professional woman","Professional man","Business meeting","Business plan","Insurance","Accounting","Marketing","Work from home","Digital marketing"]},{"n":"Background","bn":"সবচেয়ে সহজ, বেশি চাহিদা","lv":"good","kind":"bg","mode":"gen","items":["Backgrounds","Aesthetic","Birthday banner","Black","Blue","Cool","Cute","Desktop","Fairy lights","Fall","Fire","Football","Glitter","Gold","Grass","Light","Photoshop","Pink","Red","Summer","Texture","Tie dye","Transparent","Virtual","Watercolor","Wedding","White","Wood","Zoom"]},{"n":"Border Design","bn":"ফ্রেম ও বর্ডার ডিজাইন","lv":"good","kind":"frame","mode":"gen","items":["Border design","Atari","Background border design","Black and white","Black","Book","Border background","Border clipart","Border frame","Butterfly","Card","Certificate","Colorful","Corner","Eucalyptus","Floral","Flower","Frame","Gold background","Gold","Gold border png","Heart","Lace","Leaf","Page","Simple"]},{"n":"Clipart","bn":"ক্লিপআর্ট ও কার্টুন","lv":"good","kind":"illus","mode":"gen","items":["Clipart","Apple","Baseball","Basketball","Bee","Book","Butterfly","Car","Cat","Dinosaur","Dog","Fall","Fire","Fish","Flower","Football","Happy birthday","Heart","Snowflake","Snowman","Star","Sun","Turkey","Wedding"]},{"n":"Icons","bn":"আইকন সেট","lv":"good","kind":"illus","mode":"icon","items":["Icons","App icon","Camera icon","Computer icon","Email icon","Music icon","Person icon","Phone icon","Social media icons","User icon"]},{"n":"Nature and Landscape","bn":"প্রকৃতি ও ঋতু","lv":"good","kind":"nature","mode":"gen","items":["Nature","Autumn","Beach","Desert","Fall","Farm","Flower drawing","Flower","Foliage","Forest","Garden","Lake","Mountains","Ocean","Snow","Spring","Summer","Sunset","Water","Waterfalls","Winter"]},{"n":"Food","bn":"খাবার","lv":"good","kind":"food","mode":"gen","items":["Food","American","Asian","Baking","Bakery","Barbecue","Breakfast","Cafeteria","Canned food","Cheeseburger","Chinese","Cocktail","Coffee","Drinks","Fast food","Food allergy","Food pantry","Food trucks","Healthy","Ice cream","Indian","Italian","Junk food","Mexican","Organic","Pizza","Restaurant","Soft drink","Sushi","Thai"]},{"n":"Animals and Wildlife","bn":"প্রাণী","lv":"good","kind":"animal","mode":"gen","items":["Animal","Bald eagle","Bear","Bird","Cat","Cow","Dinosaur","Dog","Duck","Farm animal","Fish","Goldfish","Goose","Horse","Horseback riding","Lion","Pet","Rabbit","Reindeer","Reptile","Shark","Tiger","Unicorn","Zoo animal"]},{"n":"Celebration","bn":"উৎসব ও অনুষ্ঠান","lv":"good","kind":"holiday","mode":"gen","items":["Celebration","Anniversary","Bachelor party","Bachelorette party","Birthday","Congratulations","Engagement","Graduation","Job promotion","Marriage","New job","Prom","Retirement"]},{"n":"Careers and Education","bn":"পেশা ও শিক্ষা (মুখ ছাড়া)","lv":"ok","kind":"scene","mode":"gen","items":["Education","Architect","Bartender","Class of 2024 banner","Class of 2024 clipart","Class of 2024 logo","Classroom","Engineer","Farmer","Firefighter","Graduation cap clipart","Graduation drawing","Graduation photos","Handyman","Lawyer","Mechanic","Personal trainer","Plumber","Police officer","Professor","Retail","Startup","Student","Teacher","Truck driver","University","Veterinarian"]},{"n":"People and lifestyle","bn":"মানুষ (মুখ ছাড়া রাখুন)","lv":"ok","kind":"scene","mode":"gen","items":["People","Family","Group","Mother","Father","Crowd of people","Homelessness"]},{"n":"Medical","bn":"অ্যানাটমি নির্ভুল রাখতে হবে","lv":"ok","kind":"scene","mode":"gen","items":["Medical","Dentist","Doctor's office","Doctor","Hospital","Human body","Medical equipment","Medicine","Nurse","Pharmacy","Physical therapy","Surgery"]},{"n":"Sports","bn":"লোগো/জার্সি এড়িয়ে চলুন","lv":"ok","kind":"scene","mode":"gen","items":["Sports","Backpacking","Baseball","Basketball","Boxing","Camping","Figure skating","Fishing","Football","Golf","Gymnastics","Hiking","Hockey","Hunting","Karate","Racing","Rock climbing","Rugby","Soccer","Softball","Surfing","Tennis","Track and field","Volleyball","Weightlifting","Yoga"]},{"n":"Mockups","bn":"ব্র্যান্ড ছাড়া মকআপ","lv":"ok","kind":"mockup","mode":"gen","items":["Mockups","Logo mockup"]}]},{"id":"hol","bn":"হলিডে ও সিজনাল","en":"Holiday","src":"sitemap","cats":[{"n":"Christmas","bn":"ক্রিসমাস (২৫ ডিসেম্বর)","lv":"good","kind":"holiday","mode":"gen","items":["Christmas photos","Animated Christmas tree","Christmas background","Christmas banner","Christmas bells","Christmas border","Christmas doodles","Christmas drawing","Christmas greetings","Christmas icons","Christmas images","Christmas lights","Christmas lights png","Christmas reindeer","Christmas socks drawing","Christmas star","Christmas tree background","Christmas tree cartoon","Christmas tree clipart","Christmas tree drawing","Christmas tree images","Christmas tree png","Christmas vector","Christmas wallpaper","Merry Christmas background","Merry Christmas drawing","Red Christmas background","Santa hat clipart","Santa hat png"]},{"n":"Halloween","bn":"হ্যালোইন (৩১ অক্টোবর)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Halloween","Halloween background","Halloween candy","Halloween clipart","Halloween drawings","Halloween ghost","Halloween png","Halloween pumpkin","Halloween vector","Halloween wallpaper","Pumpkin background","Pumpkin border","Pumpkin cartoon","Pumpkin carving","Pumpkin drawing","Pumpkin flower","Pumpkin png","Pumpkin vector"]},{"n":"Thanksgiving","bn":"থ্যাংকসগিভিং (নভেম্বর)","lv":"good","kind":"holiday","mode":"gen","items":["Happy thanksgiving","Thanksgiving background","Thanksgiving banner","Thanksgiving border","Thanksgiving cards","Thanksgiving clipart","Thanksgiving turkey","Thanksgiving wallpaper","Turkey background","Turkey cartoon","Turkey clipart","Turkey drawing","Turkey png"]},{"n":"Easter","bn":"ইস্টার (মার্চ/এপ্রিল)","lv":"good","kind":"holiday","mode":"gen","items":["Happy easter","Easter background","Easter basket","Easter bunny","Easter clipart","Easter drawings","Easter eggs","Easter images","Easter sunday","Easter vector","Easter wallpaper"]},{"n":"Diwali","bn":"দিওয়ালি (অক্টোবর/নভেম্বর)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Diwali images","Diwali background","Diwali banner","Diwali clipart","Diwali crackers","Diwali greetings","Diwali images","Diwali lamp","Diwali wishes"]},{"n":"Memorial Day","bn":"মেমোরিয়াল ডে (মে)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Memorial Day","Memorial Day background","Memorial Day banner","Memorial Day border","Memorial Day icon","Memorial Day parade","Memorial Day sale","Memorial Day wallpaper"]},{"n":"Mother's Day","bn":"মা দিবস (মে)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Mothers Day","Mothers Day background","Mothers Day banner","Mothers Day border","Mothers Day flowers","Mothers Day gift"]},{"n":"Father's Day","bn":"বাবা দিবস (জুন)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Fathers Day","Fathers Day background","Fathers Day banner","Fathers Day border","Fathers Day gift"]},{"n":"4th of July","bn":"আমেরিকার স্বাধীনতা দিবস (৪ জুলাই)","lv":"good","kind":"holiday","mode":"gen","items":["Happy 4th of July","4th of July background","4th of July clipart","Independence Day photos"]},{"n":"Other Holidays","bn":"অন্যান্য উৎসব","lv":"good","kind":"holiday","mode":"gen","items":["Black History Month","Chinese New Year","Earth Day","New Year","Juneteenth","Labor Day","Mardi Gras","MLK Day","Oktoberfest","St. Patrick's Day","Valentine's Day","Veterans Day"]},{"n":"Holidays & seasonal events","bn":"সিজনাল ইভেন্ট তালিকা","lv":"good","kind":"holiday","mode":"gen","items":["Black Friday","Christmas","Diwali","Earth Day","Easter","Fall","Father's Day","Fourth of July","Graduation","Halloween","Hanukkah","Juneteenth","Labor Day","Lunar New Year","Mental Health Awareness Month","Mother's Day","Memorial Day","New Year's","Pride Month","Summer","Thanksgiving","Valentine's Day","Winter"]}]},{"id":"vid","bn":"স্টক ভিডিও","en":"Stock videos","src":"sitemap","cats":[{"n":"Stock Video Categories","bn":"ভিডিও মূল ক্যাটাগরি","lv":"good","kind":"video","mode":"gen","items":["Animation","Backgrounds","Animal","Motion graphics","Business","City","Drone","AI","Healthcare","Food","Video effects","Hobby and leisure","Travel","Wildlife","Nature","Sports","Holidays","Space","Health & wellness","Birds","Humor","Dogs","Green screen effects","Overlays","Forces of Nature","People","Music","Country","Beauty","Technology","Finance","Objects","Religion","Astronomy","Vehicles","Environment","Christmas","Agriculture","Military","Occupation","Commerce","Climate","Landmarks","Devices"]},{"n":"Production footage","bn":"AI ভিডিওর জন্য সবচেয়ে সহজ","lv":"good","kind":"video","mode":"gen","items":["4K","Video Templates","Animation","Background","Drone","Effect","Green screen background","HD clips","Motion graphics","Timelapse","Video loops"]},{"n":"Nature and Landscape footage","bn":"প্রকৃতি ভিডিও","lv":"good","kind":"video","mode":"gen","items":["Nature","Clouds","Fire","Rain","Sky","Snow","Space","Weather"]},{"n":"Animal and Wildlife footage","bn":"প্রাণী ভিডিও","lv":"ok","kind":"video","mode":"gen","items":["Wildlife","Bear","Bird","Cat","Cow","Dog","Duck","Farm animal","Fish","Goldfish","Goose","Horse","Horseback riding","Jungle","Lion","Pets","Rabbit","Reptile","Shark","Tiger","Zoo animal"]},{"n":"Holiday footage","bn":"উৎসব ভিডিও","lv":"good","kind":"video","mode":"gen","items":["Holidays","4th of July","Black History Month","Chinese New Year","Christmas","Earth Day","Easter","Halloween","Happy New Year","Mardi Gras","MLK Day","Oktoberfest","St. Patrick's Day","Thanksgiving","Valentine's Day","Veterans Day"]},{"n":"People and Lifestyle footage","bn":"লাইফস্টাইল ভিডিও","lv":"ok","kind":"video","mode":"gen","items":["Lifestyle","Cooking","Meditation","Walking","Wellness","Yoga"]},{"n":"Architecture footage","bn":"স্থাপত্য ভিডিও","lv":"ok","kind":"video","mode":"gen","items":["Architecture","Building","Houses","Interior design","Swimming pool"]},{"n":"Sports footage","bn":"স্পোর্টস ভিডিও","lv":"ok","kind":"video","mode":"gen","items":["Sports","Baseball","Basketball","Boxing","Camping","Fishing","Football","Golf","Gymnastics","Hiking","Karate","Racing","Rock climbing","Rugby","Soccer","Softball","Surfing","Volleyball","Weightlifting"]},{"n":"Stock Video Templates","bn":"টেমপ্লেট","lv":"ok","kind":"video","mode":"gen","items":["Motion Graphics Templates","Premiere Pro Templates","After Effects Templates"]}]},{"id":"geo","bn":"জিওগ্রাফি","en":"Geography","src":"sitemap","cats":[{"n":"Flags","bn":"পতাকা: রং/অনুপাত নির্ভুল হতে হবে, AI দিয়ে ঝুঁকিপূর্ণ","lv":"avoid","kind":"scene","mode":"gen","items":["Afghanistan flag","African flags","American flag","American flag background","American flag clipart","Argentina flag","Asian flags","Australia flag","Austria flag","Bahrain flag","Bangladesh flag","Belgium flag","Bermuda flag","Bhutan flag","Brazil flag","Buddhist flag","Cambodia flag","Canada flag","Caribbean flags","Chile flag","China flag","Croatia flag","Cuba flag","Denmark flag","Dubai flag","Dutch flag","Egypt flag","England flag","European flags","Finland flag","Flag background","French flag","Ghana flag","Greek flag","Hindu flag","Hong Kong flag","Hungary flag","Iceland flag","India flag","Indonesia flag","Iran flag","Iraq flag","Islamic flag","Israel flag","Italian flag","Japan flag","Kannada flag","Karnataka flag","Kashmir flag","Kenya flag","Lesbian flag","London flag","Malaysia flag","Maldives flag","Mexican flag","Morocco flag","Muslim flag","Nepal flag","Netherlands flag","New Zealand flag","Nigeria flag","Norway flag","Oman flag","Pakistan flag","Palestine flag","Philippine flag","Polish flag","Portugal flag","Qatar flag","Russia flag","Saudi Arabia flag","Singapore flag","Spain flag","Sri Lanka flag","Sweden flag","Thailand flag","Tibet flag","Tiranga flag","Turkey flag","UAE flag","United Kingdom flag","USA flag","Vietnam flag","West Indies flag"]},{"n":"Maps","bn":"মানচিত্র: সীমানা ভুল হলে রিজেক্ট","lv":"avoid","kind":"illus","mode":"gen","items":["Africa map outline","Argentina map","Asia map outline","Assam map","Bangalore map","Bengal in India map","Bermuda map","Brazil map","Central Asia map","Chile map","China map","Cuba map","East west north south map","Egypt map","Europe map outline","France map outline","French map","Himalayas map","Hong Kong map","India map","Indian ocean map","Iran map","Israel map","Kashmir map","Map symbols","Nepal map","Old India map","Pakistan map","Palestine map","Poland map","Taiwan map","Tamilnadu map","Treasure map","World map design","World map image"]},{"n":"Other geography","bn":"অন্যান্য","lv":"ok","kind":"scene","mode":"gen","items":["Geography photos"]}]},{"id":"ext","bn":"অতিরিক্ত AI-বান্ধব ক্যাটাগরি","en":"Extra AI-friendly categories","src":"own","cats":[{"n":"Seamless Patterns","bn":"সিমলেস প্যাটার্ন","lv":"good","kind":"pattern","mode":"gen","items":["Floral seamless pattern","Geometric pattern","Polka dot pattern","Stripes pattern","Chevron pattern","Damask pattern","Paisley pattern","Tropical leaves pattern","Boho pattern","Christmas pattern","Halloween pattern","Kids pattern","Leopard print","Zebra print","Camouflage pattern","Terrazzo pattern","Memphis pattern","Islamic geometric pattern","Japanese wave pattern","Art deco pattern","Abstract line pattern","Watercolor pattern","Fruit pattern","Coffee pattern","Gingham pattern","Plaid tartan","Herringbone pattern","Hexagon pattern","Doodle pattern","Star pattern"]},{"n":"Textures","bn":"টেক্সচার","lv":"good","kind":"bg","mode":"gen","items":["Marble texture","Paper texture","Kraft paper","Crumpled paper","Concrete texture","Wood grain","Linen fabric","Denim texture","Leather texture","Brick wall","Rust metal","Brushed metal","Gold foil","Silver foil","Glitter texture","Sand texture","Stone texture","Water ripple","Ice texture","Grunge texture","Watercolor paper","Canvas texture","Velvet fabric","Silk fabric","Smoke texture","Holographic foil","Plaster wall","Rice paper","Cork board","Slate texture"]},{"n":"Abstract & Gradient","bn":"অ্যাবস্ট্রাক্ট ও গ্রেডিয়েন্ট","lv":"good","kind":"bg","mode":"gen","items":["Gradient background","Mesh gradient","Fluid art","Liquid marble","3D waves","Abstract shapes","Glassmorphism background","Neon lines","Light rays","Particles background","Low poly background","Geometric 3D","Paper cut layers","Alcohol ink","Swirl background","Holographic gradient","Aurora gradient","Duotone abstract","Blob shapes","Grain gradient","Dark luxury background","Pastel background","Minimal background","Podium display","Product stage","Bokeh abstract","Wavy lines","Halftone background"]},{"n":"Flat & Vector Illustration","bn":"ফ্ল্যাট ও ভেক্টর ইলাস্ট্রেশন","lv":"good","kind":"illus","mode":"gen","items":["Flat illustration","Isometric illustration","Line art","One line drawing","Doodle set","Hand drawn elements","Watercolor illustration","Cartoon objects","Kawaii objects","Sticker set","Coloring page","Silhouette set","Infographic elements","Arrows set","Badges and labels","Speech bubbles","Boho illustration","Botanical illustration","Vintage engraving","Retro 70s illustration","Y2K elements","Pop art","Children book illustration","Paper craft","Clay 3D illustration","Low poly illustration","Geometric shapes set","Decorative dividers"]},{"n":"Plants & Flowers","bn":"গাছ ও ফুল","lv":"good","kind":"nature","mode":"gen","items":["Rose","Tulip","Sunflower","Lotus","Cherry blossom","Orchid","Lavender","Daisy","Peony","Hibiscus","Water lily","Succulent","Cactus","Monstera leaf","Palm leaf","Fern","Eucalyptus","Wildflowers","Flower bouquet","Floral wreath","Flower arrangement","Dried flowers","Houseplant","Bonsai","Moss","Tropical leaves","Autumn leaves","Pressed flowers","Watercolor flowers","Flower field"]},{"n":"Seasons & Weather","bn":"ঋতু ও আবহাওয়া","lv":"good","kind":"nature","mode":"gen","items":["Spring","Summer","Autumn","Winter","Rain","Rainbow","Snowfall","Fog","Thunderstorm","Sunrise","Sunset","Golden hour","Blue hour","Starry night","Milky way","Northern lights","Full moon","Clouds","Sky background","Monsoon","Frost","Heat wave"]},{"n":"Landscapes & Travel","bn":"ল্যান্ডস্কেপ ও ভ্রমণ","lv":"good","kind":"nature","mode":"gen","items":["Mountain lake","Tropical beach","Island","Rice terrace","Tea garden","Desert dunes","Canyon","Waterfall","Forest path","Countryside","Village","Lavender field","Wheat field","Glacier","Volcano","Coral reef","Underwater scene","Cave","River","Mangrove forest","Hot air balloon","Camping tent","Road trip","Travel flat lay","Suitcase","Travel accessories","Cabin by the lake","Lighthouse"]},{"n":"Food & Drink Extended","bn":"খাবার ও পানীয় (বিস্তারিত)","lv":"good","kind":"food","mode":"gen","items":["Biryani","Curry","Kebab","Samosa","Dumplings","Ramen","Pasta","Burger","Tacos","Salad bowl","Smoothie bowl","Fruit platter","Fresh vegetables","Spices","Fresh herbs","Bread","Croissant","Cake","Cupcake","Donut","Chocolate","Cookies","Macarons","Tea","Latte art","Fresh juice","Mocktail","Street food","Seafood","Steak","BBQ grill","Breakfast table","Vegan food","Keto food","Meal prep","Ingredients flat lay","Home cooking","Dessert","Ice cream cone","Honey"]},{"n":"Islamic & South Asian Occasions","bn":"ইসলামিক ও দক্ষিণ এশীয় উৎসব","lv":"good","kind":"holiday","mode":"gen","items":["Ramadan Kareem","Eid Mubarak","Eid al-Adha","Iftar","Mosque silhouette","Crescent moon and lantern","Islamic background","Islamic pattern","Laylat al-Qadr","Islamic New Year","Mawlid","Pohela Boishakh","Victory Day Bangladesh","Independence Day Bangladesh","International Mother Language Day","Durga Puja","Holi","Navratri","Raksha Bandhan","Onam","Pongal","Vesak","Songkran","Lohri"]},{"n":"Global Celebrations & Sales","bn":"বিশ্বজুড়ে উৎসব ও সেল","lv":"good","kind":"holiday","mode":"gen","items":["Birthday party","Wedding invitation","Baby shower","Gender reveal","Anniversary","Graduation party","Engagement","Bridal shower","Retirement party","Housewarming","Halloween party","New Year fireworks","Lunar New Year","Mid-Autumn Festival","Hanukkah","Kwanzaa","Day of the Dead","Carnival","Women's Day","Teachers' Day","Friendship Day","World Environment Day","World Health Day","Earth Hour","Black Friday sale","Cyber Monday sale","Back to school","Summer sale","Winter sale","Singles' Day","Spring sale","Flash sale"]},{"n":"Animals Extended","bn":"প্রাণী (বিস্তারিত)","lv":"good","kind":"animal","mode":"gen","items":["Cute puppy","Kitten","Bunny","Panda","Koala","Elephant","Giraffe","Zebra","Fox","Owl","Parrot","Peacock","Flamingo","Penguin","Dolphin","Whale","Sea turtle","Octopus","Jellyfish","Butterfly","Honey bee","Ladybug","Dragonfly","Hummingbird","Deer","Wolf","Royal Bengal tiger","Hedgehog","Squirrel","Fantasy dragon","Unicorn","Baby animals"]},{"n":"Kids & Education Illustration","bn":"শিশু ও শিক্ষা ইলাস্ট্রেশন","lv":"good","kind":"illus","mode":"gen","items":["School supplies","Back to school items","Classroom objects","Science lab","Space for kids","Dinosaur cartoon","Fairy tale castle","Pirate ship","Robot cartoon","Toys","Building blocks","Kids room","Playground","Nursery decor","Solar system","Ocean animals for kids","Farm animals cartoon","Vehicles for kids","Bedtime story","Rainbow and clouds"]},{"n":"Fantasy & Sci-fi","bn":"ফ্যান্টাসি ও সায়েন্স ফিকশন","lv":"good","kind":"fantasy","mode":"gen","items":["Fantasy landscape","Floating islands","Magic forest","Crystal cave","Alien planet","Space nebula","Galaxy","Astronaut","Spaceship","Cyberpunk city","Futuristic city","Steampunk","Mythical creature","Dragon","Fairy","Magic portal","Enchanted castle","Underwater kingdom","Mushroom forest","Dreamscape","Surreal art","Black hole"]},{"n":"Interior & Architecture","bn":"ইন্টেরিয়র ও স্থাপত্য","lv":"good","kind":"interior","mode":"gen","items":["Living room interior","Bedroom interior","Kitchen interior","Bathroom interior","Home office","Scandinavian interior","Boho interior","Japandi interior","Minimalist room","Luxury interior","Cafe interior","Restaurant interior","Office lobby","Coworking space","Empty room","Gallery wall room","Modern house exterior","Tiny house","Cabin in the woods","Pool villa","Balcony garden","Spiral staircase","Window light"]},{"n":"Brand-free Mockups","bn":"ব্র্যান্ড ছাড়া মকআপ","lv":"good","kind":"mockup","mode":"gen","items":["Poster frame mockup","Business card mockup","T-shirt mockup","Mug mockup","Tote bag mockup","Phone screen mockup","Laptop screen mockup","Book cover mockup","Packaging box mockup","Bottle label mockup","Cosmetic packaging mockup","Wall art mockup","Stationery mockup","Greeting card mockup","Signage mockup","Pillow mockup","Shopping bag mockup","Cap mockup","Hoodie mockup","Notebook mockup","Billboard mockup","Flyer mockup"]},{"n":"Beauty, Wellness & Lifestyle","bn":"বিউটি, ওয়েলনেস ও লাইফস্টাইল","lv":"good","kind":"scene","mode":"gen","items":["Skincare products","Spa stones","Yoga mat","Meditation","Aromatherapy","Self care flat lay","Cosmetics flat lay","Perfume bottle","Nail care","Hair care","Fitness equipment","Healthy lifestyle","Sleep and rest","Home workout","Journaling","Reading a book","Coffee and book","Cozy autumn","Hygge","Plant care"]},{"n":"Business & Office Objects","bn":"বিজনেস ও অফিসের জিনিস","lv":"good","kind":"scene","mode":"gen","items":["Workspace flat lay","Desk setup","Stationery","Calendar planner","Notebook and pen","Money and coins","Piggy bank","Calculator","Documents","Contract signing","Handshake","Charts on paper","Briefcase","Light bulb idea","Puzzle pieces","Rocket launch concept","Target and arrow","Chess strategy","Hourglass","Ladder to success"]},{"n":"AI & Future Tech Extended","bn":"AI ও ভবিষ্যৎ প্রযুক্তি (বিস্তারিত)","lv":"good","kind":"tech","mode":"holo","items":["AI agents","Prompt engineering","Large language model","Chatbot","Computer vision","Robotics","Humanoid robot","Quantum computing","Edge computing","Data center","Digital twin","AR glasses","Smart factory","Autonomous vehicle","Drone delivery","Space technology","Biotechnology","Nanotechnology","Neural interface","Green AI","Voice assistant","Cyber attack"]},{"n":"Health & Medical Objects","bn":"স্বাস্থ্য ও মেডিকেল জিনিস","lv":"ok","kind":"scene","mode":"gen","items":["Medicine pills","Vitamins","Medical mask","Stethoscope","Vaccine syringe","First aid kit","Heart health","Dental care","Eye care","Healthy diet","Hand washing","Hand sanitizer","Thermometer","Blood pressure monitor","DNA strand","Virus illustration","Lab test tubes","Accessibility","Pregnancy","Elderly care"]},{"n":"Transport & Logistics","bn":"যানবাহন ও লজিস্টিকস","lv":"ok","kind":"scene","mode":"gen","items":["Electric car charging","Bicycle","Electric scooter","Train","Airplane window view","Cargo ship","Shipping containers","Truck logistics","Motorbike","City bus","Rickshaw","Highway road","City traffic","Warehouse","Delivery parcels"]}]}];
+const MODEBN={holo:'হলোগ্রাম ছবি',icon:'আইকন সেট',gen:'সাধারণ ছবি ও ইলাস্ট্রেশন'};
+const LVBN={good:'AI দিয়ে সহজ',ok:'সাবধানে করুন',avoid:'AI দিয়ে এড়িয়ে চলুন'};
+const KINDBN={bg:'ব্যাকগ্রাউন্ড',pattern:'প্যাটার্ন',food:'খাবার',nature:'প্রকৃতি',holiday:'উৎসব',illus:'ইলাস্ট্রেশন',animal:'প্রাণী',scene:'ছবি',fantasy:'ফ্যান্টাসি',interior:'ইন্টেরিয়র',mockup:'মকআপ',video:'ভিডিও',frame:'ফ্রেম',tech:'টেক'};
+const ALL=[];TAX.forEach((s,si)=>s.cats.forEach((c,ci)=>c.items.forEach(t=>ALL.push({t,si,ci,l:t.toLowerCase()}))));
+const find=name=>{const l=name.toLowerCase();const h=ALL.find(x=>x.l===l);return h?{s:TAX[h.si],c:TAX[h.si].cats[h.ci],si:h.si,ci:h.ci}:null};
+const STOP=['and','&','the','of','for','extended','photos'];
+const catKw=c=>c.kw||c.n.toLowerCase().split(/[^a-z0-9']+/).filter(w=>w&&!STOP.includes(w));
+
+/* ---------- hologram mode ---------- */
+const GEN=['hologram','holographic','futuristic','technology','digital','interface','innovation','concept','virtual','hand','touch','business','modern','network','data','online','internet','future','connection','screen'];
+const INTER=[
+{k:'float',v:'holding',t:'The holographic {topic} interface floats a few centimeters above {his} open palm, glowing softly'},
+{k:'touch',v:'touching',t:'{He} gently touches one glowing icon of the holographic {topic} interface with {his} index finger, creating a small clean ripple of light'},
+{k:'two',v:'expanding',t:'Both of {his} hands frame the holographic {topic} interface from the sides, as if expanding it in mid-air'},
+{k:'swipe',v:'swiping',t:'{He} swipes {his} hand across holographic {topic} panels arranged in a neat semicircle'},
+{k:'point',v:'pointing at',t:'{He} points at the central element of a large holographic {topic} display in front of {him}'},
+{k:'phone',v:'using smartphone with',dev:'phone',t:'{He} holds a smartphone with its screen side facing the camera, and the holographic {topic} interface rises cleanly from the screen'},
+{k:'laptop',v:'using laptop with',dev:'laptop',pose:'sit',t:'{He} types on a laptop while the holographic {topic} interface hovers just above the keyboard'},
+{k:'desk',v:'working at computer with',dev:'desktop',pose:'sit',t:'{He} reaches toward the holographic {topic} interface projecting forward from a desktop monitor'}];
+const DEV={phone:'The smartphone is shown only from the front (screen side); the back of the phone is never visible.',laptop:'The laptop is completely plain, with no logo, no brand name and no text on the lid or body.',desktop:'The monitor and computer are completely plain, with no logo and no brand name.'};
+const PPL={m:[['Businessman','businessman in a tailored navy suit'],['Young man','young man in a casual grey hoodie'],['Man','man in a crisp white shirt with rolled-up sleeves'],['Male developer','male developer in a plain black t-shirt']],
+f:[['Businesswoman','businesswoman in a beige blazer'],['Young woman','young woman in a soft white shirt'],['Woman','woman in a light blue knit sweater'],['Female professional','female professional in a black turtleneck']]};
+const SET={stand:['standing in a modern glass-walled office','standing in a dark studio with soft rim light','standing in a high-rise office in front of a night city window','standing in a bright minimal white studio','standing in a futuristic server room corridor'],
+sit:['sitting at a clean wooden desk in a bright modern office','sitting at a home office desk next to a large window','sitting at a dark desk lit by ambient blue light','sitting at a minimal white desk in a co-working space']};
+const FRAME=[['Close-up shot of hands and forearms, the face completely outside the frame'],['Over-the-shoulder shot from behind, showing the back of the head and shoulders, face not visible'],['Medium shot cropped just below the chin, showing torso and hands, face out of frame'],['Side view cropped at the shoulders, face out of frame'],['Top-down shot of the desk showing only arms and hands','sit']];
+const STY=[['Cinematic blue','cinematic lighting, deep navy environment with an electric cyan hologram and soft volumetric glow'],['Clean corporate','bright high-key lighting, white and soft blue tones, airy and professional mood'],['Gold premium','warm white and gold holographic lines on a dark charcoal background, elegant premium feel'],['Glassmorphism','frosted glass holographic panels with thin bright edges in soft pastel blue and white'],['Blueprint wireframe','thin precise cyan wireframe hologram with a technical blueprint aesthetic'],['Golden hour','warm golden hour window light contrasting with a cool cyan hologram'],['Dark minimal','near-black background with a single clean white and cyan hologram and strong negative space'],['Navy and orange','navy blue environment with vibrant orange and cyan hologram accents'],['Isometric layers','hologram built from clean isometric 3D layers stacked neatly in mid-air'],['Green tech','emerald green and teal hologram with a fresh eco-tech feel'],['Purple teal neon','soft violet and teal holographic glow in a modern dark office'],['Bright pastel','soft pastel mint and sky blue hologram in a bright daylight scene']];
+const PLACE=['at the center of the hologram','on a glowing headline panel at the top of the hologram','on a clean rounded badge in the middle of the interface'];
+const LENS=['50mm lens, shallow depth of field','35mm lens, soft background bokeh','85mm lens, creamy bokeh background'];
+const COPY=['generous copy space on the left','generous copy space on the right','clean copy space at the top'];
+const CLEAN='All holographic lines are perfectly clean, thin and precise, with no messy, broken, tangled or distorted lines; all icons are clean, simple flat line icons.';
+const FACE="The person's face is never visible; only hands, arms and body are shown. Hands look natural and correctly formed with five fingers.";
+const NEG='face, eyes, visible face, head turned to camera, logo, brand name, watermark, back of phone, rear camera, messy lines, distorted lines, scribbles, extra fingers, deformed hands, misspelled text, blurry, low quality';
+
+/* ---------- icon mode ---------- */
+const ISTY=[['Thin line','thin outline icons with a uniform 2px stroke, rounded line caps, black lines'],['Bold line','bold outline icons with a thick uniform stroke and rounded corners, dark navy lines'],['Flat color','flat color icons with a limited harmonious palette of blue, orange and teal, no gradients'],['Solid glyph','solid filled glyph icons in pure black, simple bold silhouettes'],['Duotone','duotone icons in two shades of blue, a dark outline with a light blue fill'],['Line + fill','outline icons with a soft pastel color fill slightly offset from the lines'],['Gradient line','line icons with a smooth blue-to-purple gradient stroke'],['3D clay','cute glossy 3D clay-render icons with soft studio lighting and gentle shadows'],['Glassmorphism','3D glassmorphism icons made of frosted translucent glass with bright clean edges'],['Isometric','isometric 3D icons with clean geometric shapes and soft flat shading'],['Neon glow','neon line icons glowing in cyan and magenta on a deep navy background','dark'],['Pastel flat','soft pastel flat icons in mint, peach and lavender with rounded friendly shapes']];
+const ILAY={'1':['a single large icon centered in the frame with generous padding','Single icon'],'9':['a set of 9 icons arranged in a neat 3x3 grid with equal spacing','9 icon set'],'16':['a set of 16 icons arranged in a neat 4x4 grid with equal spacing','16 icon set'],'25':['a set of 25 icons arranged in a neat 5x5 grid with equal spacing','25 icon set']};
+const IBG=['on a pure white background','on a pure white background, isolated','on a very light grey background','on a soft light blue background'];
+const ICLEAN='All icons share the same size, the same stroke width and the same visual style; perfectly clean geometric lines with no messy, broken, uneven or distorted lines; symmetrical, centered, pixel-perfect, vector style, high resolution.';
+const INEG='logo, brand symbol, trademark, watermark, messy lines, broken lines, uneven stroke, inconsistent style, blurry, noise, cluttered background, photo, realistic person, face, misspelled text';
+const IKW=['icon','icons','icon set','collection','symbol','sign','vector','line','outline','flat','ui','web','app','pictogram','isolated','white background','button','graphic','element','design'];
+
+/* ---------- general mode: templates per kind ---------- */
+const KT={
+bg:[['abstract background with copy space','Abstract {t} with soft gradient tones and smooth flowing shapes, plenty of empty copy space in the center'],['seamless texture','Seamless tileable {t}, evenly lit, high detail, perfectly repeatable edges'],['flat minimal background','Top-down flat {t}, minimal composition with negative space on the right'],['elegant gold bokeh background','Elegant {t} with subtle golden accents and soft bokeh highlights'],['3D render background','3D render of {t} with soft studio lighting and gentle shadows, modern minimal style'],['watercolor background','Watercolor {t} with delicate washes and visible paper grain, light and airy'],['dark luxury background','Dark luxury {t} with deep tones and fine highlights, premium mood, copy space'],['pastel background','Pastel {t} in soft pink, mint and lavender, clean and modern'],['macro close-up','Macro close-up of {t} surface showing fine detail, shallow depth of field'],['wide banner background','Minimal wide banner of {t} with empty space for text on one side']],
+pattern:[['flat vector seamless pattern','Seamless repeating {t}, flat vector style, limited color palette, evenly spaced motifs, perfectly tileable'],['watercolor seamless pattern','Seamless {t} in watercolor style on a white background, soft hand-painted motifs, tileable'],['line art seamless pattern','Minimal line art {t}, thin clean strokes, monochrome, seamless and tileable'],['retro seamless pattern','Bold retro {t} with warm 1970s colors, seamless repeat'],['gold luxury pattern','Elegant {t} drawn in gold on deep navy, luxury seamless pattern'],['cute pastel pattern','Pastel {t} for kids, cute simple shapes, seamless repeat'],['boho seamless pattern','Boho style {t} in earthy terracotta and sage tones, seamless'],['modern geometric pattern','Modern geometric take on {t}, crisp shapes, seamless tileable design']],
+food:[['flat lay on rustic table','Top-down flat lay of {t} on a rustic wooden table with fresh ingredients around, natural daylight'],['dark moody food photo','{T} served on a ceramic plate, 45-degree angle, dark moody food photography with dramatic side light'],['bright airy food photo','Bright and airy photo of {t} on a white marble surface, soft window light, fresh and clean'],['isolated on white','{T} isolated on a pure white background, studio lighting, crisp edges, ready for cut-out'],['macro close-up','Close-up macro shot of {t} showing texture and steam, shallow depth of field'],['served by hands','Hands serving {t} at a cozy table, warm light, lifestyle food photo'],['pastel food styling','{T} on a colorful pastel background, playful modern food styling, hard shadows'],['restaurant table scene','Restaurant table with {t}, blurred interior bokeh background, evening ambience'],['ingredients overhead','Ingredients for {t} arranged neatly in small bowls, overhead view, recipe concept'],['flat vector illustration','Flat vector illustration of {t}, bright colors, simple clean shapes, white background']],
+nature:[['golden hour landscape','Breathtaking {t} at golden hour, warm light, wide angle, layered depth'],['misty morning','Misty morning {t}, soft fog, calm and serene atmosphere, muted colors'],['aerial drone view','Aerial drone view of {t}, vivid colors, high detail'],['macro with dew drops','Macro close-up of {t} with dew drops, shallow depth of field, soft bokeh'],['under starry night','{T} under a starry night sky, long exposure, deep blue tones'],['minimal composition','Minimal {t} composition with lots of negative space, clean and calm'],['watercolor illustration','Watercolor illustration of {t}, soft hand-painted style, white background'],['vibrant seasonal photo','{T} in rich seasonal colors, bright sunlight, crisp and fresh'],['panoramic banner','Panoramic {t} banner, wide format with copy space in the sky'],['paper-cut vector illustration','Flat vector illustration of {t}, layered paper-cut style, harmonious palette']],
+holiday:[['background with copy space','{T} background with festive decorations arranged around the edges and empty copy space in the center'],['decorations flat lay','Flat lay of {t} decorations on a soft colored surface, overhead view, neat composition'],['watercolor greeting card','Elegant {t} greeting card illustration, watercolor style, delicate details'],['3D render elements','3D render of {t} elements, glossy cute style, soft studio lighting, pastel background'],['flat vector illustration','Flat vector {t} illustration, bold modern colors, simple clean shapes'],['banner with bokeh lights','Wide {t} banner background with bokeh lights and festive ornaments on one side, copy space'],['elements isolated on white','{T} elements isolated on a white background, clean edges, ready for cut-out'],['cozy festive scene','Cozy {t} scene with warm lights and hands holding a festive item'],['luxury gold background','Luxury {t} background in gold and deep tones, premium festive mood'],['seamless festive pattern','Seamless {t} pattern with festive motifs, tileable']],
+illus:[['flat vector illustration','Flat vector illustration of {t}, bright harmonious colors, simple clean shapes, white background'],['kawaii illustration','Cute kawaii {t} illustration, pastel colors, thick clean outlines'],['one line drawing','One continuous line drawing of {t}, minimal black line on white'],['watercolor illustration','Watercolor illustration of {t}, soft hand-painted textures, white background'],['isometric illustration','Isometric illustration of {t}, clean geometric shapes, soft flat shading'],['sticker design','{T} sticker with a thick white border, glossy vector style, isolated'],['coloring page','Black and white coloring page of {t} for kids, clean bold outlines, no shading'],['3D clay illustration','3D clay render of {t}, cute rounded shapes, soft studio lighting'],['vintage engraving','Vintage engraving style illustration of {t}, fine crosshatching, monochrome'],['doodle set','Doodle style {t} hand-drawn set, playful, clean strokes on white']],
+animal:[['wildlife photo','Wildlife photo of {t} in its natural habitat, golden hour, telephoto lens, sharp eyes'],['studio portrait on pastel','Studio portrait of {t} on a solid pastel background, soft light'],['isolated on white','Cute {t} isolated on a white background, high detail'],['kawaii illustration','Cute kawaii {t} illustration, pastel colors, clean outlines'],['flat vector illustration','Flat vector {t} illustration, simple shapes, white background'],['watercolor illustration','Watercolor {t} illustration, soft hand-painted style'],['close-up with bokeh','Close-up of {t} with shallow depth of field, soft bokeh background'],['low poly art','{T} in a minimal low-poly geometric style, clean facets']],
+scene:[['photorealistic scene','Photorealistic {t} scene, modern and clean, natural light, shallow depth of field'],['flat lay concept','Top-down flat lay concept of {t} on a neutral surface, neat arrangement, copy space'],['hands lifestyle photo','Hands interacting with {t}, lifestyle photo, warm natural light'],['pastel minimal concept','{T} concept on a pastel background, minimal modern styling, soft shadows'],['isolated on white','{T} isolated on a white background, studio lighting'],['cinematic scene','Cinematic {t} scene with dramatic lighting and rich colors'],['flat vector illustration','Flat vector illustration of {t}, clean shapes, modern palette'],['3D render concept','3D render of {t} concept, soft studio lighting, clean minimal style'],['wide banner with copy space','Wide {t} banner image with empty copy space on one side'],['macro detail','Close-up detail of {t}, macro, high detail']],
+fantasy:[['epic digital painting','Epic {t} digital painting, cinematic lighting, vivid colors, high detail'],['dreamy magical scene','Dreamy {t} scene with soft glowing light and mist, magical atmosphere'],['stylized 3D render','{T} in a stylized 3D render, vibrant colors, soft volumetric light'],['panoramic landscape','Wide panoramic {t} landscape, atmospheric perspective, copy space in the sky'],['storybook illustration','{T} in a whimsical storybook illustration style, warm palette'],['dark neon scene','Dark moody {t} scene with neon accents, cinematic'],['isometric diorama','Isometric miniature {t} diorama, tilt-shift look'],['watercolor illustration','Watercolor {t} illustration, soft washes, ethereal']],
+interior:[['photorealistic interior','Photorealistic {t}, modern design, natural daylight through large windows, wide angle'],['Scandinavian style','{T} in Scandinavian style, light wood and white walls, cozy minimal'],['Japandi style','{T} in Japandi style, neutral tones, clean lines, calm'],['luxury evening interior','Luxury {t} with warm evening lighting, rich materials'],['boho interior','Boho {t} with plants, rattan and textiles, warm sunlight'],['minimal with blank wall','Minimal {t} with an empty wall ready for a mockup, soft shadows'],['isometric 3D illustration','Isometric 3D illustration of {t}, clean pastel colors'],['architectural photo','Architectural photo of {t}, symmetrical composition, golden hour']],
+mockup:[['blank front view','Blank {t} on a clean neutral background, soft natural shadows, front view, empty area ready for a design'],['lifestyle setting','{T} in a lifestyle setting with props, blank surface for design, warm daylight'],['isolated on white','Blank {t} isolated on white, studio lighting, high detail'],['flat lay with props','Flat lay {t} with minimal props, overhead view, blank design area'],['held by hands','{T} held by hands, blank surface, natural light'],['premium dark surface','Premium {t} on a dark textured surface, dramatic light, blank area']],
+frame:[['elegant frame with empty center','Elegant {t} frame with an empty center for text, clean symmetrical design, white background'],['watercolor border','Watercolor {t} border with delicate details around the edges, empty middle'],['flat vector frame','Flat vector {t} frame, simple clean shapes, empty copy space'],['gold luxury border','Gold {t} border on a dark background, luxury style, empty center'],['floral corner decoration','Corner decoration in {t} style at the top-left and bottom-right corners, white space'],['hand-drawn doodle frame','Hand-drawn doodle {t} frame, clean lines, empty center']],
+video:[['seamless loop video','Seamless looping video of {t}, smooth motion, 4K, 10 seconds'],['cinematic dolly shot','Slow cinematic dolly-in shot of {t}, shallow depth of field, 4K'],['aerial drone flyover','Aerial drone flyover of {t}, smooth glide, golden hour, 4K'],['timelapse','Timelapse of {t}, dramatic light change, 4K'],['slow motion macro','Slow motion macro shot of {t}, crisp details, 4K'],['motion graphics animation','Abstract motion graphics animation about {t}, clean shapes, loopable'],['static tripod shot','Static tripod shot of {t} with subtle natural movement, calm, 4K'],['handheld lifestyle shot','Handheld lifestyle shot of {t}, hands only, natural light, 4K']]};
+KT.tech=KT.scene;
+const KS={bg:'No people, no logos. High resolution, sharp, commercial stock quality.',pattern:'Clean precise edges, no messy lines, no logos. Square tile, high resolution.',food:'Appetizing, high detail, commercial stock quality, no logos, no brand packaging.',nature:'No logos, no real named landmarks. High resolution, sharp focus, commercial stock quality.',holiday:'Festive and joyful, high detail, no logos, no brand names.',illus:'Clean precise lines, no messy or broken strokes, no logos, no copyrighted characters. High resolution.',animal:'Anatomically correct, natural proportions, no logos.',scene:'No logos, no brand names. High resolution commercial stock quality.',fantasy:'Original design, no copyrighted characters, no logos. Ultra detailed, high resolution.',interior:'No logos, no brand products. Realistic proportions, high resolution.',mockup:'Completely blank surface, no logos, no brand marks. Photorealistic, sharp, high resolution.',frame:'Perfectly clean, symmetrical lines, no messy strokes, no logos. High resolution.',video:'Stable footage, no logos, commercial stock video quality.'};
+KS.tech=KS.scene;
+const GR='If any person appears, the face is never visible; only hands, arms or body are shown. Any laptop has no logo or brand name, and any phone is shown only from the front.';
+const NOPPL=['bg','pattern','frame','illus','nature','fantasy','animal'];
+const GNEG='face, visible face, logo, brand name, trademark, watermark, back of phone, messy lines, distorted lines, extra fingers, deformed hands, misspelled text, blurry, low quality, copyrighted character';
+const KK={bg:['background','texture','abstract','backdrop','wallpaper','copy space','design','pattern','surface','decorative'],pattern:['seamless','pattern','repeat','tile','textile','wallpaper','fabric','print','background','decorative'],food:['food','delicious','meal','fresh','tasty','cuisine','gourmet','dish','healthy','cooking'],nature:['nature','landscape','outdoor','scenic','beautiful','environment','season','travel','natural','view'],holiday:['holiday','celebration','festive','greeting','card','banner','decoration','event','festival','party'],illus:['illustration','vector','drawing','cartoon','graphic','design','clipart','art','isolated','cute'],animal:['animal','wildlife','cute','nature','pet','mammal','wild','adorable','fauna','zoo'],scene:['concept','lifestyle','modern','object','still life','background','copy space','minimal','design','creative'],fantasy:['fantasy','magic','surreal','dreamy','digital art','imagination','mystical','sci-fi','otherworldly','epic'],interior:['interior','room','home','design','architecture','modern','cozy','furniture','decor','house'],mockup:['mockup','blank','template','branding','presentation','product','empty','display','design','mock up'],frame:['frame','border','decorative','ornament','copy space','card','invitation','elegant','design','template'],video:['video','footage','4k','motion','loop','cinematic','clip','background','animation','stock video']};
+KK.tech=['technology','digital','innovation','future','concept','modern','tech','computer','network','data'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const dedupe=s=>s.split(' ').filter((w,i,a)=>!i||w.toLowerCase().replace(/s$/,'')!==a[i-1].toLowerCase().replace(/s$/,'')).join(' ');
+const clean=t=>t.replace(/\b(background|backgrounds|banner|clipart|png|vector|images|image|photos|photo|drawing|drawings|wallpaper|border|cartoon|footage|videos|icons|icon)\b/gi,'').replace(/\s+/g,' ').trim()||t;
+let st={mode:'holo',si:0,ci:2,topic:'SEO',n:10,tool:'mj',ar:'16:9',lay:'mix',itxt:'0',seed:12345,hist:[]};
+try{const s=JSON.parse(localStorage.getItem('sps-v2')||'null');if(s)st=Object.assign(st,s)}catch(e){}
+if(!TAX[st.si]||!TAX[st.si].cats[st.ci]){st.si=0;st.ci=0}
+const save=()=>{try{localStorage.setItem('sps-v2',JSON.stringify(st))}catch(e){}};
+let out=[],kwText='',negText=NEG,ntCount=0;
+const curCat=()=>{const f=find(st.topic);return f?f.c:TAX[st.si].cats[st.ci]};
+function rng(){let s=st.seed%2147483646+1;const r=()=>(s=s*16807%2147483647)/2147483647;const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};return{r,sh}}
+const toolSfx=(ar,neg)=>st.tool==='mj'?` --ar ${ar} --style raw --no ${neg}`:st.tool==='ff'?'':` Aspect ratio ${ar}.`;
+
+function genHolo(){
+  const {r,sh}=rng();
+  const topic=st.topic,cat=curCat();
+  const icons=(cat.ic&&cat.ic[topic])||`clean minimal icons that clearly represent ${topic}`;
+  const ic=(cat.ic&&cat.ic[topic])?icons.split(', '):[];
+  const n=st.n,nt=Math.round(n*.8);
+  const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
+  const ints=sh(INTER),sty=sh(STY),pm=sh(PPL.m),pf=sh(PPL.f),ss=sh(SET.stand),sd=sh(SET.sit),fr=sh(FRAME);
+  const g0=r()<.5?0:1;let free=0;out=[];
+  for(let i=0;i<n;i++){
+    const it=ints[i%ints.length],g=(i+g0)%2?'f':'m',pp=(g==='m'?pm:pf)[Math.floor(i/2)%4];
+    const pose=it.pose||((free++ +g0)%2?'sit':'stand');
+    const set=(pose==='sit'?sd:ss)[i%(pose==='sit'?sd.length:ss.length)];
+    const frs=fr.filter(x=>!x[1]||x[1]===pose),frame=frs[i%frs.length][0],y=sty[i%sty.length];
+    const pr=g==='m'?{He:'He',his:'his',him:'him'}:{He:'She',his:'her',him:'her'};
+    const inter=it.t.replace('{topic}',topic).replace(/\{He\}/g,pr.He).replace(/\{his\}/g,pr.his).replace(/\{him\}/g,pr.him);
+    const txt=tset.has(i),place=PLACE[Math.floor(r()*PLACE.length)];
+    let p=`${frame}. A ${pp[1]} is ${set}. ${inter}. The hologram shows ${icons}${txt?`, with the text "${topic}" in bold, clean sans-serif letters ${place}`:''}. ${y[1]}, ${COPY[i%3]}. ${CLEAN} ${FACE}${it.dev?' '+DEV[it.dev]:''} No logos, no brand names, no watermark. ${txt?`The text must be spelled exactly "${topic}" and appear only once.`:'No text, letters or numbers anywhere in the image; icons only.'} Photorealistic commercial stock photo, ${LENS[i%3]}, sharp focus, ultra detailed, 8K.`;
+    p+=toolSfx(st.ar,'face, logo, watermark, messy lines');
+    out.push({p,title:`${pp[0]} ${it.v} holographic ${topic} interface with ${ic.length?ic[0]+' and '+(ic[1]||'digital'):'digital'} icons`,tags:[txt?['t','লেখা: '+topic]:['nt','লেখা নেই'],['',g==='m'?'পুরুষ':'নারী'],['',pose==='sit'?'ডেস্কে বসে':'দাঁড়িয়ে'],['',y[0]]]});
+  }
+  kwText=[...new Set([topic.toLowerCase(),...ic.map(x=>x.toLowerCase()),...catKw(cat),...GEN])].slice(0,40).join(', ');
+  negText=NEG;ntCount=nt;
+}
+
+function genIcon(){
+  const {r,sh}=rng();
+  const topic=st.topic,cat=curCat();
+  const ic=cat.ic&&cat.ic[topic]?cat.ic[topic].split(', '):[];
+  const n=st.n,nt=st.itxt==='1'?Math.round(n*.8):0;
+  const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
+  const sty=sh(ISTY),lays=sh(['9','16','25','1','16','9']);out=[];
+  for(let i=0;i<n;i++){
+    const y=sty[i%sty.length],L=st.lay==='mix'?lays[i%lays.length]:st.lay,lay=ILAY[L];
+    const bg=y[2]==='dark'?'on a deep navy background':IBG[i%IBG.length];
+    const items=ic.length?sh(ic):[];
+    const subj=L==='1'?`representing ${clean(topic)}${items.length?`, combining a ${items[0]} with a small ${items[1]||'accent'} symbol`:''}`:`about ${clean(topic)}${items.length?`, including ${items.join(', ')} and other clearly related ${clean(topic)} symbols`:`, each a clear and different symbol related to ${clean(topic)}`}`;
+    const txt=tset.has(i);
+    let p=`${cap(lay[0])} ${subj}. Style: ${y[1]}, ${bg}. ${L==='1'?'Perfectly clean geometric lines with no messy, broken, uneven or distorted lines; symmetrical, centered, pixel-perfect, vector style, high resolution.':ICLEAN} ${txt?`A short clean title "${clean(topic)}" in bold sans-serif letters above the ${L==='1'?'icon':'grid'}, spelled exactly "${clean(topic)}"; no other text.`:'No text, no letters, no numbers anywhere.'} No logos, no brand symbols, no watermark. Professional ${L==='1'?'app and web icon':'UI icon pack'} for stock, crisp edges, even margins.`;
+    p+=toolSfx(L==='1'?'1:1':st.ar,'text, logo, watermark, messy lines');
+    out.push({p,title:L==='1'?`${clean(topic)} ${y[0].toLowerCase()} icon isolated`:`${clean(topic)} ${y[0].toLowerCase()} icon set, ${L} ${clean(topic)} icons collection for web and app`,tags:[txt?['t','লেখা: '+clean(topic)]:['nt','লেখা নেই'],['',lay[1]],['',y[0]]]});
+  }
+  kwText=[...new Set([clean(topic).toLowerCase()+' icon',topic.toLowerCase(),...ic.map(x=>x.toLowerCase()),...IKW,...catKw(cat)])].slice(0,40).join(', ');
+  negText=INEG;ntCount=nt;
+}
+
+function genGeneral(){
+  const {sh}=rng();
+  const topic=st.topic,cat=curCat(),kind=cat.kind||'scene';
+  const list=sh(KT[kind]||KT.scene);
+  const n=st.n,nt=st.itxt==='1'?Math.round(n*.8):0;
+  const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
+  const ct=clean(topic);out=[];
+  for(let i=0;i<n;i++){
+    const [lab,tpl]=list[i%list.length],txt=tset.has(i);
+    let p=tpl.replace(/\{t\}/g,topic).replace(/\{T\}/g,cap(topic))+'. '+(KS[kind]||KS.scene)+(NOPPL.includes(kind)?' ':' '+GR+' ')+(txt?`Include the text "${ct}" in clean, elegant, correctly spelled lettering placed in the empty space; no other text.`:'No text, letters or numbers anywhere.');
+    p+=toolSfx(kind==='pattern'?'1:1':st.ar,'face, logo, watermark, text artifacts');
+    out.push({p,title:dedupe(`${cap(topic)} ${lab}`),tags:[txt?['t','লেখা: '+ct]:['nt','লেখা নেই'],['',KINDBN[kind]||'ছবি'],['',cap(lab)]]});
+  }
+  kwText=[...new Set([topic.toLowerCase(),ct.toLowerCase(),...topic.toLowerCase().split(/\s+/).filter(w=>w.length>2),...catKw(cat),...(KK[kind]||KK.scene)])].slice(0,40).join(', ');
+  negText=GNEG;ntCount=nt;
+}
+
+function make(){(st.mode==='icon'?genIcon:st.mode==='gen'?genGeneral:genHolo)();render()}
+
+function render(){
+  $('rt').textContent=st.topic;
+  $('rs').textContent=`${MODEBN[st.mode]} · ${st.n}টা প্রম্পট · ${ntCount?`${ntCount}টায় টপিকের নাম আছে, ${st.n-ntCount}টায় নেই`:'কোনোটায় লেখা নেই'}`;
+  $('kw').textContent=kwText;$('neg').textContent=negText;
+  $('go').textContent=`${st.n}টা প্রম্পট বানাও`;
+  $('list').innerHTML=out.map((o,i)=>`<article class="card"><div class="num">${String(i+1).padStart(2,'0')}</div><div>
+    <div class="tags">${o.tags.map(t=>`<span class="tag ${t[0]}">${esc(t[1])}</span>`).join('')}</div>
+    <p class="pr">${esc(o.p)}</p>
+    <p class="ttl"><b>টাইটেল:</b> ${esc(o.title)}</p>
+    <div class="cardacts"><button class="btn sm" data-i="${i}" data-w="p">প্রম্পট কপি</button><button class="btn sm" data-i="${i}" data-w="t">টাইটেল কপি</button></div>
+  </div></article>`).join('');
+}
+function renderMode(){
+  document.body.className='m-'+st.mode;
+  $('modes').querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.mode));
+  $('note').textContent=st.mode==='icon'?'AI ট্রান্সপারেন্ট PNG দেয় না: সাদা ব্যাকগ্রাউন্ডের ছবি বানিয়ে পরে Background remove করুন, অথবা Illustrator-এ Image Trace দিয়ে ভেক্টর বানান। আপলোডের সময় "Created using generative AI" টিক দিন।'
+   :st.mode==='gen'?'প্যাটার্ন বা ইলাস্ট্রেশন Illustrator-এ ট্রেস করে ভেক্টর হিসেবে দিলে দাম বেশি পাবেন। আসল জায়গা বা ব্র্যান্ডের নাম টাইটেলে দেবেন না। আপলোডের সময় "Created using generative AI" টিক দিন।'
+   :'যে ছবিতে লেখা আছে, আপলোডের আগে বানানটা মিলিয়ে নিন। আপলোডের সময় "Created using generative AI" আর "People and Property are fictional" টিক দিতে ভুলবেন না।';
+}
+function renderSec(){
+  $('sec').innerHTML=TAX.map((s,i)=>`<option value="${i}">${esc(s.bn)} (${s.cats.reduce((a,c)=>a+c.items.length,0)})${s.src==='own'?' ★':''}</option>`).join('');
+  $('sec').value=String(st.si);
+}
+function renderCats(){
+  $('cats').innerHTML=TAX[st.si].cats.map((c,i)=>`<button class="chip" data-c="${i}" aria-pressed="${i===st.ci}" title="${esc(c.bn)}"><span class="dot ${c.lv}"></span>${esc(c.n)}<small>${c.items.length}</small></button>`).join('');
+}
+function renderTopics(){
+  const q=$('q').value.trim().toLowerCase();
+  let items,more='';
+  if(q){const hits=ALL.filter(x=>x.l.includes(q));items=hits.slice(0,80).map(x=>x.t);if(hits.length>80)more=`আরও ${hits.length-80}টা আছে, আরেকটু নির্দিষ্ট করে লিখুন`}
+  else items=TAX[st.si].cats[st.ci].items;
+  $('topics').innerHTML=items.length?items.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${t===st.topic}">${esc(t)}</button>`).join('')+(more?`<div class="more">${more}</div>`:''):`<span class="sel">তালিকায় নেই। "${esc($('q').value.trim())}" নিজের টপিক হিসেবে ব্যবহার হবে, বোতাম চাপুন।</span>`;
+  const c=curCat();
+  $('sel').innerHTML=`নির্বাচিত টপিক: <b>${esc(st.topic)}</b><br>${esc(c.bn)} · <span class="lv ${c.lv}">${LVBN[c.lv]}</span> · সাজেস্টেড মোড: ${MODEBN[c.mode]}`;
+}
+function renderHist(){$('hist').innerHTML=st.hist.length?st.hist.map(h=>`<button class="chip" data-h="${esc(h)}">${esc(h)}</button>`).join(''):'<span class="sel">এখনো কিছু নেই</span>'}
+function copy(text,btn){
+  const done=()=>{const o=btn.textContent;btn.textContent='কপি হয়েছে ✓';btn.classList.add('ok');setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1400)};
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()};
+  try{navigator.clipboard.writeText(text).then(done,fb)}catch(e){fb()}
+}
+function pick(name){const f=find(name);st.topic=f?f.c.items.find(t=>t.toLowerCase()===name.toLowerCase()):name;if(f){st.si=f.si;st.ci=f.ci}}
+function run(){
+  st.seed=Math.floor(Math.random()*2e9)+1;
+  st.hist=[st.topic,...st.hist.filter(h=>h!==st.topic)].slice(0,12);
+  save();renderSec();renderCats();renderTopics();renderHist();make();
+}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mode=b.dataset.m;if(st.mode==='icon'&&st.ar==='16:9'){st.ar='1:1';$('ar').value='1:1'}save();renderMode();make()});
+$('sec').addEventListener('change',()=>{st.si=+$('sec').value;st.ci=0;$('q').value='';renderCats();renderTopics();save()});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.ci=+b.dataset.c;const c=TAX[st.si].cats[st.ci];st.topic=c.items[0];st.mode=c.mode;$('q').value='';renderMode();run()});
+$('topics').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;pick(b.dataset.t);run()});
+$('hist').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;pick(b.dataset.h);$('q').value=find(st.topic)?'':st.topic;run()});
+$('q').addEventListener('input',renderTopics);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=$('q').value.trim();if(q){pick(q);run()}}});
+$('go').addEventListener('click',()=>{const q=$('q').value.trim();if(q)pick(q);run()});
+$('again').addEventListener('click',run);
+['n','tool','ar','lay','itxt'].forEach(id=>{$(id).value=String(st[id]);$(id).addEventListener('change',()=>{st[id]=id==='n'?+$(id).value:$(id).value;save();make()})});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=out[+b.dataset.i];copy(b.dataset.w==='p'?o.p:o.title,b)});
+document.querySelector('.meta').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copy(b.dataset.copy==='kw'?kwText:negText,b)});
+$('copyAll').addEventListener('click',e=>copy(out.map((o,i)=>`${i+1}. ${o.p}\nTitle: ${o.title}`).join('\n\n')+`\n\nKeywords: ${kwText}\n\nNegative prompt: ${negText}`,e.currentTarget));
+renderMode();renderSec();renderCats();renderTopics();renderHist();make();
+}
+</script>
+
+<div class="pwa" id="inst" hidden><span>কম্পিউটারে অ্যাপ হিসেবে ইনস্টল করবেন?</span><button id="instBtn">ইনস্টল</button><button class="x" id="instX" aria-label="বন্ধ">✕</button></div>
+<div class="pwa" id="upd" hidden><span>নতুন ভার্সন এসেছে</span><button id="updBtn">রিফ্রেশ</button></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;let skip=false;try{skip=localStorage.getItem('sps-noinst')==='1'}catch(_){}if(!skip)$('inst').hidden=false});
+$('instBtn').addEventListener('click',async()=>{$('inst').hidden=true;if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(_){}deferred=null});
+$('instX').addEventListener('click',()=>{$('inst').hidden=true;try{localStorage.setItem('sps-noinst','1')}catch(_){}});
+window.addEventListener('appinstalled',()=>{$('inst').hidden=true});
+const net=()=>{const b=$('offl');if(!navigator.onLine){b.textContent='অফলাইনে চলছে';b.hidden=false}else b.hidden=true};
+window.addEventListener('online',net);window.addEventListener('offline',net);net();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)$('upd').hidden=false})});
+    }).catch(()=>{});
+  });
+  $('updBtn').addEventListener('click',()=>location.reload());
+}
+}
+</script>
+</body>
+</html>
