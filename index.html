@@ -691,6 +691,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const fmtD=d=>d.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'});
 const daysTo=d=>Math.ceil((d-new Date(new Date().toDateString()))/864e5);
 function dl(name,text,type){
+  let framed=true;try{framed=window.self!==window.top}catch(e){}if(framed)return false;
   try{const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return true}catch(e){return false}
 }
 function goGen(topic,mode){if(topic){pick(topic)}if(mode){st.mode=mode;renderMode()}run();location.hash='gen'}
