@@ -92,6 +92,85 @@ body:not(.m-icon) .iconly{display:none!important}
 body.m-holo .txtopt{display:none!important}
 .cats .chip{font-size:14px;min-height:36px;padding:5px 12px}
 .more{font-size:13px;color:var(--muted);margin-top:6px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.top .in{grid-template-columns:minmax(0,1fr)}.rules-mini{justify-content:flex-start}}
+@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.num{font-size:22px}}
+.page[hidden]{display:none!important}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line);scrollbar-width:thin}
+@media(min-width:901px){.tabs{position:sticky;top:0;z-index:5}}
+.tabs a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:8px;min-height:40px;display:flex;align-items:center;white-space:nowrap}
+.tabs a:hover{background:color-mix(in srgb,var(--sky) 25%,transparent)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.serbar[hidden]{display:none!important}
+.serbar{background:var(--or);color:#10223a;padding:8px max(5vw,16px);font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.serbar .btn{border-color:#10223a;color:#10223a}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
+.ph h2{font-size:clamp(28px,4vw,40px)}
+.ph p{color:var(--muted);max-width:75ch;margin:8px 0 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h3,.pcard h3{font-size:18px;margin:0 0 10px}
+.hint{color:var(--muted);font-size:14px;margin:6px 0}
+.fl{display:grid;gap:4px;font-size:14px;color:var(--muted);margin:10px 0}
+textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);resize:vertical}
+.ul{margin:6px 0 0;padding-left:20px;font-size:15px}.ul li{margin:5px 0}
+.list2{display:grid;gap:10px;margin-top:12px}
+.ev{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.ev.now{border-left-color:#1f9d5a}.ev.last{border-left-color:var(--or)}.ev.late{border-left-color:#d33b3b;opacity:.85}.ev.soon{border-left-color:var(--sky)}
+.ev .en{color:var(--muted);font-family:Inter,sans-serif;font-size:13px}
+.meta2{font-size:13px;color:var(--muted);margin:2px 0 4px}
+.st{font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;display:inline-block}
+.st.now{background:#d4f2e1;color:#0d5c32}.st.last{background:#ffe6cc;color:#8a3d00}.st.late{background:#ffd9d9;color:#8f1b1b}.st.soon{background:light-dark(#dcefff,#14385a);color:light-dark(#0b4a7a,#cfe6ff)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)}
+.links a:hover{border-color:var(--sky)}
+.score{margin-top:10px}
+.ckhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ckhead h3{margin:0}
+.ckg{border:0;padding:0;margin:14px 0 0}
+.ckg legend{font-weight:600;margin-bottom:4px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer}
+.ck input{width:20px;height:20px;min-height:0;margin-top:3px;flex:none;accent-color:#1f9d5a}
+.ck input:checked+span{color:var(--muted);text-decoration:line-through}
+.scout{margin-top:12px;display:grid;gap:6px}
+.sc{border-radius:8px;padding:8px 12px;font-size:14px}
+.sc.bad{background:#ffd9d9;color:#8f1b1b}.sc.warn{background:#ffe6cc;color:#8a3d00}.sc.ok{background:#d4f2e1;color:#0d5c32}
+.acts .sel2{width:auto;min-width:150px;flex:1 1 150px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.pcard{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.pcard.on{border:2px solid var(--or)}
+.pcard p{margin:0;font-size:15px}
+.pcard dl,.dl2{margin:4px 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.pcard dt,.dl2 dt{font-weight:600}.pcard dd,.dl2 dd{margin:0}
+.pcard a{color:var(--ink);font-size:14px;margin-top:auto}
+.pcard .btn{align-self:flex-start;margin-top:auto}
+.cv{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.cv p{margin:4px 0 12px;font:14px/1.55 Inter,sans-serif;overflow-wrap:anywhere}
+.cv .pre{white-space:pre-wrap}
+.hd2{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.opts.ex{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.tbl th,.tbl td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;color:var(--muted);font-size:13px}
+.tbl .r{text-align:right;white-space:nowrap}
+.tbl code{font-size:13px;overflow-wrap:anywhere}
+.tbl select,.tbl input{min-height:36px;font-size:14px;padding:4px 8px}
+.tbl .num{width:90px;text-align:right}
+.fix{font-size:13px;color:var(--muted);margin:6px 0}
+.ser{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.ser.on{border:2px solid var(--or)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.stat b{font:600 clamp(22px,3vw,28px)/1.2 Outfit,Inter,sans-serif;white-space:nowrap}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bt{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bt i{display:block;height:100%;background:var(--or)}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+@media(max-width:600px){.ev{flex-direction:column;align-items:flex-start}.ser{flex-direction:column}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}.stack td:empty{display:none}}
 .pwa{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:15px;box-shadow:0 6px 24px #0004;z-index:9;max-width:calc(100vw - 32px)}
 .pwa[hidden]{display:none}
 .pwa button{font:600 14px "Hind Siliguri",sans-serif;border:0;border-radius:8px;padding:8px 12px;min-height:40px;background:var(--or);color:#10223a;cursor:pointer}
@@ -112,8 +191,20 @@ body.m-holo .txtopt{display:none!important}
     </div>
   </div>
 </header>
+<nav class="tabs" id="tabs" aria-label="সেকশন">
+  <a href="#gen" data-p="gen">প্রম্পট জেনারেটর</a>
+  <a href="#plan" data-p="plan">A · প্ল্যানিং</a>
+  <a href="#check" data-p="check">B · রিজেকশন চেক</a>
+  <a href="#platforms" data-p="platforms">C · প্ল্যাটফর্ম</a>
+  <a href="#tools" data-p="tools">D · জেনারেটর সেটিং</a>
+  <a href="#export" data-p="export">E · এক্সপোর্ট</a>
+  <a href="#series" data-p="series">F · সিরিজ</a>
+  <a href="#track" data-p="track">G · ট্র্যাকার</a>
+  <a href="#video" data-p="video">H · ভিডিও</a>
+</nav>
+<div class="serbar" id="serbar" hidden></div>
 
-<main class="app">
+<main class="app page" id="p-gen">
   <aside class="ctl">
     <h2>কী বানাবেন</h2>
     <div class="chips" id="modes"><button class="chip" data-m="holo">হলোগ্রাম ছবি</button><button class="chip" data-m="icon">আইকন সেট</button><button class="chip" data-m="gen">সাধারণ ছবি ও ইলাস্ট্রেশন</button></div>
@@ -128,7 +219,7 @@ body.m-holo .txtopt{display:none!important}
     <h2>সেটিংস</h2>
     <div class="opts">
       <label>সংখ্যা<select id="n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
-      <label>AI টুল<select id="tool"><option value="mj">Midjourney</option><option value="ff">Firefly</option><option value="gen">ChatGPT / Gemini</option><option value="leo">Leonardo</option></select></label>
+      <label>AI টুল<select id="tool"><option value="mj">Midjourney</option><option value="ff">Firefly</option><option value="gen">ChatGPT / Gemini</option><option value="leo">Leonardo</option><option value="ideo">Ideogram</option><option value="bing">Designer / Bing</option></select></label>
       <label>সাইজ<select id="ar"><option>16:9</option><option>3:2</option><option>4:3</option><option>1:1</option><option>9:16</option></select></label>
     </div>
     <div class="opts" style="margin-top:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
@@ -181,6 +272,169 @@ body.m-holo .txtopt{display:none!important}
   </section>
 </main>
 
+<section class="page wrap" id="p-plan" hidden>
+  <div class="ph"><h2>মার্কেট রিসার্চ ও সিজনাল প্ল্যানিং</h2><p>সামনের ১২ মাসের উৎসব আর কবের মধ্যে আপলোড করা উচিত। ইসলামিক উৎসবের তারিখ চাঁদ দেখার উপর নির্ভর করে, তাই আনুমানিক।</p></div>
+  <div class="grid2">
+    <div class="panel"><h3>সিজনাল ক্যালেন্ডার</h3><div class="chips" id="evFilter"></div><div class="list2" id="evList"></div></div>
+    <div class="panel">
+      <h3>টপিক রিসার্চ</h3>
+      <label class="fl">টপিক<input id="rsTopic" type="text" placeholder="যেমন: Ramadan background"></label>
+      <div class="links" id="rsLinks"></div>
+      <h3 style="margin-top:18px">প্রতিযোগিতা মাপুন</h3>
+      <p class="hint">Adobe Stock-এ টপিকটা সার্চ করে মোট কতটা ফলাফল এসেছে সেটা লিখুন। AI ফিল্টার চালু রেখে AI ছবি কতটা আছে সেটাও লিখুন।</p>
+      <div class="opts" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <label>মোট ফলাফল<input id="rsTotal" type="number" min="0" inputmode="numeric" placeholder="যেমন 85000"></label>
+        <label>এর মধ্যে AI<input id="rsAi" type="number" min="0" inputmode="numeric" placeholder="যেমন 20000"></label>
+      </div>
+      <div class="score" id="rsScore"></div>
+      <h3 style="margin-top:18px">নিস খোঁজার প্রশ্ন</h3>
+      <ul class="ul">
+        <li>প্রথম পাতার ছবিগুলো কি পুরোনো বা একঘেয়ে? তাহলে নতুন স্টাইলে সুযোগ আছে।</li>
+        <li>কোন সাইজ বা ফরম্যাট কম আছে: vertical, banner, PNG, আইকন সেট, প্যাটার্ন?</li>
+        <li>টপিক + নির্দিষ্ট ব্যবহার মিলিয়ে দেখুন, যেমন "Ramadan sale banner" বা "SEO icon set"।</li>
+        <li>দক্ষিণ এশীয় বা বাংলাদেশি বিষয় (পহেলা বৈশাখ, Eid) নিয়ে বিদেশি কনট্রিবিউটর কম কাজ করে, তাই আপনার সুবিধা।</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="page wrap" id="p-check" hidden>
+  <div class="ph"><h2>রিজেকশন প্রতিরোধ, IP ও AI-ডিসক্লোজার</h2><p>আপলোডের আগে প্রতিটা ব্যাচ এই চেকলিস্ট দিয়ে মিলিয়ে নিন। টিক দেওয়া ঘরগুলো এই ব্রাউজারে মনে থাকে।</p></div>
+  <div class="grid2">
+    <div class="panel"><div class="ckhead"><h3>চেকলিস্ট</h3><span id="ckCount"></span><button class="btn sm" id="ckReset">সব খালি করুন</button></div><div id="ckList"></div></div>
+    <div class="panel">
+      <h3>টাইটেল ও কিওয়ার্ড স্ক্যানার</h3>
+      <p class="hint">টাইটেল, কিওয়ার্ড বা প্রম্পট পেস্ট করুন। স্ক্যানার ব্র্যান্ড, ট্রেডমার্ক, শিল্পী বা চরিত্রের নাম, AI প্যারামিটার আর Adobe-এর সীমা চেক করবে।</p>
+      <label class="fl">টাইটেল<input id="scTitle" type="text"></label>
+      <label class="fl">কিওয়ার্ড (কমা দিয়ে)<textarea id="scKw" rows="3"></textarea></label>
+      <label class="fl">প্রম্পট (ঐচ্ছিক)<textarea id="scPr" rows="3"></textarea></label>
+      <div class="acts"><button class="btn solid" id="scRun">স্ক্যান করুন</button><button class="btn" id="scBatch">জেনারেটরের ব্যাচ স্ক্যান</button></div>
+      <div id="scOut" class="scout"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page wrap" id="p-platforms" hidden>
+  <div class="ph"><h2>মাল্টি-প্ল্যাটফর্ম</h2><p>একই ছবি একাধিক জায়গায় বিক্রি করুন। প্রতিটা প্ল্যাটফর্মের নিয়ম আলাদা, আর নিয়ম বদলায়। আপলোডের আগে প্ল্যাটফর্মের নিজের পেজ একবার দেখে নিন।</p></div>
+  <div class="pgrid" id="plCards"></div>
+  <div class="panel" style="margin-top:20px">
+    <div class="ckhead"><h3>মেটাডেটা কনভার্টার</h3><span class="hint" id="cvInfo"></span></div>
+    <p class="hint">জেনারেটরের ব্যাচ থেকে প্রতিটা প্ল্যাটফর্মের নিয়ম অনুযায়ী টাইটেল আর কিওয়ার্ড বানায়।</p>
+    <div class="opts" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><label>প্রম্পট নম্বর<select id="cvIdx"></select></label><label>প্ল্যাটফর্ম<select id="cvPl"></select></label></div>
+    <div id="cvOut"></div>
+  </div>
+</section>
+
+<section class="page wrap" id="p-tools" hidden>
+  <div class="ph"><h2>জেনারেটর অনুযায়ী সেটিং</h2><p>কোন AI টুলে কী সেটিং দেবেন। জেনারেটরের "AI টুল" অপশন বদলালে প্রম্পটের শেষের অংশ নিজে থেকেই সেই টুলের মতো হয়ে যায়। ফ্রি প্ল্যানের সীমা প্রায়ই বদলায়, টুলের সাইটে দেখে নিন।</p></div>
+  <div class="pgrid" id="tlCards"></div>
+</section>
+
+<section class="page wrap" id="p-export" hidden>
+  <div class="ph"><h2>CSV/JSON এক্সপোর্ট ও ফাইলের নাম</h2><p>জেনারেটরের ব্যাচ থেকে Adobe Stock CSV বানান। ছবিগুলোর নাম এখানকার ফাইলনেমের সাথে হুবহু মিলতে হবে।</p></div>
+  <div class="panel">
+    <div class="opts ex">
+      <label>নামের ধরন<select id="exPat"><option value="topic">topic-01</option><option value="topicstyle">topic-style-01</option><option value="date">topic-YYMMDD-01</option><option value="series">series-topic-01</option></select></label>
+      <label>শুরুর নম্বর<input id="exStart" type="number" min="1" value="1" inputmode="numeric"></label>
+      <label>এক্সটেনশন<select id="exExt"><option>jpg</option><option>png</option><option>mp4</option><option>mov</option></select></label>
+      <label>Adobe ক্যাটাগরি<select id="exCat"></select></label>
+    </div>
+    <div class="acts" style="margin-top:12px">
+      <button class="btn solid" id="exCsv">Adobe CSV ডাউনলোড</button>
+      <button class="btn" id="exJson">JSON ডাউনলোড</button>
+      <button class="btn" id="exTxt">প্রম্পট TXT ডাউনলোড</button>
+      <button class="btn" id="exNames">ফাইলনেম কপি</button>
+      <button class="btn" id="exCopyCsv">CSV কপি</button>
+    </div>
+    <p class="hint" id="exMsg"></p>
+    <div class="scroll"><table class="tbl" id="exTbl"></table></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel"><h3>ফাইলের নামের নিয়ম</h3><ul class="ul">
+      <li>Adobe CSV-তে ফাইলনেম এক্সটেনশনসহ সর্বোচ্চ ৩০ অক্ষর। অ্যাপ নিজে থেকে ছোট করে দেয়।</li>
+      <li>শুধু ছোট হাতের ইংরেজি অক্ষর, সংখ্যা আর হাইফেন রাখুন। স্পেস বা বাংলা অক্ষর দেবেন না।</li>
+      <li>টাইটেল সর্বোচ্চ ৭০ অক্ষর, কমা ছাড়া। কিওয়ার্ড সর্বোচ্চ ৫০টা, গুরুত্ব অনুযায়ী সাজানো।</li>
+      <li>CSV-এর হেডার হুবহু রাখতে হয়: Filename, Title, Keywords, Category, Releases।</li>
+      <li>Excel দিয়ে খুললে "CSV UTF-8" হিসেবে সেভ করুন।</li>
+    </ul></div>
+    <div class="panel"><h3>ছবির নাম একসাথে বদলানো (ফ্রি)</h3><ul class="ul">
+      <li>AI থেকে ছবি যে ক্রমে বানিয়েছেন, সেই ক্রমেই একটা ফোল্ডারে রাখুন।</li>
+      <li>Windows-এ ফ্রি <b>Microsoft PowerToys → PowerRename</b> দিয়ে একসাথে নাম বদলান। অথবা "ফাইলনেম কপি" করে একটা একটা করে বসান।</li>
+      <li>Contributor Portal-এ ছবি আপলোড করুন → New ট্যাব → <b>Upload CSV</b>। তাহলে সব মেটাডেটা একসাথে বসে যাবে।</li>
+      <li>এরপরও প্রতিটা ছবিতে "Created using generative AI" টিক দিতে হবে।</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="page wrap" id="p-series" hidden>
+  <div class="ph"><h2>সিরিজের স্টাইল ধরে রাখা</h2><p>একটা সিরিজ মানে একই রঙ, আলো আর স্টাইলে অনেক টপিকের ছবি। ক্রেতারা একই রকম দেখতে সেট কিনতে পছন্দ করে। সিরিজ চালু থাকলে জেনারেটরের সব প্রম্পট সেই স্টাইলে লক থাকে, শুধু বিষয় আর পোজ বদলায়।</p></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>নতুন সিরিজ</h3>
+      <label class="fl">নাম<input id="srName" type="text" placeholder="যেমন: Navy Tech 2027"></label>
+      <div class="opts" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <label>রঙের প্যালেট<select id="srPal"></select></label>
+        <label>মুড<select id="srMood"></select></label>
+        <label>লাইটিং<select id="srLight"></select></label>
+        <label>কম্পোজিশন<select id="srComp"></select></label>
+        <label>ক্যামেরা<select id="srCam"></select></label>
+        <label>হলোগ্রাম স্টাইল<select id="srH"></select></label>
+        <label>আইকন স্টাইল<select id="srI"></select></label>
+        <label>Seed (Midjourney)<input id="srSeed" type="number" min="0" inputmode="numeric"></label>
+      </div>
+      <label class="fl">সিরিজের টপিক তালিকা (প্রতি লাইনে একটা)<textarea id="srTopics" rows="4" placeholder="SEO&#10;Cloud Computing&#10;Data Security"></textarea></label>
+      <div class="acts"><button class="btn solid" id="srSave">সেভ ও চালু করুন</button><button class="btn" id="srOff">সিরিজ বন্ধ</button></div>
+    </div>
+    <div class="panel"><h3>সেভ করা সিরিজ</h3><div id="srList" class="list2"></div>
+      <h3 style="margin-top:18px">টিপস</h3><ul class="ul">
+        <li>একটা সিরিজে ১০–২০টা <b>আলাদা টপিক</b> রাখুন। একই টপিকের অনেক ভ্যারিয়েশন দিলে Adobe "similar content" বলে রিজেক্ট করে।</li>
+        <li>Midjourney-তে একই seed আর একটা রেফারেন্স ছবি (--sref) দিলে স্টাইল আরও এক রকম থাকে।</li>
+        <li>টাইটেলে সিরিজের নাম দেবেন না। কিওয়ার্ডে স্টাইল শব্দ (যেমন navy, minimal) রাখুন।</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="page wrap" id="p-track" hidden>
+  <div class="ph"><h2>পারফরম্যান্স ট্র্যাকিং ও আবার জমা দেওয়া</h2><p>কোন ছবি কোথায় জমা দিলেন, কোনটা অ্যাকসেপ্ট বা রিজেক্ট হলো, কত বিক্রি হলো, সব রাখুন। ডেটা শুধু এই ব্রাউজারে থাকে, তাই মাঝে মাঝে ব্যাকআপ নিন।</p></div>
+  <div class="stats" id="tkStats"></div>
+  <div class="panel" style="margin-top:16px">
+    <div class="acts">
+      <button class="btn solid" id="tkAddBatch">জেনারেটরের ব্যাচ যোগ করুন</button>
+      <select id="tkFilter" class="sel2"><option value="">সব অবস্থা</option></select>
+      <input id="tkSearch" type="search" placeholder="টপিক বা ফাইল খুঁজুন" class="sel2">
+      <button class="btn" id="tkBackup">ব্যাকআপ (JSON)</button>
+      <label class="btn filebtn">রিস্টোর<input type="file" id="tkRestore" accept=".json,application/json"></label>
+      <button class="btn" id="tkCsv">CSV</button>
+    </div>
+    <p class="hint" id="tkMsg"></p>
+    <div class="scroll"><table class="tbl" id="tkTbl"></table></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel"><h3>রিজেকশনের কারণ</h3><div id="tkReasons"></div></div>
+    <div class="panel"><h3>সেরা টপিক</h3><div id="tkTop"></div></div>
+  </div>
+</section>
+
+<section class="page wrap" id="p-video" hidden>
+  <div class="ph"><h2>ভিডিও ও MOGRT</h2><p>AI ভিডিওর জন্য প্রম্পট বানান, আর জমা দেওয়ার আগে Adobe-এর শর্তগুলো মিলিয়ে নিন।</p></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>ভিডিও প্রম্পট বিল্ডার</h3>
+      <label class="fl">টপিক<input id="vdTopic" type="text"></label>
+      <div class="opts" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <label>ধরন<select id="vdType"></select></label>
+        <label>ক্যামেরা<select id="vdCam"></select></label>
+        <label>দৈর্ঘ্য<select id="vdDur"><option value="6">৬ সেকেন্ড</option><option value="8" selected>৮ সেকেন্ড</option><option value="10">১০ সেকেন্ড</option><option value="15">১৫ সেকেন্ড</option></select></label>
+        <label>ফ্রেম<select id="vdAr"><option value="16:9">16:9 হরাইজন্টাল</option><option value="9:16">9:16 ভার্টিক্যাল</option></select></label>
+      </div>
+      <div class="acts" style="margin-top:12px"><button class="btn solid" id="vdGo">৫টা ভিডিও প্রম্পট</button><button class="btn" id="vdCopy">সব কপি</button></div>
+      <div id="vdOut"></div>
+    </div>
+    <div class="panel"><h3>Adobe Stock ভিডিওর শর্ত</h3><div id="vdSpec"></div>
+      <h3 style="margin-top:18px">MOGRT (Motion Graphics Template)</h3><div id="vdMog"></div></div>
+  </div>
+</section>
+
 <script>
 {
 const TAX=[{"id":"ai","bn":"AI কনসেপ্ট (হলোগ্রাম)","en":"AI concept topics","src":"own","cats":[{"n":"Technology & AI","bn":"টেকনোলজি ও AI","lv":"good","kind":"tech","mode":"holo","items":["AI","AI Search","Generative AI","Machine Learning","Cloud Computing","Data Analysis","Big Data","Internet of Things","Blockchain","Metaverse","Automation","5G Network","Software Development"],"ic":{"AI":"AI chip, neural network brain, chat bubble, spark symbol, circuit lines","AI Search":"search bar, magnifying glass with spark symbol, answer cards, AI chip","Generative AI":"image frame, chat bubble, magic wand, spark symbol","Machine Learning":"neural network nodes, gear, data flow, growth graph","Cloud Computing":"cloud, server stack, upload arrow, download arrow, connected devices","Data Analysis":"bar chart, pie chart, line graph, magnifying glass","Big Data":"database, binary code, network nodes, analytics dashboard","Internet of Things":"smart home, wifi signal, sensor, smartwatch, connected network","Blockchain":"chain link, connected cubes, shield, digital ledger","Metaverse":"VR headset, 3D avatar outline, portal ring, globe","Automation":"robot arm, gears, workflow arrows, checkmark","5G Network":"signal tower, wave rings, speedometer, globe","Software Development":"code brackets, app window, bug, gear"},"kw":["artificial intelligence","innovation","computer","software"]},{"n":"Cyber Security","bn":"সাইবার সিকিউরিটি","lv":"good","kind":"tech","mode":"holo","items":["Cyber Security","Data Security","Data Protection","Password Security","Two-Factor Authentication","Privacy","Cloud Security","VPN","Identity Verification"],"ic":{"Cyber Security":"shield with padlock, fingerprint, warning triangle, key","Data Security":"padlock, database with shield, encrypted file, key","Data Protection":"shield over document, user profile, checkmark, padlock","Password Security":"password field with dots, key, padlock, shield","Two-Factor Authentication":"verification code dialog, fingerprint, checkmark, padlock","Privacy":"eye with slash, shield, padlock, user profile","Cloud Security":"cloud with padlock, shield, server, key","VPN":"globe, secure tunnel, padlock, location pin","Identity Verification":"ID card, fingerprint, checkmark, user profile"},"kw":["security","cybersecurity","protection","privacy","lock"]},{"n":"Digital Marketing","bn":"ডিজিটাল মার্কেটিং","lv":"good","kind":"tech","mode":"holo","items":["SEO","Digital Marketing","Social Media Marketing","Email Marketing","Content Marketing","Influencer Marketing","Affiliate Marketing","Online Advertising","Branding","Customer Engagement"],"ic":{"SEO":"magnifying glass, ranking bar chart, upward arrow, globe, link chain","Digital Marketing":"megaphone, target, growth chart, heart and comment icons","Social Media Marketing":"heart, comment bubble, share arrow, user profile, notification bell","Email Marketing":"envelope, inbox, send arrow, notification bell","Content Marketing":"document, pencil, video play button, image frame","Influencer Marketing":"star, user profile, heart, megaphone","Affiliate Marketing":"link chain, dollar coin, network nodes, handshake","Online Advertising":"ad banner frame, click cursor, target, growth chart","Branding":"diamond, star badge, color palette, target","Customer Engagement":"heart, chat bubble, star rating, user profile"},"kw":["marketing","advertising","strategy","growth","social media"]},{"n":"Business & Finance","bn":"বিজনেস ও ফাইন্যান্স","lv":"good","kind":"tech","mode":"holo","items":["Business Strategy","Project Management","Teamwork","Startup","Leadership","Business Growth","Investment","Stock Market","Cryptocurrency","Fintech","Online Banking","Accounting","Insurance","CRM","Recruitment","KPI"],"ic":{"Business Strategy":"chess piece, target, roadmap arrow, growth chart","Project Management":"gantt chart, calendar, checklist, team icons","Teamwork":"connected people icons, puzzle pieces, handshake, gear","Startup":"rocket, light bulb, growth chart, target","Leadership":"star, upward arrow, people icons, flag","Business Growth":"rising bar chart, upward arrow, dollar coin, target","Investment":"rising candlestick chart, coin stack, percentage sign, piggy bank","Stock Market":"candlestick chart, line graph, percentage sign, globe","Cryptocurrency":"generic crypto coin, blockchain cubes, wallet, rising chart","Fintech":"credit card, mobile wallet, coin, shield","Online Banking":"bank building, credit card, coin, padlock","Accounting":"calculator, invoice document, pie chart, coin","Insurance":"umbrella, shield, house, car, heart","CRM":"user profiles, database, chat bubble, sales funnel","Recruitment":"resume document, magnifying glass over people, checkmark, handshake","KPI":"gauge meter, target, bar chart, checkmark"},"kw":["business","finance","success","management","corporate"]},{"n":"Online Shopping","bn":"অনলাইন শপিং","lv":"good","kind":"tech","mode":"holo","items":["Online Shopping","E-commerce","Online Payment","Black Friday","Cyber Monday","Delivery Tracking","Customer Service","Digital Wallet"],"ic":{"Online Shopping":"shopping cart, shopping bag, credit card, delivery box","E-commerce":"online store, shopping cart, payment card, delivery truck","Online Payment":"credit card, contactless wave, checkmark, padlock","Black Friday":"shopping bag, discount tag, percentage sign, gift box","Cyber Monday":"shopping cart, discount tag, browser window, percentage sign","Delivery Tracking":"delivery box, location pin, route line, truck","Customer Service":"headset, chat bubble, star rating, question mark","Digital Wallet":"wallet, coin, credit card, contactless wave"},"kw":["shopping","ecommerce","retail","sale","customer","payment"]},{"n":"Education & Career","bn":"শিক্ষা ও ক্যারিয়ার","lv":"good","kind":"tech","mode":"holo","items":["E-learning","Online Course","Webinar","Skill Development","Career Growth","Coding"],"ic":{"E-learning":"graduation cap, book, video play button, certificate","Online Course":"video lesson window, book, checklist, certificate","Webinar":"video window, microphone, calendar, chat bubble","Skill Development":"light bulb, gear, upward arrow, star badge","Career Growth":"stairs with arrow, briefcase, star, target","Coding":"code brackets, terminal window, gear, bug"},"kw":["education","learning","online","study","knowledge"]},{"n":"Healthcare","bn":"হেলথকেয়ার","lv":"good","kind":"tech","mode":"holo","items":["Digital Health","Telemedicine","Medical Research","Health Insurance","Mental Health","Fitness Tracking"],"ic":{"Digital Health":"heartbeat line, heart, medical cross, smartwatch","Telemedicine":"video call window, stethoscope, medical cross, chat bubble","Medical Research":"DNA helix, microscope, molecule, chart","Health Insurance":"shield with medical cross, heart, umbrella, document","Mental Health":"brain, heart, lotus, calm wave line","Fitness Tracking":"heartbeat line, running figure icon, stopwatch, flame"},"kw":["healthcare","medical","health","wellness","medicine"]},{"n":"Lifestyle & Green Tech","bn":"লাইফস্টাইল ও গ্রিন টেক","lv":"good","kind":"tech","mode":"holo","items":["Smart Home","Remote Work","Travel Booking","Smart City","Renewable Energy","Sustainability","ESG"],"ic":{"Smart Home":"house, light bulb, thermostat, wifi signal, padlock","Remote Work":"house, laptop window, video call window, clock","Travel Booking":"airplane, location pin, calendar, suitcase","Smart City":"city buildings outline, wifi signal, traffic light, network nodes","Renewable Energy":"solar panel, wind turbine, leaf, battery","Sustainability":"leaf, recycle arrows, globe, water drop","ESG":"leaf, people icons, balance scale, globe"},"kw":["lifestyle","smart","eco","environment","future"]}]},{"id":"photo","bn":"স্টক ফটো","en":"Stock photos","src":"sitemap","cats":[{"n":"Discover Stock categories & themes","bn":"মূল থিম তালিকা","lv":"good","kind":"scene","mode":"gen","items":["Animals","Architecture","Backgrounds","Business","Clipart","Drawings","Education","Family","Flags","Food","Frames","Holidays","Icons","Logos","Maps","Mockups","Nature","Patterns","People","Plants & Flowers","PNGs","Signs","Silhouettes","Skylines","Sports","Technology","Textures","Travel","Wallpaper"]},{"n":"Technology","bn":"AI কাজের জন্য সবচেয়ে ভালো","lv":"good","kind":"tech","mode":"holo","items":["Technology","AI","Artificial Intelligence","Cloud computing","Computer","CPU","Graphic cards","Information Technology","iPhone","IT support","Laptop","Magnifying glass","Metaverse","Robot","SaaS","Science","Smartphone","Video game","Virtual reality"]},{"n":"Business","bn":"কনসেপ্ট ইমেজের জন্য দারুণ","lv":"good","kind":"scene","mode":"holo","items":["Business","Business woman","Businessman","Business card background","Business card","Inflation","Recession","Credit card","Professional woman","Professional man","Business meeting","Business plan","Insurance","Accounting","Marketing","Work from home","Digital marketing"]},{"n":"Background","bn":"সবচেয়ে সহজ, বেশি চাহিদা","lv":"good","kind":"bg","mode":"gen","items":["Backgrounds","Aesthetic","Birthday banner","Black","Blue","Cool","Cute","Desktop","Fairy lights","Fall","Fire","Football","Glitter","Gold","Grass","Light","Photoshop","Pink","Red","Summer","Texture","Tie dye","Transparent","Virtual","Watercolor","Wedding","White","Wood","Zoom"]},{"n":"Border Design","bn":"ফ্রেম ও বর্ডার ডিজাইন","lv":"good","kind":"frame","mode":"gen","items":["Border design","Atari","Background border design","Black and white","Black","Book","Border background","Border clipart","Border frame","Butterfly","Card","Certificate","Colorful","Corner","Eucalyptus","Floral","Flower","Frame","Gold background","Gold","Gold border png","Heart","Lace","Leaf","Page","Simple"]},{"n":"Clipart","bn":"ক্লিপআর্ট ও কার্টুন","lv":"good","kind":"illus","mode":"gen","items":["Clipart","Apple","Baseball","Basketball","Bee","Book","Butterfly","Car","Cat","Dinosaur","Dog","Fall","Fire","Fish","Flower","Football","Happy birthday","Heart","Snowflake","Snowman","Star","Sun","Turkey","Wedding"]},{"n":"Icons","bn":"আইকন সেট","lv":"good","kind":"illus","mode":"icon","items":["Icons","App icon","Camera icon","Computer icon","Email icon","Music icon","Person icon","Phone icon","Social media icons","User icon"]},{"n":"Nature and Landscape","bn":"প্রকৃতি ও ঋতু","lv":"good","kind":"nature","mode":"gen","items":["Nature","Autumn","Beach","Desert","Fall","Farm","Flower drawing","Flower","Foliage","Forest","Garden","Lake","Mountains","Ocean","Snow","Spring","Summer","Sunset","Water","Waterfalls","Winter"]},{"n":"Food","bn":"খাবার","lv":"good","kind":"food","mode":"gen","items":["Food","American","Asian","Baking","Bakery","Barbecue","Breakfast","Cafeteria","Canned food","Cheeseburger","Chinese","Cocktail","Coffee","Drinks","Fast food","Food allergy","Food pantry","Food trucks","Healthy","Ice cream","Indian","Italian","Junk food","Mexican","Organic","Pizza","Restaurant","Soft drink","Sushi","Thai"]},{"n":"Animals and Wildlife","bn":"প্রাণী","lv":"good","kind":"animal","mode":"gen","items":["Animal","Bald eagle","Bear","Bird","Cat","Cow","Dinosaur","Dog","Duck","Farm animal","Fish","Goldfish","Goose","Horse","Horseback riding","Lion","Pet","Rabbit","Reindeer","Reptile","Shark","Tiger","Unicorn","Zoo animal"]},{"n":"Celebration","bn":"উৎসব ও অনুষ্ঠান","lv":"good","kind":"holiday","mode":"gen","items":["Celebration","Anniversary","Bachelor party","Bachelorette party","Birthday","Congratulations","Engagement","Graduation","Job promotion","Marriage","New job","Prom","Retirement"]},{"n":"Careers and Education","bn":"পেশা ও শিক্ষা (মুখ ছাড়া)","lv":"ok","kind":"scene","mode":"gen","items":["Education","Architect","Bartender","Class of 2024 banner","Class of 2024 clipart","Class of 2024 logo","Classroom","Engineer","Farmer","Firefighter","Graduation cap clipart","Graduation drawing","Graduation photos","Handyman","Lawyer","Mechanic","Personal trainer","Plumber","Police officer","Professor","Retail","Startup","Student","Teacher","Truck driver","University","Veterinarian"]},{"n":"People and lifestyle","bn":"মানুষ (মুখ ছাড়া রাখুন)","lv":"ok","kind":"scene","mode":"gen","items":["People","Family","Group","Mother","Father","Crowd of people","Homelessness"]},{"n":"Medical","bn":"অ্যানাটমি নির্ভুল রাখতে হবে","lv":"ok","kind":"scene","mode":"gen","items":["Medical","Dentist","Doctor's office","Doctor","Hospital","Human body","Medical equipment","Medicine","Nurse","Pharmacy","Physical therapy","Surgery"]},{"n":"Sports","bn":"লোগো/জার্সি এড়িয়ে চলুন","lv":"ok","kind":"scene","mode":"gen","items":["Sports","Backpacking","Baseball","Basketball","Boxing","Camping","Figure skating","Fishing","Football","Golf","Gymnastics","Hiking","Hockey","Hunting","Karate","Racing","Rock climbing","Rugby","Soccer","Softball","Surfing","Tennis","Track and field","Volleyball","Weightlifting","Yoga"]},{"n":"Mockups","bn":"ব্র্যান্ড ছাড়া মকআপ","lv":"ok","kind":"mockup","mode":"gen","items":["Mockups","Logo mockup"]}]},{"id":"hol","bn":"হলিডে ও সিজনাল","en":"Holiday","src":"sitemap","cats":[{"n":"Christmas","bn":"ক্রিসমাস (২৫ ডিসেম্বর)","lv":"good","kind":"holiday","mode":"gen","items":["Christmas photos","Animated Christmas tree","Christmas background","Christmas banner","Christmas bells","Christmas border","Christmas doodles","Christmas drawing","Christmas greetings","Christmas icons","Christmas images","Christmas lights","Christmas lights png","Christmas reindeer","Christmas socks drawing","Christmas star","Christmas tree background","Christmas tree cartoon","Christmas tree clipart","Christmas tree drawing","Christmas tree images","Christmas tree png","Christmas vector","Christmas wallpaper","Merry Christmas background","Merry Christmas drawing","Red Christmas background","Santa hat clipart","Santa hat png"]},{"n":"Halloween","bn":"হ্যালোইন (৩১ অক্টোবর)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Halloween","Halloween background","Halloween candy","Halloween clipart","Halloween drawings","Halloween ghost","Halloween png","Halloween pumpkin","Halloween vector","Halloween wallpaper","Pumpkin background","Pumpkin border","Pumpkin cartoon","Pumpkin carving","Pumpkin drawing","Pumpkin flower","Pumpkin png","Pumpkin vector"]},{"n":"Thanksgiving","bn":"থ্যাংকসগিভিং (নভেম্বর)","lv":"good","kind":"holiday","mode":"gen","items":["Happy thanksgiving","Thanksgiving background","Thanksgiving banner","Thanksgiving border","Thanksgiving cards","Thanksgiving clipart","Thanksgiving turkey","Thanksgiving wallpaper","Turkey background","Turkey cartoon","Turkey clipart","Turkey drawing","Turkey png"]},{"n":"Easter","bn":"ইস্টার (মার্চ/এপ্রিল)","lv":"good","kind":"holiday","mode":"gen","items":["Happy easter","Easter background","Easter basket","Easter bunny","Easter clipart","Easter drawings","Easter eggs","Easter images","Easter sunday","Easter vector","Easter wallpaper"]},{"n":"Diwali","bn":"দিওয়ালি (অক্টোবর/নভেম্বর)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Diwali images","Diwali background","Diwali banner","Diwali clipart","Diwali crackers","Diwali greetings","Diwali images","Diwali lamp","Diwali wishes"]},{"n":"Memorial Day","bn":"মেমোরিয়াল ডে (মে)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Memorial Day","Memorial Day background","Memorial Day banner","Memorial Day border","Memorial Day icon","Memorial Day parade","Memorial Day sale","Memorial Day wallpaper"]},{"n":"Mother's Day","bn":"মা দিবস (মে)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Mothers Day","Mothers Day background","Mothers Day banner","Mothers Day border","Mothers Day flowers","Mothers Day gift"]},{"n":"Father's Day","bn":"বাবা দিবস (জুন)","lv":"good","kind":"holiday","mode":"gen","items":["Happy Fathers Day","Fathers Day background","Fathers Day banner","Fathers Day border","Fathers Day gift"]},{"n":"4th of July","bn":"আমেরিকার স্বাধীনতা দিবস (৪ জুলাই)","lv":"good","kind":"holiday","mode":"gen","items":["Happy 4th of July","4th of July background","4th of July clipart","Independence Day photos"]},{"n":"Other Holidays","bn":"অন্যান্য উৎসব","lv":"good","kind":"holiday","mode":"gen","items":["Black History Month","Chinese New Year","Earth Day","New Year","Juneteenth","Labor Day","Mardi Gras","MLK Day","Oktoberfest","St. Patrick's Day","Valentine's Day","Veterans Day"]},{"n":"Holidays & seasonal events","bn":"সিজনাল ইভেন্ট তালিকা","lv":"good","kind":"holiday","mode":"gen","items":["Black Friday","Christmas","Diwali","Earth Day","Easter","Fall","Father's Day","Fourth of July","Graduation","Halloween","Hanukkah","Juneteenth","Labor Day","Lunar New Year","Mental Health Awareness Month","Mother's Day","Memorial Day","New Year's","Pride Month","Summer","Thanksgiving","Valentine's Day","Winter"]}]},{"id":"vid","bn":"স্টক ভিডিও","en":"Stock videos","src":"sitemap","cats":[{"n":"Stock Video Categories","bn":"ভিডিও মূল ক্যাটাগরি","lv":"good","kind":"video","mode":"gen","items":["Animation","Backgrounds","Animal","Motion graphics","Business","City","Drone","AI","Healthcare","Food","Video effects","Hobby and leisure","Travel","Wildlife","Nature","Sports","Holidays","Space","Health & wellness","Birds","Humor","Dogs","Green screen effects","Overlays","Forces of Nature","People","Music","Country","Beauty","Technology","Finance","Objects","Religion","Astronomy","Vehicles","Environment","Christmas","Agriculture","Military","Occupation","Commerce","Climate","Landmarks","Devices"]},{"n":"Production footage","bn":"AI ভিডিওর জন্য সবচেয়ে সহজ","lv":"good","kind":"video","mode":"gen","items":["4K","Video Templates","Animation","Background","Drone","Effect","Green screen background","HD clips","Motion graphics","Timelapse","Video loops"]},{"n":"Nature and Landscape footage","bn":"প্রকৃতি ভিডিও","lv":"good","kind":"video","mode":"gen","items":["Nature","Clouds","Fire","Rain","Sky","Snow","Space","Weather"]},{"n":"Animal and Wildlife footage","bn":"প্রাণী ভিডিও","lv":"ok","kind":"video","mode":"gen","items":["Wildlife","Bear","Bird","Cat","Cow","Dog","Duck","Farm animal","Fish","Goldfish","Goose","Horse","Horseback riding","Jungle","Lion","Pets","Rabbit","Reptile","Shark","Tiger","Zoo animal"]},{"n":"Holiday footage","bn":"উৎসব ভিডিও","lv":"good","kind":"video","mode":"gen","items":["Holidays","4th of July","Black History Month","Chinese New Year","Christmas","Earth Day","Easter","Halloween","Happy New Year","Mardi Gras","MLK Day","Oktoberfest","St. Patrick's Day","Thanksgiving","Valentine's Day","Veterans Day"]},{"n":"People and Lifestyle footage","bn":"লাইফস্টাইল ভিডিও","lv":"ok","kind":"video","mode":"gen","items":["Lifestyle","Cooking","Meditation","Walking","Wellness","Yoga"]},{"n":"Architecture footage","bn":"স্থাপত্য ভিডিও","lv":"ok","kind":"video","mode":"gen","items":["Architecture","Building","Houses","Interior design","Swimming pool"]},{"n":"Sports footage","bn":"স্পোর্টস ভিডিও","lv":"ok","kind":"video","mode":"gen","items":["Sports","Baseball","Basketball","Boxing","Camping","Fishing","Football","Golf","Gymnastics","Hiking","Karate","Racing","Rock climbing","Rugby","Soccer","Softball","Surfing","Volleyball","Weightlifting"]},{"n":"Stock Video Templates","bn":"টেমপ্লেট","lv":"ok","kind":"video","mode":"gen","items":["Motion Graphics Templates","Premiere Pro Templates","After Effects Templates"]}]},{"id":"geo","bn":"জিওগ্রাফি","en":"Geography","src":"sitemap","cats":[{"n":"Flags","bn":"পতাকা: রং/অনুপাত নির্ভুল হতে হবে, AI দিয়ে ঝুঁকিপূর্ণ","lv":"avoid","kind":"scene","mode":"gen","items":["Afghanistan flag","African flags","American flag","American flag background","American flag clipart","Argentina flag","Asian flags","Australia flag","Austria flag","Bahrain flag","Bangladesh flag","Belgium flag","Bermuda flag","Bhutan flag","Brazil flag","Buddhist flag","Cambodia flag","Canada flag","Caribbean flags","Chile flag","China flag","Croatia flag","Cuba flag","Denmark flag","Dubai flag","Dutch flag","Egypt flag","England flag","European flags","Finland flag","Flag background","French flag","Ghana flag","Greek flag","Hindu flag","Hong Kong flag","Hungary flag","Iceland flag","India flag","Indonesia flag","Iran flag","Iraq flag","Islamic flag","Israel flag","Italian flag","Japan flag","Kannada flag","Karnataka flag","Kashmir flag","Kenya flag","Lesbian flag","London flag","Malaysia flag","Maldives flag","Mexican flag","Morocco flag","Muslim flag","Nepal flag","Netherlands flag","New Zealand flag","Nigeria flag","Norway flag","Oman flag","Pakistan flag","Palestine flag","Philippine flag","Polish flag","Portugal flag","Qatar flag","Russia flag","Saudi Arabia flag","Singapore flag","Spain flag","Sri Lanka flag","Sweden flag","Thailand flag","Tibet flag","Tiranga flag","Turkey flag","UAE flag","United Kingdom flag","USA flag","Vietnam flag","West Indies flag"]},{"n":"Maps","bn":"মানচিত্র: সীমানা ভুল হলে রিজেক্ট","lv":"avoid","kind":"illus","mode":"gen","items":["Africa map outline","Argentina map","Asia map outline","Assam map","Bangalore map","Bengal in India map","Bermuda map","Brazil map","Central Asia map","Chile map","China map","Cuba map","East west north south map","Egypt map","Europe map outline","France map outline","French map","Himalayas map","Hong Kong map","India map","Indian ocean map","Iran map","Israel map","Kashmir map","Map symbols","Nepal map","Old India map","Pakistan map","Palestine map","Poland map","Taiwan map","Tamilnadu map","Treasure map","World map design","World map image"]},{"n":"Other geography","bn":"অন্যান্য","lv":"ok","kind":"scene","mode":"gen","items":["Geography photos"]}]},{"id":"ext","bn":"অতিরিক্ত AI-বান্ধব ক্যাটাগরি","en":"Extra AI-friendly categories","src":"own","cats":[{"n":"Seamless Patterns","bn":"সিমলেস প্যাটার্ন","lv":"good","kind":"pattern","mode":"gen","items":["Floral seamless pattern","Geometric pattern","Polka dot pattern","Stripes pattern","Chevron pattern","Damask pattern","Paisley pattern","Tropical leaves pattern","Boho pattern","Christmas pattern","Halloween pattern","Kids pattern","Leopard print","Zebra print","Camouflage pattern","Terrazzo pattern","Memphis pattern","Islamic geometric pattern","Japanese wave pattern","Art deco pattern","Abstract line pattern","Watercolor pattern","Fruit pattern","Coffee pattern","Gingham pattern","Plaid tartan","Herringbone pattern","Hexagon pattern","Doodle pattern","Star pattern"]},{"n":"Textures","bn":"টেক্সচার","lv":"good","kind":"bg","mode":"gen","items":["Marble texture","Paper texture","Kraft paper","Crumpled paper","Concrete texture","Wood grain","Linen fabric","Denim texture","Leather texture","Brick wall","Rust metal","Brushed metal","Gold foil","Silver foil","Glitter texture","Sand texture","Stone texture","Water ripple","Ice texture","Grunge texture","Watercolor paper","Canvas texture","Velvet fabric","Silk fabric","Smoke texture","Holographic foil","Plaster wall","Rice paper","Cork board","Slate texture"]},{"n":"Abstract & Gradient","bn":"অ্যাবস্ট্রাক্ট ও গ্রেডিয়েন্ট","lv":"good","kind":"bg","mode":"gen","items":["Gradient background","Mesh gradient","Fluid art","Liquid marble","3D waves","Abstract shapes","Glassmorphism background","Neon lines","Light rays","Particles background","Low poly background","Geometric 3D","Paper cut layers","Alcohol ink","Swirl background","Holographic gradient","Aurora gradient","Duotone abstract","Blob shapes","Grain gradient","Dark luxury background","Pastel background","Minimal background","Podium display","Product stage","Bokeh abstract","Wavy lines","Halftone background"]},{"n":"Flat & Vector Illustration","bn":"ফ্ল্যাট ও ভেক্টর ইলাস্ট্রেশন","lv":"good","kind":"illus","mode":"gen","items":["Flat illustration","Isometric illustration","Line art","One line drawing","Doodle set","Hand drawn elements","Watercolor illustration","Cartoon objects","Kawaii objects","Sticker set","Coloring page","Silhouette set","Infographic elements","Arrows set","Badges and labels","Speech bubbles","Boho illustration","Botanical illustration","Vintage engraving","Retro 70s illustration","Y2K elements","Pop art","Children book illustration","Paper craft","Clay 3D illustration","Low poly illustration","Geometric shapes set","Decorative dividers"]},{"n":"Plants & Flowers","bn":"গাছ ও ফুল","lv":"good","kind":"nature","mode":"gen","items":["Rose","Tulip","Sunflower","Lotus","Cherry blossom","Orchid","Lavender","Daisy","Peony","Hibiscus","Water lily","Succulent","Cactus","Monstera leaf","Palm leaf","Fern","Eucalyptus","Wildflowers","Flower bouquet","Floral wreath","Flower arrangement","Dried flowers","Houseplant","Bonsai","Moss","Tropical leaves","Autumn leaves","Pressed flowers","Watercolor flowers","Flower field"]},{"n":"Seasons & Weather","bn":"ঋতু ও আবহাওয়া","lv":"good","kind":"nature","mode":"gen","items":["Spring","Summer","Autumn","Winter","Rain","Rainbow","Snowfall","Fog","Thunderstorm","Sunrise","Sunset","Golden hour","Blue hour","Starry night","Milky way","Northern lights","Full moon","Clouds","Sky background","Monsoon","Frost","Heat wave"]},{"n":"Landscapes & Travel","bn":"ল্যান্ডস্কেপ ও ভ্রমণ","lv":"good","kind":"nature","mode":"gen","items":["Mountain lake","Tropical beach","Island","Rice terrace","Tea garden","Desert dunes","Canyon","Waterfall","Forest path","Countryside","Village","Lavender field","Wheat field","Glacier","Volcano","Coral reef","Underwater scene","Cave","River","Mangrove forest","Hot air balloon","Camping tent","Road trip","Travel flat lay","Suitcase","Travel accessories","Cabin by the lake","Lighthouse"]},{"n":"Food & Drink Extended","bn":"খাবার ও পানীয় (বিস্তারিত)","lv":"good","kind":"food","mode":"gen","items":["Biryani","Curry","Kebab","Samosa","Dumplings","Ramen","Pasta","Burger","Tacos","Salad bowl","Smoothie bowl","Fruit platter","Fresh vegetables","Spices","Fresh herbs","Bread","Croissant","Cake","Cupcake","Donut","Chocolate","Cookies","Macarons","Tea","Latte art","Fresh juice","Mocktail","Street food","Seafood","Steak","BBQ grill","Breakfast table","Vegan food","Keto food","Meal prep","Ingredients flat lay","Home cooking","Dessert","Ice cream cone","Honey"]},{"n":"Islamic & South Asian Occasions","bn":"ইসলামিক ও দক্ষিণ এশীয় উৎসব","lv":"good","kind":"holiday","mode":"gen","items":["Ramadan Kareem","Eid Mubarak","Eid al-Adha","Iftar","Mosque silhouette","Crescent moon and lantern","Islamic background","Islamic pattern","Laylat al-Qadr","Islamic New Year","Mawlid","Pohela Boishakh","Victory Day Bangladesh","Independence Day Bangladesh","International Mother Language Day","Durga Puja","Holi","Navratri","Raksha Bandhan","Onam","Pongal","Vesak","Songkran","Lohri"]},{"n":"Global Celebrations & Sales","bn":"বিশ্বজুড়ে উৎসব ও সেল","lv":"good","kind":"holiday","mode":"gen","items":["Birthday party","Wedding invitation","Baby shower","Gender reveal","Anniversary","Graduation party","Engagement","Bridal shower","Retirement party","Housewarming","Halloween party","New Year fireworks","Lunar New Year","Mid-Autumn Festival","Hanukkah","Kwanzaa","Day of the Dead","Carnival","Women's Day","Teachers' Day","Friendship Day","World Environment Day","World Health Day","Earth Hour","Black Friday sale","Cyber Monday sale","Back to school","Summer sale","Winter sale","Singles' Day","Spring sale","Flash sale"]},{"n":"Animals Extended","bn":"প্রাণী (বিস্তারিত)","lv":"good","kind":"animal","mode":"gen","items":["Cute puppy","Kitten","Bunny","Panda","Koala","Elephant","Giraffe","Zebra","Fox","Owl","Parrot","Peacock","Flamingo","Penguin","Dolphin","Whale","Sea turtle","Octopus","Jellyfish","Butterfly","Honey bee","Ladybug","Dragonfly","Hummingbird","Deer","Wolf","Royal Bengal tiger","Hedgehog","Squirrel","Fantasy dragon","Unicorn","Baby animals"]},{"n":"Kids & Education Illustration","bn":"শিশু ও শিক্ষা ইলাস্ট্রেশন","lv":"good","kind":"illus","mode":"gen","items":["School supplies","Back to school items","Classroom objects","Science lab","Space for kids","Dinosaur cartoon","Fairy tale castle","Pirate ship","Robot cartoon","Toys","Building blocks","Kids room","Playground","Nursery decor","Solar system","Ocean animals for kids","Farm animals cartoon","Vehicles for kids","Bedtime story","Rainbow and clouds"]},{"n":"Fantasy & Sci-fi","bn":"ফ্যান্টাসি ও সায়েন্স ফিকশন","lv":"good","kind":"fantasy","mode":"gen","items":["Fantasy landscape","Floating islands","Magic forest","Crystal cave","Alien planet","Space nebula","Galaxy","Astronaut","Spaceship","Cyberpunk city","Futuristic city","Steampunk","Mythical creature","Dragon","Fairy","Magic portal","Enchanted castle","Underwater kingdom","Mushroom forest","Dreamscape","Surreal art","Black hole"]},{"n":"Interior & Architecture","bn":"ইন্টেরিয়র ও স্থাপত্য","lv":"good","kind":"interior","mode":"gen","items":["Living room interior","Bedroom interior","Kitchen interior","Bathroom interior","Home office","Scandinavian interior","Boho interior","Japandi interior","Minimalist room","Luxury interior","Cafe interior","Restaurant interior","Office lobby","Coworking space","Empty room","Gallery wall room","Modern house exterior","Tiny house","Cabin in the woods","Pool villa","Balcony garden","Spiral staircase","Window light"]},{"n":"Brand-free Mockups","bn":"ব্র্যান্ড ছাড়া মকআপ","lv":"good","kind":"mockup","mode":"gen","items":["Poster frame mockup","Business card mockup","T-shirt mockup","Mug mockup","Tote bag mockup","Phone screen mockup","Laptop screen mockup","Book cover mockup","Packaging box mockup","Bottle label mockup","Cosmetic packaging mockup","Wall art mockup","Stationery mockup","Greeting card mockup","Signage mockup","Pillow mockup","Shopping bag mockup","Cap mockup","Hoodie mockup","Notebook mockup","Billboard mockup","Flyer mockup"]},{"n":"Beauty, Wellness & Lifestyle","bn":"বিউটি, ওয়েলনেস ও লাইফস্টাইল","lv":"good","kind":"scene","mode":"gen","items":["Skincare products","Spa stones","Yoga mat","Meditation","Aromatherapy","Self care flat lay","Cosmetics flat lay","Perfume bottle","Nail care","Hair care","Fitness equipment","Healthy lifestyle","Sleep and rest","Home workout","Journaling","Reading a book","Coffee and book","Cozy autumn","Hygge","Plant care"]},{"n":"Business & Office Objects","bn":"বিজনেস ও অফিসের জিনিস","lv":"good","kind":"scene","mode":"gen","items":["Workspace flat lay","Desk setup","Stationery","Calendar planner","Notebook and pen","Money and coins","Piggy bank","Calculator","Documents","Contract signing","Handshake","Charts on paper","Briefcase","Light bulb idea","Puzzle pieces","Rocket launch concept","Target and arrow","Chess strategy","Hourglass","Ladder to success"]},{"n":"AI & Future Tech Extended","bn":"AI ও ভবিষ্যৎ প্রযুক্তি (বিস্তারিত)","lv":"good","kind":"tech","mode":"holo","items":["AI agents","Prompt engineering","Large language model","Chatbot","Computer vision","Robotics","Humanoid robot","Quantum computing","Edge computing","Data center","Digital twin","AR glasses","Smart factory","Autonomous vehicle","Drone delivery","Space technology","Biotechnology","Nanotechnology","Neural interface","Green AI","Voice assistant","Cyber attack"]},{"n":"Health & Medical Objects","bn":"স্বাস্থ্য ও মেডিকেল জিনিস","lv":"ok","kind":"scene","mode":"gen","items":["Medicine pills","Vitamins","Medical mask","Stethoscope","Vaccine syringe","First aid kit","Heart health","Dental care","Eye care","Healthy diet","Hand washing","Hand sanitizer","Thermometer","Blood pressure monitor","DNA strand","Virus illustration","Lab test tubes","Accessibility","Pregnancy","Elderly care"]},{"n":"Transport & Logistics","bn":"যানবাহন ও লজিস্টিকস","lv":"ok","kind":"scene","mode":"gen","items":["Electric car charging","Bicycle","Electric scooter","Train","Airplane window view","Cargo ship","Shipping containers","Truck logistics","Motorbike","City bus","Rickshaw","Highway road","City traffic","Warehouse","Delivery parcels"]}]}];
@@ -200,9 +454,9 @@ const INTER=[
 {k:'two',v:'expanding',t:'Both of {his} hands frame the holographic {topic} interface from the sides, as if expanding it in mid-air'},
 {k:'swipe',v:'swiping',t:'{He} swipes {his} hand across holographic {topic} panels arranged in a neat semicircle'},
 {k:'point',v:'pointing at',t:'{He} points at the central element of a large holographic {topic} display in front of {him}'},
-{k:'phone',v:'using smartphone with',dev:'phone',t:'{He} holds a smartphone with its screen side facing the camera, and the holographic {topic} interface rises cleanly from the screen'},
-{k:'laptop',v:'using laptop with',dev:'laptop',pose:'sit',t:'{He} types on a laptop while the holographic {topic} interface hovers just above the keyboard'},
-{k:'desk',v:'working at computer with',dev:'desktop',pose:'sit',t:'{He} reaches toward the holographic {topic} interface projecting forward from a desktop monitor'}];
+{k:'phone',v:'using smartphone and',dev:'phone',t:'{He} holds a smartphone with its screen side facing the camera, and the holographic {topic} interface rises cleanly from the screen'},
+{k:'laptop',v:'using laptop and',dev:'laptop',pose:'sit',t:'{He} types on a laptop while the holographic {topic} interface hovers just above the keyboard'},
+{k:'desk',v:'working at computer and',dev:'desktop',pose:'sit',t:'{He} reaches toward the holographic {topic} interface projecting forward from a desktop monitor'}];
 const DEV={phone:'The smartphone is shown only from the front (screen side); the back of the phone is never visible.',laptop:'The laptop is completely plain, with no logo, no brand name and no text on the lid or body.',desktop:'The monitor and computer are completely plain, with no logo and no brand name.'};
 const PPL={m:[['Businessman','businessman in a tailored navy suit'],['Young man','young man in a casual grey hoodie'],['Man','man in a crisp white shirt with rolled-up sleeves'],['Male developer','male developer in a plain black t-shirt']],
 f:[['Businesswoman','businesswoman in a beige blazer'],['Young woman','young woman in a soft white shirt'],['Woman','woman in a light blue knit sweater'],['Female professional','female professional in a black turtleneck']]};
@@ -287,14 +541,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const dedupe=s=>s.split(' ').filter((w,i,a)=>!i||w.toLowerCase().replace(/s$/,'')!==a[i-1].toLowerCase().replace(/s$/,'')).join(' ');
 const clean=t=>t.replace(/\b(background|backgrounds|banner|clipart|png|vector|images|image|photos|photo|drawing|drawings|wallpaper|border|cartoon|footage|videos|icons|icon)\b/gi,'').replace(/\s+/g,' ').trim()||t;
-let st={mode:'holo',si:0,ci:2,topic:'SEO',n:10,tool:'mj',ar:'16:9',lay:'mix',itxt:'0',seed:12345,hist:[]};
+let st={serId:'',mode:'holo',si:0,ci:2,topic:'SEO',n:10,tool:'mj',ar:'16:9',lay:'mix',itxt:'0',seed:12345,hist:[]};
 try{const s=JSON.parse(localStorage.getItem('sps-v2')||'null');if(s)st=Object.assign(st,s)}catch(e){}
 if(!TAX[st.si]||!TAX[st.si].cats[st.ci]){st.si=0;st.ci=0}
 const save=()=>{try{localStorage.setItem('sps-v2',JSON.stringify(st))}catch(e){}};
 let out=[],kwText='',negText=NEG,ntCount=0;
 const curCat=()=>{const f=find(st.topic);return f?f.c:TAX[st.si].cats[st.ci]};
 function rng(){let s=st.seed%2147483646+1;const r=()=>(s=s*16807%2147483647)/2147483647;const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};return{r,sh}}
-const toolSfx=(ar,neg)=>st.tool==='mj'?` --ar ${ar} --style raw --no ${neg}`:st.tool==='ff'?'':` Aspect ratio ${ar}.`;
+const toolSfx=(ar,neg)=>{const S=SER();return (S?` Series style lock "${S.name}": keep exactly the same color palette, lighting, rendering style and level of detail as the other images in this series.`:'')+(st.tool==='mj'?` --ar ${ar} --style raw --no ${neg}${S?' --seed '+S.seed:''}`:st.tool==='ff'?'':` Aspect ratio ${ar}.`)};
 
 function genHolo(){
   const {r,sh}=rng();
@@ -309,7 +563,7 @@ function genHolo(){
     const it=ints[i%ints.length],g=(i+g0)%2?'f':'m',pp=(g==='m'?pm:pf)[Math.floor(i/2)%4];
     const pose=it.pose||((free++ +g0)%2?'sit':'stand');
     const set=(pose==='sit'?sd:ss)[i%(pose==='sit'?sd.length:ss.length)];
-    const frs=fr.filter(x=>!x[1]||x[1]===pose),frame=frs[i%frs.length][0],y=sty[i%sty.length];
+    const frs=fr.filter(x=>!x[1]||x[1]===pose),frame=frs[i%frs.length][0],y=SER()?STY[SER().hsty]:sty[i%sty.length];
     const pr=g==='m'?{He:'He',his:'his',him:'him'}:{He:'She',his:'her',him:'her'};
     const inter=it.t.replace('{topic}',topic).replace(/\{He\}/g,pr.He).replace(/\{his\}/g,pr.his).replace(/\{him\}/g,pr.him);
     const txt=tset.has(i),place=PLACE[Math.floor(r()*PLACE.length)];
@@ -329,7 +583,7 @@ function genIcon(){
   const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
   const sty=sh(ISTY),lays=sh(['9','16','25','1','16','9']);out=[];
   for(let i=0;i<n;i++){
-    const y=sty[i%sty.length],L=st.lay==='mix'?lays[i%lays.length]:st.lay,lay=ILAY[L];
+    const y=SER()?ISTY[SER().isty]:sty[i%sty.length],L=st.lay==='mix'?lays[i%lays.length]:st.lay,lay=ILAY[L];
     const bg=y[2]==='dark'?'on a deep navy background':IBG[i%IBG.length];
     const items=ic.length?sh(ic):[];
     const subj=L==='1'?`representing ${clean(topic)}${items.length?`, combining a ${items[0]} with a small ${items[1]||'accent'} symbol`:' through its most iconic, instantly recognizable symbol'}`:`about ${clean(topic)}${items.length?`, including ${items.join(', ')} and other clearly related ${clean(topic)} symbols`:`, each a clear and different symbol related to ${clean(topic)}`}`;
@@ -350,7 +604,7 @@ function genGeneral(){
   const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
   const ct=clean(topic);out=[];
   const pal=sh(PAL),mood=sh(MOOD);
-  const det=KD[kind]||KD.scene;
+  const det=KD[kind]||KD.scene,S=SER();
   for(let i=0;i<n;i++){
     const [lab,tpl]=list[i%list.length],txt=tset.has(i);
     const L=kind==='video'?LAY.video:(ARTRX.test(tpl)?LAY.art:LAY.photo);
@@ -358,8 +612,8 @@ function genGeneral(){
     const d1=det[i%det.length],d2=det[(i+1)%det.length];
     let p=tpl.replace(/\{t\}/g,topic).replace(/\{T\}/g,cap(topic))+'. '
       +`${d1}. ${d2}. `
-      +`Composition: ${pick(L.comp)}. Lighting: ${pick(L.light)}. Color palette: ${pal[i%pal.length]}. Mood: ${mood[i%mood.length]}. `
-      +`${pick(L.cam)}. ${L.qual} `
+      +(S?`Composition: ${L.comp[S.comp%L.comp.length]}. Lighting: ${L.light[S.light%L.light.length]}. Color palette: ${PAL[S.pal]}. Mood: ${MOOD[S.mood]}. ${L.cam[S.cam%L.cam.length]}. ${L.qual} `
+       :`Composition: ${pick(L.comp)}. Lighting: ${pick(L.light)}. Color palette: ${pal[i%pal.length]}. Mood: ${mood[i%mood.length]}. ${pick(L.cam)}. ${L.qual} `)
       +(KS[kind]||KS.scene)+(NOPPL.includes(kind)?' ':' '+GR+' ')
       +(txt?`Include the text "${ct}" in clean, elegant, correctly spelled lettering placed in the empty space; no other text.`:'No text, letters or numbers anywhere.');
     p+=toolSfx(kind==='pattern'?'1:1':st.ar,'face, logo, watermark, text artifacts');
@@ -431,10 +685,294 @@ $('again').addEventListener('click',run);
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=out[+b.dataset.i];copy(b.dataset.w==='p'?o.p:o.title,b)});
 document.querySelector('.meta').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copy(b.dataset.copy==='kw'?kwText:negText,b)});
 $('copyAll').addEventListener('click',e=>copy(out.map((o,i)=>`${i+1}. ${o.p}\nTitle: ${o.title}`).join('\n\n')+`\n\nKeywords: ${kwText}\n\nNegative prompt: ${negText}`,e.currentTarget));
+
+/* ======================= SECTIONS A–H ======================= */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmtD=d=>d.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'});
+const daysTo=d=>Math.ceil((d-new Date(new Date().toDateString()))/864e5);
+function dl(name,text,type){
+  try{const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return true}catch(e){return false}
+}
+function goGen(topic,mode){if(topic){pick(topic)}if(mode){st.mode=mode;renderMode()}run();location.hash='gen'}
+const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'image';
+
+/* ---------- routing ---------- */
+const PAGES=['gen','plan','check','platforms','tools','export','series','track','video'];
+const RENDER={};
+function route(){
+  let h=(location.hash||'#gen').slice(1);if(!PAGES.includes(h))h='gen';
+  document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='p-'+h);
+  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.p===h?'page':'false'));
+  if(RENDER[h])RENDER[h]();
+  const t=document.querySelector(`#tabs a[data-p="${h}"]`);if(t&&t.scrollIntoView)try{t.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- A: planning ---------- */
+const EV=[
+['New Year','নতুন বছর','01-01',90,'New Year fireworks'],['Black History Month','ব্ল্যাক হিস্ট্রি মান্থ','02-01',75,'Black History Month'],
+['Valentine\'s Day','ভ্যালেন্টাইনস ডে','02-14',90,'Valentine\'s Day'],['Int\'l Mother Language Day','২১শে ফেব্রুয়ারি','02-21',60,'International Mother Language Day'],
+['Women\'s Day','নারী দিবস','03-08',60,'Women\'s Day'],['St. Patrick\'s Day','সেন্ট প্যাট্রিক','03-17',75,'St. Patrick\'s Day'],
+['Spring','বসন্ত','03-20',90,'Spring'],['Independence Day BD','স্বাধীনতা দিবস (বাংলাদেশ)','03-26',45,'Independence Day Bangladesh'],
+['Pohela Boishakh','পহেলা বৈশাখ','04-14',60,'Pohela Boishakh'],['Earth Day','আর্থ ডে','04-22',75,'Earth Day'],
+['Mental Health Awareness Month','মেন্টাল হেলথ মাস','05-01',60,'Mental Health'],['Pride Month','প্রাইড মান্থ','06-01',75,'Pride Month'],
+['World Environment Day','পরিবেশ দিবস','06-05',60,'World Environment Day'],['Summer','গ্রীষ্ম','06-21',90,'Summer sale'],
+['4th of July','আমেরিকার স্বাধীনতা দিবস','07-04',90,'Happy 4th of July'],['Back to School','ব্যাক টু স্কুল','08-15',90,'Back to school'],
+['Autumn / Fall','শরৎ','09-22',90,'Autumn'],['Teachers\' Day','শিক্ষক দিবস','10-05',60,'Teachers\' Day'],
+['Halloween','হ্যালোইন','10-31',100,'Halloween background'],['Winter','শীত','12-21',90,'Winter'],
+['Victory Day BD','বিজয় দিবস (বাংলাদেশ)','12-16',45,'Victory Day Bangladesh'],['Christmas','ক্রিসমাস','12-25',100,'Christmas background']];
+const EVX=[ // movable dates (approximate for lunar calendars)
+['Hanukkah','হানুক্কা','2026-12-04',75,'Hanukkah'],['Lunar New Year','লুনার নিউ ইয়ার','2027-02-06',90,'Lunar New Year'],
+['Ramadan','রমজান (আনুমানিক)','2027-02-08',75,'Ramadan Kareem',1],['Eid al-Fitr','ঈদুল ফিতর (আনুমানিক)','2027-03-10',75,'Eid Mubarak',1],
+['Holi','হোলি','2027-03-22',60,'Holi'],['Easter','ইস্টার','2027-03-28',90,'Easter background'],
+['Mother\'s Day','মা দিবস','2027-05-09',75,'Happy Mothers Day'],['Eid al-Adha','ঈদুল আজহা (আনুমানিক)','2027-05-16',75,'Eid al-Adha',1],
+['Father\'s Day','বাবা দিবস','2027-06-20',75,'Happy Fathers Day'],['Durga Puja','দুর্গা পূজা','2027-10-05',60,'Durga Puja'],
+['Diwali','দিওয়ালি','2027-10-29',75,'Diwali background'],['Thanksgiving','থ্যাংকসগিভিং','2027-11-25',90,'Thanksgiving background'],
+['Black Friday','ব্ল্যাক ফ্রাইডে','2027-11-26',90,'Black Friday sale'],['Cyber Monday','সাইবার মানডে','2027-11-29',90,'Cyber Monday sale']];
+let evF=LS.get('sps-evf','all');
+function events(){
+  const now=new Date(new Date().toDateString()),list=[];
+  for(const [en,bn,md,lead,topic] of EV){let d=new Date(now.getFullYear()+'-'+md+'T00:00:00');if(d<now)d=new Date((now.getFullYear()+1)+'-'+md+'T00:00:00');list.push({en,bn,d,lead,topic})}
+  for(const [en,bn,iso,lead,topic,ap] of EVX){const d=new Date(iso+'T00:00:00');if(d>=now)list.push({en,bn,d,lead,topic,ap})}
+  return list.filter(e=>daysTo(e.d)<=366).sort((a,b)=>a.d-b.d);
+}
+function evStatus(e){const t=daysTo(e.d),u=t-e.lead;
+  if(t<30)return['late','দেরি হয়ে গেছে, পরের বছরের জন্য বানান'];
+  if(u<0)return['last','শেষ সুযোগ, এখনই আপলোড করুন'];
+  if(u<=45)return['now','এখনই বানানোর সেরা সময়'];
+  return['soon','সামনে আসছে'];}
+function renderPlan(){
+  const F=[['all','সব'],['now','এখন বানান'],['last','শেষ সুযোগ'],['soon','সামনে']];
+  $('evFilter').innerHTML=F.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${evF===f[0]}">${f[1]}</button>`).join('');
+  const L=events().filter(e=>evF==='all'||evStatus(e)[0]===evF);
+  $('evList').innerHTML=L.length?L.map(e=>{const s=evStatus(e),u=new Date(e.d-e.lead*864e5);return `<div class="ev ${s[0]}"><div><b>${esc(e.bn)}</b> <span class="en">${esc(e.en)}</span><div class="meta2">${fmtD(e.d)} · আর ${daysTo(e.d)} দিন · আপলোডের শেষ সময়: ${fmtD(u)}${e.ap?' · তারিখ আনুমানিক':''}</div><span class="st ${s[0]}">${s[1]}</span></div><button class="btn sm" data-ev="${esc(e.topic)}">প্রম্পট বানাও</button></div>`}).join(''):'<p class="hint">এই ফিল্টারে কিছু নেই।</p>';
+  if(!$('rsTopic').value)$('rsTopic').value=st.topic;
+  renderRs();
+}
+function renderRs(){
+  const q=$('rsTopic').value.trim()||st.topic,e=encodeURIComponent(q);
+  const L=[['Adobe Stock-এ খুঁজুন',`https://stock.adobe.com/search?k=${e}`],['Google Trends',`https://trends.google.com/trends/explore?q=${e}`],['Freepik',`https://www.freepik.com/search?query=${e}`],['Dreamstime',`https://www.dreamstime.com/search.php?srh_field=${e}`],['123RF',`https://www.123rf.com/search.php?word=${e}`],['Etsy',`https://www.etsy.com/search?q=${e}`]];
+  $('rsLinks').innerHTML=L.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('');
+  const t=+$('rsTotal').value||0,a=+$('rsAi').value||0;
+  if(!t){$('rsScore').innerHTML='';return}
+  const lvl=t<5000?['good','কম প্রতিযোগিতা: ভালো সুযোগ']:t<50000?['ok','মাঝারি প্রতিযোগিতা: ভিন্ন স্টাইল বা নির্দিষ্ট ব্যবহার দিয়ে ঢুকুন']:['avoid','অনেক প্রতিযোগিতা: আরও নির্দিষ্ট নিস খুঁজুন'];
+  const share=a?Math.round(a/t*100):null;
+  $('rsScore').innerHTML=`<span class="lv ${lvl[0]}">${lvl[1]}</span>${share!==null?`<p class="hint">AI কনটেন্ট প্রায় ${share}%। ${share>60?'এখানে AI ছবি অনেক বেশি, তাই মান দিয়ে আলাদা হতে হবে।':share<25?'এখানে AI ছবি কম, তাই নতুন কিছু দেওয়ার সুযোগ আছে।':'মাঝামাঝি অবস্থা।'}</p>`:''}`;
+}
+RENDER.plan=renderPlan;
+$('evFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;evF=b.dataset.f;LS.set('sps-evf',evF);renderPlan()});
+$('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;goGen(b.dataset.ev,'gen')});
+['rsTopic','rsTotal','rsAi'].forEach(id=>$(id).addEventListener('input',renderRs));
+
+/* ---------- B: checklist + scanner ---------- */
+const CK=[
+['AI ডিসক্লোজার',['প্রতিটা ছবিতে "Created using generative AI tools" টিক দিয়েছি','কাল্পনিক মানুষ বা জায়গা থাকলে "People and Property are fictional" টিক দিয়েছি','AI দিয়ে বানানো ছবি ফটো নয়, Illustrations হিসেবে জমা দিচ্ছি','টাইটেলে "generative AI" শব্দ বা প্রম্পটের প্যারামিটার (--ar ইত্যাদি) নেই','যে AI টুল ব্যবহার করেছি, তার শর্তে কমার্শিয়াল বিক্রির অনুমতি আছে']],
+['IP ও ট্রেডমার্ক',['প্রম্পট, টাইটেল বা কিওয়ার্ডে কোনো শিল্পী, আসল মানুষ বা কাল্পনিক চরিত্রের নাম নেই','কোনো ব্র্যান্ড, লোগো বা কপিরাইটেড কাজের উল্লেখ নেই','ল্যাপটপ, ফোন বা অন্য জিনিসে কোনো লোগো বা নাম দেখা যাচ্ছে না','সরকারি সংস্থার নাম নেই, আর ছবিকে আসল খবরের ঘটনা বলে দাবি করিনি','আসল পরিচিত ভবন বা জায়গার নাম টাইটেলে দিইনি']],
+['কোয়ালিটি',['হাত, আঙুল আর শরীরের গঠন ঠিক আছে, কোনো বিকৃতি নেই','ছবিতে ভাঙা বা ভুল বানানের লেখা, ওয়াটারমার্ক বা সিগনেচার নেই','হলোগ্রাম আর আইকনের লাইন পরিষ্কার, কোনো আর্টিফ্যাক্ট নেই','ছবি কমপক্ষে 4MP, JPEG, sRGB আর 45MB-এর কম','100% জুম করে নয়েজ, ঘোলা ভাব বা অদ্ভুত টেক্সচার দেখেছি']],
+['একই রকম কনটেন্ট',['একই প্রম্পটের অনেক ভ্যারিয়েশন জমা দিচ্ছি না, সেরা ১–২টা বেছেছি','প্রতিটা ছবি আলাদা কিছু দিচ্ছে: আলাদা বিষয়, কম্পোজিশন বা রঙ']],
+['মেটাডেটা',['টাইটেল ৭০ অক্ষরের মধ্যে, কমা ছাড়া, মূল বিষয় বর্ণনা করছে','কিওয়ার্ড ৫০টার কম, সবচেয়ে গুরুত্বপূর্ণগুলো প্রথম ১০টায়','সব মেটাডেটা ইংরেজিতে, আর ছবির সাথে মেলে','ঠিক ক্যাটাগরি বেছেছি']]];
+let ckState=LS.get('sps-ck',{});
+function renderCk(){
+  let n=0,d=0;
+  $('ckList').innerHTML=CK.map((g,gi)=>`<fieldset class="ckg"><legend>${g[0]}</legend>${g[1].map((t,ti)=>{const k=gi+'-'+ti;n++;if(ckState[k])d++;return `<label class="ck"><input type="checkbox" data-k="${k}" ${ckState[k]?'checked':''}><span>${t}</span></label>`}).join('')}</fieldset>`).join('');
+  $('ckCount').textContent=`${d}/${n} সম্পন্ন`;
+}
+RENDER.check=renderCk;
+$('ckList').addEventListener('change',e=>{const c=e.target.closest('[data-k]');if(!c)return;ckState[c.dataset.k]=c.checked;LS.set('sps-ck',ckState);renderCk()});
+$('ckReset').addEventListener('click',()=>{ckState={};LS.set('sps-ck',ckState);renderCk()});
+const BRANDS='apple,iphone,ipad,macbook,airpods,samsung,galaxy,google,android,pixel,microsoft,windows,xbox,playstation,sony,nintendo,switch,facebook,meta,instagram,whatsapp,messenger,tiktok,youtube,twitter,threads,snapchat,linkedin,pinterest,reddit,telegram,discord,netflix,spotify,amazon,alexa,prime,ebay,paypal,visa,mastercard,amex,bitcoin logo,tesla,bmw,mercedes,audi,toyota,honda,ferrari,lamborghini,porsche,ford,nike,adidas,puma,gucci,louis vuitton,chanel,prada,rolex,coca-cola,coca cola,pepsi,mcdonalds,mcdonald\'s,starbucks,kfc,burger king,subway,red bull,lego,barbie,disney,pixar,marvel,dc comics,star wars,harry potter,pokemon,pikachu,hello kitty,mickey,minnie,spiderman,spider-man,batman,superman,avengers,frozen,elsa,minecraft,fortnite,roblox,among us,sonic,mario,zelda,shrek,simpsons,ghibli,totoro,naruto,one piece,dragon ball,chatgpt,openai,midjourney,dall-e,dalle,stable diffusion,firefly,gemini,canva,photoshop,adobe,figma,zoom,slack,uber,airbnb,olympics,fifa,nba,nfl,premier league,world cup,unicef,nasa,fbi,cia,nato,who logo,un logo,greg rutkowski,banksy,kaws,takashi murakami,beeple,van gogh style,in the style of,artstation,trending on artstation,unreal engine,octane render'.split(',');
+const PARAMS=['--ar','--v ','--style','--no ','--seed','--sref','--chaos','--stylize','::','8k','4k uhd','photorealistic','hyperrealistic','ai generated','ai-generated','generative ai','created with ai','midjourney','prompt'];
+function scan(title,kw,prompt){
+  const R=[],low=s=>(' '+s.toLowerCase()+' ');
+  const all=low(title+' '+kw+' '+prompt);
+  for(const b of BRANDS){const re=new RegExp('[^a-z]'+b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[^a-z]');if(re.test(all))R.push(['bad',`ব্র্যান্ড, ট্রেডমার্ক বা নাম: "${b}"। এটা সরান।`])}
+  const tk=low(title+' '+kw);
+  for(const p of PARAMS){if(tk.includes(p))R.push(['warn',`টাইটেল বা কিওয়ার্ডে "${p.trim()}" আছে। প্রম্পট প্যারামিটার বা AI শব্দ টাইটেল ও কিওয়ার্ডে দেবেন না।`])}
+  if(/\b(breaking news|real photo|actual event|news photo|caught on camera)\b/i.test(title+' '+kw))R.push(['bad','আসল খবরের ঘটনা বোঝায় এমন শব্দ আছে।']);
+  if(title){if(title.length>70)R.push(['bad',`টাইটেল ${title.length} অক্ষর, সর্বোচ্চ ৭০।`]);if(title.includes(','))R.push(['warn','টাইটেলে কমা আছে, Adobe CSV-তে কমা ছাড়া দিন।']);
+    const w=title.toLowerCase().match(/[a-z]+/g)||[];const SW=['with','and','from','that','this','into','over'];const dup=[...new Set(w.filter((x,i)=>x.length>3&&!SW.includes(x)&&w.indexOf(x)!==i))];if(dup.length)R.push(['warn',`টাইটেলে শব্দ দুবার আছে: ${dup.join(', ')}`]);
+    if(/[^\x00-\x7F]/.test(title))R.push(['warn','টাইটেলে ইংরেজি ছাড়া অন্য অক্ষর আছে।'])}
+  if(kw){const k=kw.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+    if(k.length>50)R.push(['bad',`কিওয়ার্ড ${k.length}টা, সর্বোচ্চ ৫০।`]);else if(k.length<15)R.push(['warn',`কিওয়ার্ড মাত্র ${k.length}টা, ২৫–৪৯টা রাখা ভালো।`]);
+    const d=[...new Set(k.filter((x,i)=>k.indexOf(x)!==i))];if(d.length)R.push(['warn',`কিওয়ার্ড দুবার আছে: ${d.join(', ')}`])}
+  return R;
+}
+function showScan(R,label){
+  $('scOut').innerHTML=(label?`<p class="hint">${label}</p>`:'')+(R.length?R.map(r=>`<div class="sc ${r[0]}">${r[0]==='bad'?'✕':'!'} ${esc(r[1])}</div>`).join(''):'<div class="sc ok">✓ কোনো সমস্যা পাওয়া যায়নি।</div>');
+}
+$('scRun').addEventListener('click',()=>showScan(scan($('scTitle').value,$('scKw').value,$('scPr').value)));
+$('scBatch').addEventListener('click',()=>{const R=[];out.forEach((o,i)=>scan(adobeTitle(o.title),kwText,'').forEach(x=>R.push([x[0],`#${i+1}: ${x[1]}`])));
+  const seen=new Set();showScan(R.filter(r=>!seen.has(r[1])&&seen.add(r[1])),`ব্যাচ: ${st.topic}, ${out.length}টা টাইটেল আর কিওয়ার্ড চেক করা হলো।`)});
+
+/* ---------- C: platforms ---------- */
+const PL=[
+{id:'adobe',n:'Adobe Stock',ai:'হ্যাঁ, লেবেলসহ',url:'https://contributor.stock.adobe.com',rows:[['AI লেবেল','"Created using generative AI tools" টিক, কাল্পনিক মানুষ থাকলে "People and Property are fictional"'],['ফাইল','JPEG, sRGB, 4–100MP, সর্বোচ্চ 45MB'],['টাইটেল','সর্বোচ্চ ৭০ অক্ষর, "generative AI" শব্দ ছাড়া'],['কিওয়ার্ড','সর্বোচ্চ ৫০টা, প্রথম ১০টা সবচেয়ে গুরুত্বপূর্ণ'],['CSV','হ্যাঁ: Filename, Title, Keywords, Category, Releases']],tl:70,kn:49},
+{id:'freepik',n:'Freepik',ai:'হ্যাঁ, AI ট্যাগসহ',url:'https://contributor.freepik.com',rows:[['AI লেবেল','আপলোডের সময় AI বাটন, অথবা CSV-তে কিওয়ার্ড "_ai_generated"'],['শুরু','নতুন কনট্রিবিউটরকে প্রথমবার একসাথে ১৫০–২০০টা ফাইল জমা দিতে হয়'],['টাইটেলে AI','ঐচ্ছিক'],['মান','একই ছবির অনেক ভার্সন দেবেন না'],['নোট','কিছু Freepik কনট্রিবিউটর পেজ এখন Magnific নামে দেখায়']],tl:100,kn:50,ext:'_ai_generated'},
+{id:'dreamstime',n:'Dreamstime',ai:'হ্যাঁ, শর্তসহ',url:'https://www.dreamstime.com/sell-stock-photos-images',rows:[['ক্যাটাগরি','একটা ক্যাটাগরি অবশ্যই Illustrations and Clipart → AI-generated'],['মানুষ','নীতিমালায় AI দিয়ে বানানো মানুষের মুখ গ্রহণ না করার কথা ছিল। আপনার "মুখ নয়" নিয়ম এখানে কাজে লাগবে।'],['অধিকার','ছবির সব অধিকার আপনার থাকতে হবে'],['মেটাডেটা','টাইটেল, বর্ণনা আর কিওয়ার্ড লাগে'],['নোট','নীতিমালা পুরোনো ঘোষণা থেকে নেওয়া, আপলোডের আগে বর্তমান নিয়ম দেখুন']],tl:100,kn:50,desc:1},
+{id:'123rf',n:'123RF',ai:'হ্যাঁ',url:'https://www.123rf.com/contributors/',rows:[['মান','শরীরের গঠন ঠিক থাকতে হবে, অর্থহীন লেখা, গ্লিচ বা ওয়াটারমার্ক থাকলে রিজেক্ট'],['রিলিজ','চেনা যায় এমন মানুষ, ব্র্যান্ড বা জায়গা থাকলে রিলিজ লাগে'],['অধিকার','AI কনটেন্টের অধিকার আপনার থাকতে হবে'],['মেটাডেটা','টাইটেল আর কিওয়ার্ড']],tl:100,kn:50},
+{id:'etsy',n:'Etsy (ডিজিটাল ডাউনলোড)',ai:'হ্যাঁ, প্রকাশ করতে হবে',url:'https://www.etsy.com/sell',rows:[['কী বিক্রি','প্রিন্টেবল ওয়াল আর্ট, ক্লিপআর্ট বান্ডেল, প্যাটার্ন প্যাক, আইকন সেট'],['টাইটেল','সর্বোচ্চ ১৪০ অক্ষর, প্রথম কয়েকটা শব্দ সবচেয়ে গুরুত্বপূর্ণ'],['ট্যাগ','১৩টা, প্রতিটা সর্বোচ্চ ২০ অক্ষর, একাধিক শব্দের ফ্রেজ'],['AI','Creativity Standards অনুযায়ী AI দিয়ে বানানো হলে বর্ণনায় জানাতে হবে'],['খরচ','লিস্টিং আর বিক্রিতে ফি আছে, শুরুর আগে দেখে নিন']],tl:140,kn:13,tag:20}];
+function adobeTitle(t){return t.replace(/,/g,'').replace(/\s+/g,' ').trim().slice(0,70).replace(/\s+\S*$/,m=>t.length>70?'':m).trim()}
+function plMeta(o,p){
+  const kws=kwText.split(',').map(x=>x.trim()).filter(Boolean);
+  let title=o.title.replace(/\s+/g,' ').trim();
+  if(p.id==='adobe')title=adobeTitle(title);
+  if(p.id==='etsy'){title=cap(clean(st.topic))+' Digital Download | '+title;if(title.length>140)title=title.slice(0,140).replace(/\s+\S*$/,'')}
+  else if(title.length>p.tl)title=title.slice(0,p.tl).replace(/\s+\S*$/,'');
+  let k;
+  if(p.tag){const pool=[...new Set(kws.concat(st.topic.toLowerCase()+' print','digital download','printable art','instant download'))];k=pool.filter(x=>x.length<=p.tag&&x.includes(' ')).concat(pool.filter(x=>x.length<=p.tag&&!x.includes(' '))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,p.kn)}
+  else k=kws.slice(0,p.kn);
+  if(p.ext&&!k.includes(p.ext))k=k.slice(0,p.kn-1).concat(p.ext);
+  const desc=p.desc?`${title}. ${cap(st.topic)} concept image for websites, marketing and presentations.`:p.id==='etsy'?`Instant digital download: ${title}.\n\nThis artwork was created with AI assistance and edited and curated by me.\n\nWhat you get: high resolution JPG file. No physical item will be shipped.`:'';
+  return{title,k,desc};
+}
+function renderPl(){
+  $('plCards').innerHTML=PL.map(p=>`<article class="pcard"><div class="ckhead"><h3>${p.n}</h3><span class="lv good">${p.ai}</span></div><dl>${p.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><a href="${p.url}" target="_blank" rel="noopener">কনট্রিবিউটর পেজ খুলুন</a></article>`).join('');
+  $('cvIdx').innerHTML=out.map((o,i)=>`<option value="${i}">#${i+1} ${esc(o.title.slice(0,40))}</option>`).join('');
+  $('cvPl').innerHTML=PL.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');
+  $('cvInfo').textContent=`ব্যাচ: ${st.topic}`;renderCv();
+}
+function renderCv(){
+  const o=out[+$('cvIdx').value||0],p=PL.find(x=>x.id===$('cvPl').value)||PL[0];if(!o){$('cvOut').innerHTML='';return}
+  const m=plMeta(o,p);
+  $('cvOut').innerHTML=`<div class="cv"><div class="hd2">টাইটেল (${m.title.length}/${p.tl}) <button class="btn sm" data-cv="t">কপি</button></div><p>${esc(m.title)}</p>
+  <div class="hd2">${p.tag?'ট্যাগ':'কিওয়ার্ড'} (${m.k.length}/${p.kn}) <button class="btn sm" data-cv="k">কপি</button></div><p>${esc(m.k.join(', '))}</p>
+  ${m.desc?`<div class="hd2">বর্ণনা <button class="btn sm" data-cv="d">কপি</button></div><p class="pre">${esc(m.desc)}</p>`:''}</div>`;
+  $('cvOut').dataset.m=JSON.stringify(m);
+}
+RENDER.platforms=renderPl;
+['cvIdx','cvPl'].forEach(id=>$(id).addEventListener('change',renderCv));
+$('cvOut').addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b)return;const m=JSON.parse($('cvOut').dataset.m||'{}');copy(b.dataset.cv==='t'?m.title:b.dataset.cv==='k'?m.k.join(', '):m.desc,b)});
+
+/* ---------- D: generator settings ---------- */
+const TL=[
+{n:'Adobe Firefly',v:'ff',free:'ফ্রি প্ল্যানে সীমিত ক্রেডিট',best:'কমার্শিয়ালভাবে নিরাপদ ছবি, Adobe Stock-এর সাথে ভালো মেলে',set:['Content type: Photo বা Art','Aspect ratio অ্যাপের বাইরে, টুলের মেনু থেকে বেছে নিন','Visual intensity মাঝামাঝি রাখুন','Negative prompt থাকলে অ্যাপের Negative বক্স থেকে কপি করুন']},
+{n:'Google Gemini / ImageFX',v:'gen',free:'Gemini অ্যাপে ফ্রি, দৈনিক সীমা আছে',best:'পরিষ্কার ফটো-রিয়েল ছবি, লেখাও মোটামুটি ভালো আসে',set:['প্রম্পটের শেষে "Aspect ratio 16:9" লেখা থাকে, সেটাই রাখুন','একবারে একটা প্রম্পট দিন','লেখা ভুল এলে আবার চেষ্টা করুন বা লেখা ছাড়া ভার্সন নিন']},
+{n:'Ideogram',v:'ideo',free:'ফ্রি প্ল্যানে সীমিত জেনারেশন',best:'ছবিতে লেখা (টপিকের নাম) সবচেয়ে নির্ভুল আসে, তাই ৮০% লেখাসহ প্রম্পটের জন্য ভালো',set:['Magic Prompt বন্ধ রাখুন, অ্যাপের প্রম্পট আগে থেকেই বিস্তারিত','Style: Realistic বা Design','Aspect ratio টুলের মেনু থেকে মিলিয়ে নিন']},
+{n:'Leonardo AI',v:'leo',free:'ফ্রি প্ল্যানে দৈনিক টোকেন',best:'স্টাইল নিয়ন্ত্রণ আর Negative prompt',set:['Negative prompt বক্সে অ্যাপের Negative কপি করুন','Alchemy বা উচ্চ মানের মোড থাকলে ব্যবহার করুন','ফ্রি প্ল্যানের ছবি কমার্শিয়ালি ব্যবহার করা যায় কিনা শর্তে দেখে নিন']},
+{n:'Microsoft Designer / Bing',v:'bing',free:'ফ্রি, দৈনিক সীমা আছে',best:'দ্রুত আইডিয়া আর ইলাস্ট্রেশন',set:['লম্বা প্রম্পট অনেক সময় ছোট করে নিতে হয়','সাইজ স্কয়ার আসলে পরে ক্রপ করুন','কমার্শিয়াল ব্যবহারের শর্ত দেখে নিন']},
+{n:'Midjourney',v:'mj',free:'ফ্রি প্ল্যান নেই',best:'সবচেয়ে শৈল্পিক আর ধারাবাহিক স্টাইল',set:['--ar দিয়ে সাইজ, --style raw দিয়ে বাস্তবধর্মী','--no দিয়ে অপ্রয়োজনীয় জিনিস বাদ','সিরিজের জন্য --seed আর --sref']}];
+function renderTl(){
+  $('tlCards').innerHTML=TL.map(t=>`<article class="pcard${st.tool===t.v?' on':''}"><div class="ckhead"><h3>${t.n}</h3><span class="lv ${t.v==='mj'?'avoid':'good'}">${t.free}</span></div><p><b>কিসের জন্য ভালো:</b> ${t.best}</p><ul class="ul">${t.set.map(s=>`<li>${s}</li>`).join('')}</ul><button class="btn sm" data-tl="${t.v}">${st.tool===t.v?'এখন এটা চালু':'এই টুল বেছে নিন'}</button></article>`).join('')
+   +`<article class="pcard"><h3>সব টুলের পরে</h3><ul class="ul"><li>বেশিরভাগ AI টুল 1–2MP ছবি দেয়। Adobe-এর জন্য কমপক্ষে 4MP লাগে, তাই Colab upscaler দিয়ে 4x করুন।</li><li>কোনো টুলের শর্তে কমার্শিয়াল বিক্রির অনুমতি না থাকলে সেই ছবি জমা দেবেন না।</li><li>প্রতিটা ছবি 100% জুম করে হাত, লেখা আর লাইন দেখে নিন।</li></ul></article>`;
+}
+RENDER.tools=renderTl;
+$('tlCards').addEventListener('click',e=>{const b=e.target.closest('[data-tl]');if(!b)return;st.tool=b.dataset.tl;$('tool').value=st.tool;save();make();renderTl()});
+
+/* ---------- E: export ---------- */
+const ACAT=['Animals','Buildings and Architecture','Business','Drinks','The Environment','States of Mind','Food','Graphic Resources','Hobbies and Leisure','Industry','Landscapes','Lifestyle','People','Plants and Flowers','Culture and Religion','Science','Social Issues','Sports','Technology','Transport','Travel'];
+const KCAT={tech:19,scene:3,bg:8,pattern:8,frame:8,illus:8,mockup:8,fantasy:8,food:7,nature:11,animal:1,holiday:15,interior:2,video:12};
+let exo=LS.get('sps-ex',{pat:'topic',start:1,ext:'jpg',cat:0});
+function fnames(){
+  const yy=new Date().toISOString().slice(2,10).replace(/-/g,'');
+  const ser=SER(),ext=exo.ext,s=+exo.start||1;
+  return out.map((o,i)=>{const n=String(s+i).padStart(2,'0');let base=slug(clean(st.topic));
+    const sty=slug((o.tags[o.tags.length-1]||['',''])[1]).split('-').slice(0,2).join('-');
+    let parts=exo.pat==='topicstyle'?[base,sty]:exo.pat==='date'?[base,yy]:exo.pat==='series'&&ser?[slug(ser.name).slice(0,8),base]:[base];
+    const room=30-ext.length-1-n.length-1;let stem=parts.join('-').slice(0,room).replace(/-+$/,'');return `${stem}-${n}.${ext}`});
+}
+function exCat(){const c=+exo.cat;if(c)return c;return KCAT[curCat().kind]||8}
+function csv(){
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const f=fnames(),kws=kwText.split(',').map(x=>x.trim()).filter(Boolean).slice(0,49).join(', ');
+  return 'Filename,Title,Keywords,Category,Releases\n'+out.map((o,i)=>[f[i],adobeTitle(o.title),kws,exCat(),''].map(q).join(',')).join('\n')+'\n';
+}
+function renderEx(){
+  $('exPat').value=exo.pat;$('exStart').value=exo.start;$('exExt').value=exo.ext;
+  $('exCat').innerHTML='<option value="0">অটো ('+ACAT[(KCAT[curCat().kind]||8)-1]+')</option>'+ACAT.map((c,i)=>`<option value="${i+1}">${i+1}. ${c}</option>`).join('');$('exCat').value=String(exo.cat);
+  const f=fnames();
+  $('exTbl').innerHTML=`<thead><tr><th>#</th><th>Filename</th><th>Title</th><th class="r">অক্ষর</th></tr></thead><tbody>${out.map((o,i)=>{const t=adobeTitle(o.title);return `<tr><td>${i+1}</td><td><code>${esc(f[i])}</code></td><td>${esc(t)}</td><td class="r">${t.length}</td></tr>`}).join('')}</tbody>`;
+  $('exMsg').textContent=`ব্যাচ: ${st.topic} · ${out.length}টা ফাইল · ক্যাটাগরি ${exCat()} (${ACAT[exCat()-1]}) · কিওয়ার্ড ${Math.min(49,kwText.split(',').length)}টা`;
+}
+RENDER.export=renderEx;
+['exPat','exStart','exExt','exCat'].forEach(id=>$(id).addEventListener('change',()=>{exo={pat:$('exPat').value,start:+$('exStart').value||1,ext:$('exExt').value,cat:+$('exCat').value};LS.set('sps-ex',exo);renderEx()}));
+const exMsg=ok=>{$('exMsg').textContent=ok?'ডাউনলোড শুরু হয়েছে।':'এখানে ডাউনলোড বন্ধ। "CSV কপি" চেপে Notepad-এ পেস্ট করে .csv নামে সেভ করুন।'};
+const stamp=()=>slug(clean(st.topic))+'-'+new Date().toISOString().slice(0,10);
+$('exCsv').addEventListener('click',()=>exMsg(dl('adobe-'+stamp()+'.csv','﻿'+csv(),'text/csv;charset=utf-8')));
+$('exJson').addEventListener('click',()=>{const f=fnames();exMsg(dl(stamp()+'.json',JSON.stringify({topic:st.topic,mode:st.mode,tool:st.tool,created:new Date().toISOString(),keywords:kwText.split(', '),negative:negText,items:out.map((o,i)=>({filename:f[i],title:adobeTitle(o.title),prompt:o.p,tags:o.tags.map(t=>t[1])}))},null,2),'application/json'))});
+$('exTxt').addEventListener('click',()=>exMsg(dl(stamp()+'-prompts.txt',out.map((o,i)=>`${i+1}. ${o.p}`).join('\n\n'))));
+$('exNames').addEventListener('click',e=>copy(fnames().join('\n'),e.currentTarget));
+$('exCopyCsv').addEventListener('click',e=>copy(csv(),e.currentTarget));
+
+/* ---------- F: series ---------- */
+let SERS=LS.get('sps-series',[]);
+function SER(){return st.serId?SERS.find(s=>s.id===st.serId)||null:null}
+function fillSel(id,arr){$(id).innerHTML=arr.map((x,i)=>`<option value="${i}">${esc(Array.isArray(x)?x[0]:x)}</option>`).join('')}
+function renderSer(){
+  fillSel('srPal',PAL);fillSel('srMood',MOOD);fillSel('srLight',LAY.photo.light);fillSel('srComp',LAY.photo.comp);fillSel('srCam',LAY.photo.cam);fillSel('srH',STY);fillSel('srI',ISTY);
+  if(!$('srSeed').value)$('srSeed').value=Math.floor(Math.random()*9e5)+1e5;
+  $('srList').innerHTML=SERS.length?SERS.map(s=>`<div class="ser${s.id===st.serId?' on':''}"><div><b>${esc(s.name)}</b><div class="meta2">${esc(PAL[s.pal])} · ${esc(STY[s.hsty][0])} · ${esc(ISTY[s.isty][0])} · seed ${s.seed}</div>${s.topics.length?`<div class="chips" style="margin-top:6px">${s.topics.map(t=>`<button class="chip" data-st="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</div><div class="acts"><button class="btn sm" data-on="${s.id}">${s.id===st.serId?'চালু আছে':'চালু করুন'}</button><button class="btn sm" data-del="${s.id}">মুছুন</button></div></div>`).join(''):'<p class="hint">এখনো কোনো সিরিজ নেই।</p>';
+}
+function serBar(){const s=SER();$('serbar').hidden=!s;if(s)$('serbar').innerHTML=`সিরিজ লক চালু: <b>${esc(s.name)}</b> · সব প্রম্পট একই স্টাইলে <button class="btn sm" id="serOffBar">বন্ধ করুন</button>`}
+RENDER.series=renderSer;
+$('srSave').addEventListener('click',()=>{const name=$('srName').value.trim()||'Series '+(SERS.length+1);
+  const s={id:Date.now().toString(36),name,pal:+$('srPal').value,mood:+$('srMood').value,light:+$('srLight').value,comp:+$('srComp').value,cam:+$('srCam').value,hsty:+$('srH').value,isty:+$('srI').value,seed:+$('srSeed').value||1,topics:$('srTopics').value.split('\n').map(x=>x.trim()).filter(Boolean)};
+  SERS.push(s);LS.set('sps-series',SERS);st.serId=s.id;save();$('srName').value='';$('srTopics').value='';$('srSeed').value='';renderSer();serBar();make()});
+$('srOff').addEventListener('click',()=>{st.serId='';save();renderSer();serBar();make()});
+$('serbar').addEventListener('click',e=>{if(e.target.id==='serOffBar'){st.serId='';save();serBar();make();if(location.hash==='#series')renderSer()}});
+$('srList').addEventListener('click',e=>{const on=e.target.closest('[data-on]'),del=e.target.closest('[data-del]'),tp=e.target.closest('[data-st]');
+  if(on){st.serId=on.dataset.on;save();renderSer();serBar();make()}
+  if(del){SERS=SERS.filter(s=>s.id!==del.dataset.del);if(st.serId===del.dataset.del)st.serId='';LS.set('sps-series',SERS);save();renderSer();serBar();make()}
+  if(tp){goGen(tp.dataset.st)}});
+
+/* ---------- G: tracker ---------- */
+const TST=[['planned','পরিকল্পনা'],['generated','ছবি বানানো'],['submitted','জমা দেওয়া'],['accepted','অ্যাকসেপ্ট'],['rejected','রিজেক্ট'],['sold','বিক্রি হয়েছে']];
+const RSN=[['','—'],['quality','কোয়ালিটি / টেকনিক্যাল'],['similar','অনেক কাছাকাছি (Similar)'],['ip','IP / ট্রেডমার্ক'],['meta','টাইটেল বা কিওয়ার্ড'],['ailabel','AI লেবেল'],['release','রিলিজ দরকার'],['other','অন্যান্য']];
+const FIX={quality:'আরও পরিষ্কার জেনারেশন নিন, হাত আর লাইন 100% জুমে দেখুন, upscale করুন, আর্টিফ্যাক্ট সরান।',similar:'একই টপিকে সম্পূর্ণ ভিন্ন কম্পোজিশন বা রঙ নিন। একই প্রম্পটের ভ্যারিয়েশন আর দেবেন না।',ip:'লোগো, ব্র্যান্ড, চরিত্র বা ডিভাইসের নাম সরিয়ে নতুন করে বানান। স্ক্যানার দিয়ে টাইটেল চেক করুন।',meta:'টাইটেল ৭০ অক্ষরের মধ্যে, কমা ছাড়া, ছবির সাথে মিলিয়ে লিখুন। অপ্রাসঙ্গিক কিওয়ার্ড বাদ দিন।',ailabel:'"Created using generative AI tools" টিক দিয়ে আবার জমা দিন।',release:'চেনা যায় এমন মানুষ বা জায়গা বাদ দিয়ে নতুন করে বানান।',other:'রিজেকশনের বার্তা পড়ে চেকলিস্ট মিলিয়ে নিন।'};
+let TK=LS.get('sps-track',[]);
+const saveTk=()=>LS.set('sps-track',TK);
+function renderTk(){
+  $('tkFilter').innerHTML='<option value="">সব অবস্থা</option>'+TST.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');$('tkFilter').value=renderTk.f||'';
+  const n=TK.length,c=s=>TK.filter(t=>t.status===s).length,sub=TK.filter(t=>['submitted','accepted','rejected','sold'].includes(t.status)).length,acc=c('accepted')+c('sold'),rej=c('rejected');
+  const dls=TK.reduce((a,t)=>a+(+t.dl||0),0),earn=TK.reduce((a,t)=>a+(+t.earn||0),0);
+  const rate=(acc+rej)?Math.round(acc/(acc+rej)*100):0;
+  $('tkStats').innerHTML=[['মোট',n],['জমা',sub],['অ্যাকসেপ্ট',acc],['রিজেক্ট',rej],['অ্যাকসেপ্ট রেট',(acc+rej)?rate+'%':'—'],['ডাউনলোড',dls],['আয় ($)',earn.toFixed(2)]].map(x=>`<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  const f=renderTk.f||'',q=($('tkSearch').value||'').toLowerCase();
+  const rows=TK.map((t,i)=>[t,i]).filter(([t])=>(!f||t.status===f)&&(!q||(t.topic+' '+t.file).toLowerCase().includes(q)));
+  $('tkTbl').className='tbl stack';
+  $('tkTbl').innerHTML=`<thead><tr><th>তারিখ</th><th>টপিক / ফাইল</th><th>প্ল্যাটফর্ম</th><th>অবস্থা</th><th>কারণ</th><th class="r">ডাউনলোড</th><th class="r">আয় $</th><th></th></tr></thead><tbody>${rows.length?rows.map(([t,i])=>`<tr data-i="${i}"><td>${esc(t.date)}</td><td><b>${esc(t.topic)}</b><br><code>${esc(t.file)}</code></td><td><select data-f="pl">${PL.map(p=>`<option ${p.n===t.pl?'selected':''}>${p.n}</option>`).join('')}</select></td><td><select data-f="status">${TST.map(s=>`<option value="${s[0]}" ${s[0]===t.status?'selected':''}>${s[1]}</option>`).join('')}</select></td><td>${t.status==='rejected'?`<select data-f="reason">${RSN.map(r=>`<option value="${r[0]}" ${r[0]===t.reason?'selected':''}>${r[1]}</option>`).join('')}</select>${t.reason?`<div class="fix">${FIX[t.reason]}</div><button class="btn sm" data-re="${i}">নতুন প্রম্পট</button>`:''}`:''}</td><td class="r"><input data-f="dl" type="number" min="0" value="${+t.dl||0}" class="num"></td><td class="r"><input data-f="earn" type="number" min="0" step="0.01" value="${+t.earn||0}" class="num"></td><td><button class="btn sm" data-x="${i}" aria-label="মুছুন">✕</button></td></tr>`).join(''):'<tr><td colspan="8" class="hint">কিছু নেই। জেনারেটরে প্রম্পট বানিয়ে "জেনারেটরের ব্যাচ যোগ করুন" চাপুন।</td></tr>'}</tbody>`;
+  {const hs=[...$('tkTbl').querySelectorAll('thead th')].map(t=>t.textContent);$('tkTbl').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=hs[i]||''))}
+  const rc={};TK.filter(t=>t.status==='rejected').forEach(t=>{const k=t.reason||'other';rc[k]=(rc[k]||0)+1});const mx=Math.max(1,...Object.values(rc));
+  $('tkReasons').innerHTML=Object.keys(rc).length?Object.entries(rc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${(RSN.find(r=>r[0]===k)||RSN[7])[1]}</span><div class="bt"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join(''):'<p class="hint">এখনো কোনো রিজেকশন নেই।</p>';
+  const tp={};TK.forEach(t=>{const o=tp[t.topic]||(tp[t.topic]={n:0,a:0,d:0,e:0});o.n++;if(['accepted','sold'].includes(t.status))o.a++;o.d+=+t.dl||0;o.e+=+t.earn||0});
+  const top=Object.entries(tp).sort((a,b)=>b[1].e-a[1].e||b[1].d-a[1].d||b[1].a-a[1].a).slice(0,8);
+  $('tkTop').innerHTML=top.length?`<div class="scroll"><table class="tbl"><thead><tr><th>টপিক</th><th class="r">ফাইল</th><th class="r">অ্যাকসেপ্ট</th><th class="r">ডাউনলোড</th><th class="r">আয় $</th></tr></thead><tbody>${top.map(([k,o])=>`<tr><td>${esc(k)}</td><td class="r">${o.n}</td><td class="r">${o.a}</td><td class="r">${o.d}</td><td class="r">${o.e.toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">ডেটা যোগ হলে এখানে দেখাবে।</p>';
+}
+RENDER.track=renderTk;
+$('tkAddBatch').addEventListener('click',()=>{const f=fnames(),d=new Date().toISOString().slice(0,10);out.forEach((o,i)=>TK.push({date:d,topic:st.topic,file:f[i],title:adobeTitle(o.title),pl:'Adobe Stock',status:'generated',reason:'',dl:0,earn:0}));saveTk();$('tkMsg').textContent=`${out.length}টা ফাইল যোগ হয়েছে (${st.topic})।`;renderTk()});
+$('tkFilter').addEventListener('change',()=>{renderTk.f=$('tkFilter').value;renderTk()});
+$('tkSearch').addEventListener('input',renderTk);
+$('tkTbl').addEventListener('change',e=>{const el=e.target.closest('[data-f]'),tr=e.target.closest('tr[data-i]');if(!el||!tr)return;const t=TK[+tr.dataset.i];t[el.dataset.f]=el.value;if(el.dataset.f==='status'&&el.value!=='rejected')t.reason='';saveTk();renderTk()});
+$('tkTbl').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),re=e.target.closest('[data-re]');if(x){TK.splice(+x.dataset.x,1);saveTk();renderTk()}if(re){goGen(TK[+re.dataset.re].topic)}});
+$('tkBackup').addEventListener('click',()=>{const ok=dl('stock-prompt-studio-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({v:1,track:TK,series:SERS,checklist:ckState,settings:st},null,2),'application/json');$('tkMsg').textContent=ok?'ব্যাকআপ ডাউনলোড হয়েছে।':'এখানে ডাউনলোড বন্ধ, ইনস্টল করা অ্যাপে চেষ্টা করুন।'});
+$('tkRestore').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d.track)){TK=d.track;saveTk()}if(Array.isArray(d.series)){SERS=d.series;LS.set('sps-series',SERS)}if(d.checklist){ckState=d.checklist;LS.set('sps-ck',ckState)}$('tkMsg').textContent=`রিস্টোর হয়েছে: ${TK.length}টা এন্ট্রি, ${SERS.length}টা সিরিজ।`;renderTk()}catch(x){$('tkMsg').textContent='ফাইলটা পড়া গেল না, ঠিক ব্যাকআপ ফাইল কিনা দেখুন।'}};r.readAsText(f);e.target.value=''});
+$('tkCsv').addEventListener('click',()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const ok=dl('tracker-'+new Date().toISOString().slice(0,10)+'.csv','﻿Date,Topic,File,Title,Platform,Status,Reason,Downloads,Earnings\n'+TK.map(t=>[t.date,t.topic,t.file,t.title,t.pl,t.status,t.reason,t.dl,t.earn].map(q).join(',')).join('\n'),'text/csv;charset=utf-8');$('tkMsg').textContent=ok?'CSV ডাউনলোড হয়েছে।':'এখানে ডাউনলোড বন্ধ।'});
+
+/* ---------- H: video & MOGRT ---------- */
+const VT=[['Seamless loop background','A seamless looping background video of {t}, the last frame flows perfectly into the first'],['Cinematic b-roll','Cinematic b-roll footage of {t}, realistic and natural'],['Aerial drone','Aerial drone footage over {t}, smooth and steady'],['Timelapse','Timelapse of {t} showing a gradual change of light and movement'],['Slow motion macro','Slow motion macro close-up of {t}, revealing fine texture'],['Motion graphics','Clean abstract motion graphics animation representing {t}, smooth geometric shapes'],['Hologram tech','Hands interacting with a clean holographic {t} interface, the hologram slowly rotating and glowing'],['Product turntable','A smooth 360-degree turntable rotation of a {t} object on a minimal studio surface']];
+const VC=[['Static tripod','locked-off static camera, only the subject moves'],['Slow push-in','very slow, smooth dolly push-in toward the subject'],['Slow pull-out','slow, smooth pull-out revealing the scene'],['Orbit','slow, smooth orbit around the subject'],['Pan left to right','slow, steady pan from left to right'],['Crane up','smooth crane-up movement rising above the subject']];
+function vidPrompts(){
+  const topic=$('vdTopic').value.trim()||st.topic,ty=VT[+$('vdType').value||0],cm=VC[+$('vdCam').value||0],dur=$('vdDur').value,ar=$('vdAr').value;
+  const {sh}=rng();const pal=sh(PAL),mood=sh(MOOD),lt=sh(LAY.video.light);
+  return [0,1,2,3,4].map(i=>`${ty[1].replace(/\{t\}/g,topic)}. Camera: ${cm[1]}. Duration: about ${dur} seconds, ${ar==='9:16'?'vertical 9:16 framing':'horizontal 16:9 framing'}. Lighting: ${lt[i%lt.length]}. Color palette: ${pal[i%pal.length]}. Mood: ${mood[i%mood.length]}. ${LAY.video.comp[i%LAY.video.comp.length]}. Smooth, stable, continuous motion with no flicker, no sudden cuts, no morphing or warping. If any person appears, the face is never visible; only hands, arms or body. No text, no logos, no watermark. Native high resolution, at least 1920x1080, cinematic color grading, commercial stock footage quality.`);
+}
+let vdOut=[];
+function renderVd(){
+  if(!$('vdType').options.length){fillSel('vdType',VT);fillSel('vdCam',VC)}
+  if(!$('vdTopic').value)$('vdTopic').value=st.topic;
+  $('vdSpec').innerHTML=`<dl class="dl2"><dt>ফরম্যাট</dt><dd>MOV, MPG বা MP4</dd><dt>দৈর্ঘ্য</dt><dd>৫–৬০ সেকেন্ড, ১০–২০ সেকেন্ড ভালো</dd><dt>ফাইল</dt><dd>সর্বোচ্চ 3.9GB</dd><dt>ফ্রেম রেট</dt><dd>23.98, 24, 25, 29.97, 30, 50, 59.94 বা 60</dd><dt>কোডেক</dt><dd>ProRes বা H.264 ভালো</dd><dt>রেজোলিউশন</dt><dd>কমপক্ষে Full HD 1920×1080। HD থেকে 4K-তে up-res করবেন না।</dd><dt>ভার্টিক্যাল</dt><dd>১০–৩০ সেকেন্ড, টাইটেল আর কিওয়ার্ডে "vertical" ও "video" দিন</dd><dt>AI ভিডিও</dt><dd>শুধু Videos হিসেবে জমা দিন, "Created using generative AI tools" টিক দিন</dd></dl>`;
+  $('vdMog').innerHTML=`<ul class="ul"><li>Adobe Stock-এ ভিডিও টেমপ্লেট আমন্ত্রণভিত্তিক প্রোগ্রাম। আগে নিজের কাজের রিল পাঠিয়ে অনুমতি নিতে হয়।</li><li>প্রতিটা জমায় একটা ZIP: .mogrt ফাইল, থাম্বনেইল আর প্রিভিউ ভিডিও।</li><li>MOGRT HD 1920×1080, ফাইলের সাইজের সীমা আছে (নির্দেশিকা অনুযায়ী ৩০০–৫০০MB)।</li><li>কন্ট্রোলগুলোর পরিষ্কার নাম দিন, সব ফন্ট আর মিডিয়া ভেতরে রাখুন। শুধু Adobe ফন্ট ব্যবহার করুন।</li><li>সাল লিখতে হলে "20XX" লিখুন, যাতে টেমপ্লেট পুরোনো না হয়।</li><li>After Effects দরকার হয়। দুর্বল কম্পিউটারে কঠিন, তাই আগে AI ভিডিও দিয়ে শুরু করা সহজ।</li></ul>`;
+  if(!vdOut.length){vdOut=vidPrompts()}
+  $('vdOut').innerHTML=vdOut.map((p,i)=>`<div class="card" style="margin-top:12px"><div class="num">${String(i+1).padStart(2,'0')}</div><div><p class="pr">${esc(p)}</p><div class="cardacts"><button class="btn sm" data-vd="${i}">কপি</button></div></div></div>`).join('')+`<p class="hint" style="margin-top:10px">কিওয়ার্ডে যোগ করুন: video, footage, 4k, ${$('vdAr').value==='9:16'?'vertical, ':''}${esc(VT[+$('vdType').value||0][0].toLowerCase())}</p>`;
+}
+RENDER.video=renderVd;
+$('vdGo').addEventListener('click',()=>{st.seed=Math.floor(Math.random()*2e9)+1;vdOut=vidPrompts();renderVd()});
+$('vdCopy').addEventListener('click',e=>copy(vdOut.map((p,i)=>`${i+1}. ${p}`).join('\n\n'),e.currentTarget));
+$('vdOut').addEventListener('click',e=>{const b=e.target.closest('[data-vd]');if(b)copy(vdOut[+b.dataset.vd],b)});
+
+
 renderMode();renderSec();renderCats();renderTopics();renderHist();make();
+serBar();route();
 }
 </script>
-
 <div class="pwa" id="inst" hidden><span>কম্পিউটারে অ্যাপ হিসেবে ইনস্টল করবেন?</span><button id="instBtn">ইনস্টল</button><button class="x" id="instX" aria-label="বন্ধ">✕</button></div>
 <div class="pwa" id="upd" hidden><span>নতুন ভার্সন এসেছে</span><button id="updBtn">রিফ্রেশ</button></div>
 <script>
