@@ -222,6 +222,7 @@ const ISTY=[['Thin line','thin outline icons with a uniform 2px stroke, rounded 
 const ILAY={'1':['a single large icon centered in the frame with generous padding','Single icon'],'9':['a set of 9 icons arranged in a neat 3x3 grid with equal spacing','9 icon set'],'16':['a set of 16 icons arranged in a neat 4x4 grid with equal spacing','16 icon set'],'25':['a set of 25 icons arranged in a neat 5x5 grid with equal spacing','25 icon set']};
 const IBG=['on a pure white background','on a pure white background, isolated','on a very light grey background','on a soft light blue background'];
 const ICLEAN='All icons share the same size, the same stroke width and the same visual style; perfectly clean geometric lines with no messy, broken, uneven or distorted lines; symmetrical, centered, pixel-perfect, vector style, high resolution.';
+const IDET=['Designed on a consistent 24-pixel grid and scaled up cleanly, with matching corner radius on every rounded shape.','Shapes are simplified to their essential, instantly recognizable form, with no tiny or fussy details.','Line ends, joints and curves are smooth and consistent, with no gaps, overlaps or uneven thickness.','Every icon uses the same perspective (straight front view) and the same level of detail.','Negative space inside each icon is open and clear so the symbol stays readable at small sizes.','Colors, if used, are applied consistently across the whole set in the same places and proportions.'];
 const INEG='logo, brand symbol, trademark, watermark, messy lines, broken lines, uneven stroke, inconsistent style, blurry, noise, cluttered background, photo, realistic person, face, misspelled text';
 const IKW=['icon','icons','icon set','collection','symbol','sign','vector','line','outline','flat','ui','web','app','pictogram','isolated','white background','button','graphic','element','design'];
 
@@ -241,6 +242,38 @@ mockup:[['blank front view','Blank {t} on a clean neutral background, soft natur
 frame:[['elegant frame with empty center','Elegant {t} frame with an empty center for text, clean symmetrical design, white background'],['watercolor border','Watercolor {t} border with delicate details around the edges, empty middle'],['flat vector frame','Flat vector {t} frame, simple clean shapes, empty copy space'],['gold luxury border','Gold {t} border on a dark background, luxury style, empty center'],['floral corner decoration','Corner decoration in {t} style at the top-left and bottom-right corners, white space'],['hand-drawn doodle frame','Hand-drawn doodle {t} frame, clean lines, empty center']],
 video:[['seamless loop video','Seamless looping video of {t}, smooth motion, 4K, 10 seconds'],['cinematic dolly shot','Slow cinematic dolly-in shot of {t}, shallow depth of field, 4K'],['aerial drone flyover','Aerial drone flyover of {t}, smooth glide, golden hour, 4K'],['timelapse','Timelapse of {t}, dramatic light change, 4K'],['slow motion macro','Slow motion macro shot of {t}, crisp details, 4K'],['motion graphics animation','Abstract motion graphics animation about {t}, clean shapes, loopable'],['static tripod shot','Static tripod shot of {t} with subtle natural movement, calm, 4K'],['handheld lifestyle shot','Handheld lifestyle shot of {t}, hands only, natural light, 4K']]};
 KT.tech=KT.scene;
+/* ---------- detail layers (make every general prompt long and specific) ---------- */
+const ARTRX=/illustration|vector|watercolor|drawing|line art|kawaii|sticker|coloring|engraving|doodle|pattern|3D|render|isometric|clay|low-poly|paper-cut|digital painting|storybook|motion graphics/i;
+const LAY={
+photo:{comp:['rule-of-thirds composition with the main subject slightly off-center and a clear visual path for the eye','centered, symmetrical composition with balanced negative space on both sides','low-angle perspective that gives the subject a strong, confident presence','overhead 90-degree view with every element neatly spaced and aligned','three-quarter view with layered foreground, mid-ground and softly blurred background for depth','wide establishing view with one clear focal point and generous empty space for text'],
+light:['soft diffused window light from the left, gentle gradual shadows and natural highlights','warm golden-hour sunlight with long soft shadows and a gentle glow','clean, bright studio lighting from a large softbox with subtle controlled reflections','moody low-key lighting from a single directional source with rich deep shadows','even overcast daylight that keeps colors true to life and shadows soft','backlighting that creates a delicate rim glow around the subject edges'],
+cam:['Shot on a full-frame camera with a 50mm f/1.8 lens','Shot with a 35mm lens at f/2.8 for a natural, honest perspective','Shot with an 85mm lens at f/2 for smooth, creamy background blur','Shot with a 100mm macro lens, revealing razor-sharp fine detail','Shot with a 24mm wide-angle lens with crisp edge-to-edge sharpness'],
+qual:'Photorealistic, ultra-detailed textures, accurate natural colors, high dynamic range, tack-sharp focus on the subject, professional color grading, 8K commercial stock photography.'},
+art:{comp:['balanced composition with the main elements grouped in the center and even margins on all sides','asymmetric composition with a strong focal element and lighter secondary elements around it','grid-like arrangement with consistent spacing and alignment between elements','layered composition with clear foreground, middle and background planes','minimal composition with a single hero element and plenty of breathing room'],
+light:['soft even lighting with subtle tonal gradients','flat shading with no harsh shadows, clean and graphic','gentle top light with soft ambient shadows under each element','subtle inner glow and soft highlights that add depth without clutter'],
+cam:['Clean shapes with smooth curves and a consistent line weight throughout','Delicate hand-crafted texture kept subtle so the shapes stay crisp','Smooth color transitions with crisp, well-defined edges','Simplified, instantly recognizable forms with carefully chosen details','Precise geometry and pixel-perfect alignment of every element'],
+qual:'High resolution, crisp clean edges, harmonious and balanced design, professional commercial stock illustration quality.'},
+video:{comp:['subject framed using the rule of thirds with a stable horizon','centered symmetrical framing with room around the subject','wide framing that slowly reveals the full scene','close framing that keeps the main detail in focus throughout'],
+light:['natural soft daylight that stays consistent through the whole clip','warm golden-hour light with gentle flares','cool blue-hour ambience with soft practical lights','clean bright even lighting with no flicker'],
+cam:['Smooth gimbal-stabilized camera motion with no shake','Locked-off tripod shot with only natural movement in the scene','Slow, steady slider movement from left to right','Gentle aerial glide at a constant speed'],
+qual:'4K UHD 3840x2160, 24 to 30 fps, high bitrate, natural motion blur, no flicker, no compression artifacts, cinematic color grading, commercial stock footage quality.'}};
+const PAL=['a soft pastel palette of blush pink, mint green and warm cream','a warm earthy palette of terracotta, sand beige and olive green','a cool palette of deep navy, teal and crisp white','a vibrant palette of orange, magenta and electric blue','a muted neutral palette of beige, warm grey and ivory','rich jewel tones of emerald, sapphire and soft gold','a fresh palette of lime green, white and sky blue','a mostly monochrome palette with one bold accent color','a luxury palette of black, champagne gold and ivory','a cheerful palette of sunny yellow, coral and turquoise'];
+const MOOD=['calm and serene','joyful and uplifting','elegant and premium','cozy and inviting','fresh and energetic','dramatic and cinematic','clean and professional','playful and whimsical'];
+const KD={bg:['Smooth, flowing transitions with subtle depth and tasteful details that never distract','A large clean area is left free for headline text or product placement','Fine surface detail is visible up close while the overall look stays simple'],
+pattern:['Motifs come in two or three sizes and are evenly distributed with no crowded or empty patches','The tile repeats perfectly on all four edges with no visible seams','Each motif is simple, well-drawn and clearly readable even at a small size'],
+food:['The food looks freshly made, with visible texture, natural steam or gloss and a tidy garnish of fresh herbs','Styled with simple props such as a linen napkin, a rustic wooden board and minimal cutlery','Crumbs, drops and scattered ingredients are placed naturally to feel authentic, not messy'],
+nature:['Clear foreground interest, a detailed mid-ground and a softly fading distant background','Natural textures such as leaves, water, rock and sky are rendered with fine, realistic detail','The scene feels untouched and peaceful, with no buildings, signs or people'],
+holiday:['Traditional festive symbols of the occasion are arranged tastefully, never cluttered','Decorations have realistic materials such as glass, paper, fabric and metal with fine detail','The design leaves balanced empty space for a greeting or sale message'],
+illus:['Shapes are simplified and instantly recognizable, with a consistent outline weight','Every element shares the same visual style, perspective and level of detail','Clean white space around the artwork so it can be cut out easily'],
+animal:['Natural fur, feather or skin texture with expressive, clear eyes','Realistic anatomy and natural proportions in a relaxed, characterful pose','The animal is the clear hero of the image with a simple, non-distracting background'],
+scene:['Well-chosen props in a tidy, purposeful arrangement with realistic materials and textures','The main subject is clearly readable at a glance, with supporting details kept secondary','Surfaces, reflections and shadows look physically accurate and natural'],
+fantasy:['Intricate details, a strong sense of scale and deep atmospheric perspective','Original, imaginative design elements that feel coherent within one world','Light, mist and particles add depth without hiding the main subject'],
+interior:['Realistic furniture, textiles, plants and decor with straight, corrected vertical lines','Materials such as wood grain, linen, stone and ceramics are clearly detailed','The space looks lived-in but tidy, with no clutter and no brand products visible'],
+mockup:['Realistic material texture and natural contact shadows ground the object on its surface','The blank print area faces the camera, perfectly flat and evenly lit for easy design placement','Minimal, neutral props support the object without stealing attention'],
+frame:['Ornaments are balanced on all sides with an elegant rhythm and consistent detail','The central area stays completely empty and clean for text or a photo','Fine details are crisp and symmetrical, with no stray or broken strokes'],
+video:['The motion is smooth and continuous from the first to the last frame','The scene works as a seamless background with no distracting sudden movement','Lighting and colors stay consistent throughout the clip']};
+KD.tech=KD.scene;
+
 const KS={bg:'No people, no logos. High resolution, sharp, commercial stock quality.',pattern:'Clean precise edges, no messy lines, no logos. Square tile, high resolution.',food:'Appetizing, high detail, commercial stock quality, no logos, no brand packaging.',nature:'No logos, no real named landmarks. High resolution, sharp focus, commercial stock quality.',holiday:'Festive and joyful, high detail, no logos, no brand names.',illus:'Clean precise lines, no messy or broken strokes, no logos, no copyrighted characters. High resolution.',animal:'Anatomically correct, natural proportions, no logos.',scene:'No logos, no brand names. High resolution commercial stock quality.',fantasy:'Original design, no copyrighted characters, no logos. Ultra detailed, high resolution.',interior:'No logos, no brand products. Realistic proportions, high resolution.',mockup:'Completely blank surface, no logos, no brand marks. Photorealistic, sharp, high resolution.',frame:'Perfectly clean, symmetrical lines, no messy strokes, no logos. High resolution.',video:'Stable footage, no logos, commercial stock video quality.'};
 KS.tech=KS.scene;
 const GR='If any person appears, the face is never visible; only hands, arms or body are shown. Any laptop has no logo or brand name, and any phone is shown only from the front.';
@@ -299,9 +332,9 @@ function genIcon(){
     const y=sty[i%sty.length],L=st.lay==='mix'?lays[i%lays.length]:st.lay,lay=ILAY[L];
     const bg=y[2]==='dark'?'on a deep navy background':IBG[i%IBG.length];
     const items=ic.length?sh(ic):[];
-    const subj=L==='1'?`representing ${clean(topic)}${items.length?`, combining a ${items[0]} with a small ${items[1]||'accent'} symbol`:''}`:`about ${clean(topic)}${items.length?`, including ${items.join(', ')} and other clearly related ${clean(topic)} symbols`:`, each a clear and different symbol related to ${clean(topic)}`}`;
+    const subj=L==='1'?`representing ${clean(topic)}${items.length?`, combining a ${items[0]} with a small ${items[1]||'accent'} symbol`:' through its most iconic, instantly recognizable symbol'}`:`about ${clean(topic)}${items.length?`, including ${items.join(', ')} and other clearly related ${clean(topic)} symbols`:`, each a clear and different symbol related to ${clean(topic)}`}`;
     const txt=tset.has(i);
-    let p=`${cap(lay[0])} ${subj}. Style: ${y[1]}, ${bg}. ${L==='1'?'Perfectly clean geometric lines with no messy, broken, uneven or distorted lines; symmetrical, centered, pixel-perfect, vector style, high resolution.':ICLEAN} ${txt?`A short clean title "${clean(topic)}" in bold sans-serif letters above the ${L==='1'?'icon':'grid'}, spelled exactly "${clean(topic)}"; no other text.`:'No text, no letters, no numbers anywhere.'} No logos, no brand symbols, no watermark. Professional ${L==='1'?'app and web icon':'UI icon pack'} for stock, crisp edges, even margins.`;
+    let p=`${cap(lay[0])} ${subj}. Style: ${y[1]}, ${bg}. ${L==='1'?'Perfectly clean geometric lines with no messy, broken, uneven or distorted lines; symmetrical, centered, pixel-perfect, vector style, high resolution.':ICLEAN} ${txt?`A short clean title "${clean(topic)}" in bold sans-serif letters above the ${L==='1'?'icon':'grid'}, spelled exactly "${clean(topic)}"; no other text.`:'No text, no letters, no numbers anywhere.'} No logos, no brand symbols, no watermark. Professional ${L==='1'?'app and web icon':'UI icon pack'} for stock, crisp edges, even margins. ${IDET[i%IDET.length]} ${IDET[(i+2)%IDET.length]} ${L==='1'?'The icon is centered with about 15% padding on every side and reads clearly even when scaled down to 32px.':'Each icon sits inside an equal invisible square cell with the same padding, the grid is perfectly aligned with equal gaps between rows and columns, and every icon has balanced visual weight so no single icon looks heavier or larger.'} Designed for websites, mobile apps, presentations and infographics. High resolution, sharp edges, professional vector-quality finish.`;
     p+=toolSfx(L==='1'?'1:1':st.ar,'text, logo, watermark, messy lines');
     out.push({p,title:L==='1'?`${clean(topic)} ${y[0].toLowerCase()} icon isolated`:`${clean(topic)} ${y[0].toLowerCase()} icon set, ${L} ${clean(topic)} icons collection for web and app`,tags:[txt?['t','লেখা: '+clean(topic)]:['nt','লেখা নেই'],['',lay[1]],['',y[0]]]});
   }
@@ -310,15 +343,25 @@ function genIcon(){
 }
 
 function genGeneral(){
-  const {sh}=rng();
+  const {r,sh}=rng();
   const topic=st.topic,cat=curCat(),kind=cat.kind||'scene';
   const list=sh(KT[kind]||KT.scene);
   const n=st.n,nt=st.itxt==='1'?Math.round(n*.8):0;
   const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
   const ct=clean(topic);out=[];
+  const pal=sh(PAL),mood=sh(MOOD);
+  const det=KD[kind]||KD.scene;
   for(let i=0;i<n;i++){
     const [lab,tpl]=list[i%list.length],txt=tset.has(i);
-    let p=tpl.replace(/\{t\}/g,topic).replace(/\{T\}/g,cap(topic))+'. '+(KS[kind]||KS.scene)+(NOPPL.includes(kind)?' ':' '+GR+' ')+(txt?`Include the text "${ct}" in clean, elegant, correctly spelled lettering placed in the empty space; no other text.`:'No text, letters or numbers anywhere.');
+    const L=kind==='video'?LAY.video:(ARTRX.test(tpl)?LAY.art:LAY.photo);
+    const pick=a=>a[Math.floor(r()*a.length)];
+    const d1=det[i%det.length],d2=det[(i+1)%det.length];
+    let p=tpl.replace(/\{t\}/g,topic).replace(/\{T\}/g,cap(topic))+'. '
+      +`${d1}. ${d2}. `
+      +`Composition: ${pick(L.comp)}. Lighting: ${pick(L.light)}. Color palette: ${pal[i%pal.length]}. Mood: ${mood[i%mood.length]}. `
+      +`${pick(L.cam)}. ${L.qual} `
+      +(KS[kind]||KS.scene)+(NOPPL.includes(kind)?' ':' '+GR+' ')
+      +(txt?`Include the text "${ct}" in clean, elegant, correctly spelled lettering placed in the empty space; no other text.`:'No text, letters or numbers anywhere.');
     p+=toolSfx(kind==='pattern'?'1:1':st.ar,'face, logo, watermark, text artifacts');
     out.push({p,title:dedupe(`${cap(topic)} ${lab}`),tags:[txt?['t','লেখা: '+ct]:['nt','লেখা নেই'],['',KINDBN[kind]||'ছবি'],['',cap(lab)]]});
   }
