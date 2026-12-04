@@ -90,6 +90,7 @@ details li{margin:4px 0}
 .topics{max-height:260px;overflow:auto;padding:2px}
 body:not(.m-icon) .iconly{display:none!important}
 body.m-holo .txtopt{display:none!important}
+body.m-icon .placeopt{display:none!important}
 .cats .chip{font-size:14px;min-height:36px;padding:5px 12px}
 .more{font-size:13px;color:var(--muted);margin-top:6px}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
@@ -224,6 +225,7 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
     </div>
     <div class="opts" style="margin-top:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
       <label class="iconly">সেট সাইজ<select id="lay"><option value="mix">মিশ্র</option><option value="1">১টা আইকন</option><option value="9">৯টা (3×3)</option><option value="16">১৬টা (4×4)</option><option value="25">২৫টা (5×5)</option></select></label>
+      <label class="placeopt">ডিজাইনের অবস্থান<select id="place"><option value="lr">বাঁ ও ডান পালাক্রমে</option><option value="left">বাঁয়ে (ডানে ফাঁকা)</option><option value="right">ডানে (বাঁয়ে ফাঁকা)</option><option value="bottom">নিচে (উপরে ফাঁকা)</option><option value="corner">কোণে</option><option value="auto">AI-এর উপর ছেড়ে দিন</option></select></label>
       <label class="txtopt">টপিকের নাম<select id="itxt"><option value="0">লেখা ছাড়া</option><option value="1">৮০% লেখাসহ</option></select></label>
     </div>
     <button class="go" id="go">10টা প্রম্পট বানাও</button>
@@ -531,6 +533,16 @@ KD.tech=KD.scene;
 const KS={bg:'No people, no logos. High resolution, sharp, commercial stock quality.',pattern:'Clean precise edges, no messy lines, no logos. Square tile, high resolution.',food:'Appetizing, high detail, commercial stock quality, no logos, no brand packaging.',nature:'No logos, no real named landmarks. High resolution, sharp focus, commercial stock quality.',holiday:'Festive and joyful, high detail, no logos, no brand names.',illus:'Clean precise lines, no messy or broken strokes, no logos, no copyrighted characters. High resolution.',animal:'Anatomically correct, natural proportions, no logos.',scene:'No logos, no brand names. High resolution commercial stock quality.',fantasy:'Original design, no copyrighted characters, no logos. Ultra detailed, high resolution.',interior:'No logos, no brand products. Realistic proportions, high resolution.',mockup:'Completely blank surface, no logos, no brand marks. Photorealistic, sharp, high resolution.',frame:'Perfectly clean, symmetrical lines, no messy strokes, no logos. High resolution.',video:'Stable footage, no logos, commercial stock video quality.'};
 KS.tech=KS.scene;
 const GR='If any person appears, the face is never visible; only hands, arms or body are shown. Any laptop has no logo or brand name, and any phone is shown only from the front.';
+const HPL=i=>{const p=placeFor(i);if(!p)return COPY[i%3];const side=(p==='right'||p==='cornerB')?'right':'left',other=side==='left'?'right':'left';return `asymmetric layout with the person and the hologram placed in the ${side} third of the frame, while the ${other} two thirds are clean, uncluttered, softly blurred background reserved as copy space for text`};
+const PLC={left:'Strictly asymmetric layout: all of the artwork sits on the left side of the frame, filling only the left 35 to 40 percent and gently bleeding off the left edge. The right 60 percent is completely empty, clean, plain background with nothing in it, reserved as copy space for text',
+right:'Strictly asymmetric layout: all of the artwork sits on the right side of the frame, filling only the right 35 to 40 percent and gently bleeding off the right edge. The left 60 percent is completely empty, clean, plain background with nothing in it, reserved as copy space for text',
+bottom:'All of the artwork rises from the bottom edge and fills only the lower 35 percent of the frame, bleeding off the bottom edge. The top 65 percent is completely empty, clean, plain background reserved as copy space for text',
+cornerA:'All of the artwork clusters in the bottom-left corner and bleeds off the left and bottom edges, filling about one third of the frame. The rest of the frame, especially the top-right area, is completely empty, clean, plain background reserved as copy space for text',
+cornerB:'All of the artwork clusters in the top-right corner and bleeds off the top and right edges, filling about one third of the frame. The rest of the frame, especially the bottom-left area, is completely empty, clean, plain background reserved as copy space for text'};
+const PLCBN={left:'ডিজাইন বাঁয়ে',right:'ডিজাইন ডানে',bottom:'ডিজাইন নিচে',cornerA:'নিচে-বাঁ কোণে',cornerB:'উপরে-ডান কোণে'};
+const PLCT={left:'on left side with copy space',right:'on right side with copy space',bottom:'border with copy space above',cornerA:'corner design with copy space',cornerB:'corner design with copy space'};
+const NOPLACE=['pattern','frame','mockup','video'];
+function placeFor(i){const p=st.place||'lr';if(p==='auto')return null;if(p==='lr')return i%2?'right':'left';if(p==='corner')return i%2?'cornerB':'cornerA';return p}
 const NOPPL=['bg','pattern','frame','illus','nature','fantasy','animal'];
 const GNEG='out of focus, soft focus, motion blur, blurry subject, face, visible face, logo, brand name, trademark, watermark, back of phone, messy lines, distorted lines, extra fingers, deformed hands, misspelled text, blurry, low quality, copyrighted character';
 const KK={bg:['background','texture','abstract','backdrop','wallpaper','copy space','design','pattern','surface','decorative'],pattern:['seamless','pattern','repeat','tile','textile','wallpaper','fabric','print','background','decorative'],food:['food','delicious','meal','fresh','tasty','cuisine','gourmet','dish','healthy','cooking'],nature:['nature','landscape','outdoor','scenic','beautiful','environment','season','travel','natural','view'],holiday:['holiday','celebration','festive','greeting','card','banner','decoration','event','festival','party'],illus:['illustration','vector','drawing','cartoon','graphic','design','clipart','art','isolated','cute'],animal:['animal','wildlife','cute','nature','pet','mammal','wild','adorable','fauna','zoo'],scene:['concept','lifestyle','modern','object','still life','background','copy space','minimal','design','creative'],fantasy:['fantasy','magic','surreal','dreamy','digital art','imagination','mystical','sci-fi','otherworldly','epic'],interior:['interior','room','home','design','architecture','modern','cozy','furniture','decor','house'],mockup:['mockup','blank','template','branding','presentation','product','empty','display','design','mock up'],frame:['frame','border','decorative','ornament','copy space','card','invitation','elegant','design','template'],video:['video','footage','4k','motion','loop','cinematic','clip','background','animation','stock video']};
@@ -539,9 +551,9 @@ KK.tech=['technology','digital','innovation','future','concept','modern','tech',
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const dedupe=s=>s.split(' ').filter((w,i,a)=>!i||w.toLowerCase().replace(/s$/,'')!==a[i-1].toLowerCase().replace(/s$/,'')).join(' ');
+const dedupe=s=>{const seen=new Set();return s.split(' ').filter(w=>{const k=w.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/s$/,'');if(k.length<4)return true;if(seen.has(k))return false;seen.add(k);return true}).join(' ')};
 const clean=t=>t.replace(/\b(background|backgrounds|banner|clipart|png|vector|images|image|photos|photo|drawing|drawings|wallpaper|border|cartoon|footage|videos|icons|icon)\b/gi,'').replace(/\s+/g,' ').trim()||t;
-let st={serId:'',mode:'holo',si:0,ci:2,topic:'SEO',n:10,tool:'mj',ar:'16:9',lay:'mix',itxt:'0',seed:12345,hist:[]};
+let st={place:'lr',serId:'',mode:'holo',si:0,ci:2,topic:'SEO',n:10,tool:'mj',ar:'16:9',lay:'mix',itxt:'0',seed:12345,hist:[]};
 try{const s=JSON.parse(localStorage.getItem('sps-v2')||'null');if(s)st=Object.assign(st,s)}catch(e){}
 if(!TAX[st.si]||!TAX[st.si].cats[st.ci]){st.si=0;st.ci=0}
 const save=()=>{try{localStorage.setItem('sps-v2',JSON.stringify(st))}catch(e){}};
@@ -567,7 +579,7 @@ function genHolo(){
     const pr=g==='m'?{He:'He',his:'his',him:'him'}:{He:'She',his:'her',him:'her'};
     const inter=it.t.replace('{topic}',topic).replace(/\{He\}/g,pr.He).replace(/\{his\}/g,pr.his).replace(/\{him\}/g,pr.him);
     const txt=tset.has(i),place=PLACE[Math.floor(r()*PLACE.length)];
-    let p=`${frame}. A ${pp[1]} is ${set}. ${inter}. The hologram shows ${icons}${txt?`, with the text "${topic}" in bold, clean sans-serif letters ${place}`:''}. ${y[1]}, ${COPY[i%3]}. ${CLEAN} ${FACE}${it.dev?' '+DEV[it.dev]:''} No logos, no brand names, no watermark. ${txt?`The text must be spelled exactly "${topic}" and appear only once.`:'No text, letters or numbers anywhere in the image; icons only.'} Photorealistic commercial stock photo, ${LENS[i%3]}, the hands and the hologram in tack-sharp focus with crisp, clean edges, no motion blur, no soft focus, ultra detailed, 8K.`;
+    let p=`${frame}. A ${pp[1]} is ${set}. ${inter}. The hologram shows ${icons}${txt?`, with the text "${topic}" in bold, clean sans-serif letters ${place}`:''}. ${y[1]}, ${HPL(i)}. ${CLEAN} ${FACE}${it.dev?' '+DEV[it.dev]:''} No logos, no brand names, no watermark. ${txt?`The text must be spelled exactly "${topic}" and appear only once.`:'No text, letters or numbers anywhere in the image; icons only.'} Photorealistic commercial stock photo, ${LENS[i%3]}, the hands and the hologram in tack-sharp focus with crisp, clean edges, no motion blur, no soft focus, ultra detailed, 8K.`;
     p+=toolSfx(st.ar,'face, logo, watermark, messy lines');
     out.push({p,title:`${pp[0]} ${it.v} holographic ${topic} interface with ${ic.length?ic[0]+' and '+(ic[1]||'digital'):'digital'} icons`,tags:[txt?['t','লেখা: '+topic]:['nt','লেখা নেই'],['',g==='m'?'পুরুষ':'নারী'],['',pose==='sit'?'ডেস্কে বসে':'দাঁড়িয়ে'],['',y[0]]]});
   }
@@ -610,16 +622,19 @@ function genGeneral(){
     const L=kind==='video'?LAY.video:(ARTRX.test(tpl)?LAY.art:LAY.photo);
     const pick=a=>a[Math.floor(r()*a.length)];
     const d1=det[i%det.length],d2=det[(i+1)%det.length];
-    let p=tpl.replace(/\{t\}/g,topic).replace(/\{T\}/g,cap(topic))+'. '
+    const pl=NOPLACE.includes(kind)?null:placeFor(i);
+    let body=tpl;if(pl)body=body.replace(/,?\s*(with\s+)?(plenty of\s+)?(empty\s+)?copy space in the center/gi,'').replace(/arranged around the edges and/gi,'arranged in one area, with').replace(/\bcentered\b/gi,'placed');
+    let p=body.replace(/\{t\}/g,topic).replace(/\{T\}/g,cap(topic))+'. '+(pl?PLC[pl]+'. ':'')
       +`${d1}. ${d2}. `
-      +(S?`Composition: ${L.comp[S.comp%L.comp.length]}. Lighting: ${L.light[S.light%L.light.length]}. Color palette: ${PAL[S.pal]}. Mood: ${MOOD[S.mood]}. ${L.cam[S.cam%L.cam.length]}. ${L.qual} `
+      +(pl?`Lighting: ${S?L.light[S.light%L.light.length]:pick(L.light)}. Color palette: ${S?PAL[S.pal]:pal[i%pal.length]}. Mood: ${S?MOOD[S.mood]:mood[i%mood.length]}. ${S?L.cam[S.cam%L.cam.length]:pick(L.cam)}. ${L.qual} `
+       :S?`Composition: ${L.comp[S.comp%L.comp.length]}. Lighting: ${L.light[S.light%L.light.length]}. Color palette: ${PAL[S.pal]}. Mood: ${MOOD[S.mood]}. ${L.cam[S.cam%L.cam.length]}. ${L.qual} `
        :`Composition: ${pick(L.comp)}. Lighting: ${pick(L.light)}. Color palette: ${pal[i%pal.length]}. Mood: ${mood[i%mood.length]}. ${pick(L.cam)}. ${L.qual} `)
       +(KS[kind]||KS.scene)+(NOPPL.includes(kind)?' ':' '+GR+' ')
       +(txt?`Include the text "${ct}" in clean, elegant, correctly spelled lettering placed in the empty space; no other text.`:'No text, letters or numbers anywhere.');
     p+=toolSfx(kind==='pattern'?'1:1':st.ar,'face, logo, watermark, text artifacts');
-    out.push({p,title:dedupe(`${cap(topic)} ${lab}`),tags:[txt?['t','লেখা: '+ct]:['nt','লেখা নেই'],['',KINDBN[kind]||'ছবি'],['',cap(lab)]]});
+    out.push({p,title:dedupe(`${cap(topic)} ${lab}${pl?' '+PLCT[pl]:''}`),tags:[txt?['t','লেখা: '+ct]:['nt','লেখা নেই'],['',KINDBN[kind]||'ছবি'],...(pl?[['',PLCBN[pl]]]:[]),['',cap(lab)]]});
   }
-  kwText=[...new Set([topic.toLowerCase(),ct.toLowerCase(),...topic.toLowerCase().split(/\s+/).filter(w=>w.length>2),...catKw(cat),...(KK[kind]||KK.scene)])].slice(0,40).join(', ');
+  kwText=[...new Set([topic.toLowerCase(),ct.toLowerCase(),...topic.toLowerCase().split(/\s+/).filter(w=>w.length>2),...catKw(cat),...(KK[kind]||KK.scene),...(NOPLACE.includes(kind)||st.place==='auto'?[]:['copy space','space for text','banner','border design','text space'])])].slice(0,45).join(', ');
   negText=GNEG;ntCount=nt;
 }
 
@@ -681,7 +696,7 @@ $('q').addEventListener('input',renderTopics);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=$('q').value.trim();if(q){pick(q);run()}}});
 $('go').addEventListener('click',()=>{const q=$('q').value.trim();if(q)pick(q);run()});
 $('again').addEventListener('click',run);
-['n','tool','ar','lay','itxt'].forEach(id=>{$(id).value=String(st[id]);$(id).addEventListener('change',()=>{st[id]=id==='n'?+$(id).value:$(id).value;save();make()})});
+['n','tool','ar','lay','itxt','place'].forEach(id=>{$(id).value=String(st[id]);$(id).addEventListener('change',()=>{st[id]=id==='n'?+$(id).value:$(id).value;save();make()})});
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=out[+b.dataset.i];copy(b.dataset.w==='p'?o.p:o.title,b)});
 document.querySelector('.meta').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copy(b.dataset.copy==='kw'?kwText:negText,b)});
 $('copyAll').addEventListener('click',e=>copy(out.map((o,i)=>`${i+1}. ${o.p}\nTitle: ${o.title}`).join('\n\n')+`\n\nKeywords: ${kwText}\n\nNegative prompt: ${negText}`,e.currentTarget));
