@@ -221,10 +221,11 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
     <div class="opts">
       <label>সংখ্যা<select id="n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
       <label>AI টুল<select id="tool"><option value="mj">Midjourney</option><option value="ff">Firefly</option><option value="gen">ChatGPT / Gemini</option><option value="leo">Leonardo</option><option value="ideo">Ideogram</option><option value="bing">Designer / Bing</option></select></label>
-      <label>সাইজ<select id="ar"><option>16:9</option><option>3:2</option><option>4:3</option><option>1:1</option><option>9:16</option></select></label>
+      <label>সাইজ<select id="ar"><option>16:9</option><option>3:2</option><option>4:3</option><option>1:1</option><option>9:16</option><option>2:3</option><option>4:5</option><option>21:9</option></select></label>
     </div>
     <div class="opts" style="margin-top:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
       <label class="iconly">সেট সাইজ<select id="lay"><option value="mix">মিশ্র</option><option value="1">১টা আইকন</option><option value="9">৯টা (3×3)</option><option value="16">১৬টা (4×4)</option><option value="25">২৫টা (5×5)</option></select></label>
+      <label class="placeopt">ক্রেতার ব্যবহার<select id="use"><option value="none">নির্দিষ্ট নয়</option><option value="hero">ওয়েবসাইট হিরো ব্যানার</option><option value="social">সোশ্যাল মিডিয়া পোস্ট</option><option value="story">স্টোরি / রিলস (ভার্টিক্যাল)</option><option value="slide">প্রেজেন্টেশন স্লাইড</option><option value="blog">ব্লগ / আর্টিকেল হেডার</option><option value="poster">প্রিন্ট পোস্টার / ওয়াল আর্ট</option><option value="email">ইমেইল / চওড়া হেডার</option></select></label>
       <label class="placeopt">ডিজাইনের অবস্থান<select id="place"><option value="lr">বাঁ ও ডান পালাক্রমে</option><option value="left">বাঁয়ে (ডানে ফাঁকা)</option><option value="right">ডানে (বাঁয়ে ফাঁকা)</option><option value="bottom">নিচে (উপরে ফাঁকা)</option><option value="corner">কোণে</option><option value="auto">AI-এর উপর ছেড়ে দিন</option></select></label>
       <label class="txtopt">টপিকের নাম<select id="itxt"><option value="0">লেখা ছাড়া</option><option value="1">৮০% লেখাসহ</option></select></label>
     </div>
@@ -276,6 +277,8 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 
 <section class="page wrap" id="p-plan" hidden>
   <div class="ph"><h2>মার্কেট রিসার্চ ও সিজনাল প্ল্যানিং</h2><p>সামনের ১২ মাসের উৎসব আর কবের মধ্যে আপলোড করা উচিত। ইসলামিক উৎসবের তারিখ চাঁদ দেখার উপর নির্ভর করে, তাই আনুমানিক।</p></div>
+  <div class="panel" style="margin-bottom:20px"><div class="ckhead"><h3>আজকের ব্যাচ প্ল্যান</h3><span class="hint">সিজনাল + সবসময় চাহিদা থাকা টপিক + আপনার সেরা টপিক মিলিয়ে</span></div><div id="todayList" class="list2"></div>
+    <h3 style="margin-top:16px">সবসময় চাহিদা আছে এমন টপিক</h3><div class="chips" id="evgList"></div></div>
   <div class="grid2">
     <div class="panel"><h3>সিজনাল ক্যালেন্ডার</h3><div class="chips" id="evFilter"></div><div class="list2" id="evList"></div></div>
     <div class="panel">
@@ -534,6 +537,17 @@ const KS={bg:'No people, no logos. High resolution, sharp, commercial stock qual
 KS.tech=KS.scene;
 const GR='If any person appears, the face is never visible; only hands, arms or body are shown. Any laptop has no logo or brand name, and any phone is shown only from the front.';
 const HPL=i=>{const p=placeFor(i);if(!p)return COPY[i%3];const side=(p==='right'||p==='cornerB')?'right':'left',other=side==='left'?'right':'left';return `asymmetric layout with the person and the hologram placed in the ${side} third of the frame, while the ${other} two thirds are clean, uncluttered, softly blurred background reserved as copy space for text`};
+const USE={hero:{ar:'16:9',place:'lr',t:'Designed to be used as a website hero banner: wide layout with a calm, uncluttered background behind the empty area so a headline is easy to read',kw:['website banner','hero image','web header','landing page','banner background']},
+social:{ar:'1:1',place:'corner',t:'Designed for a social media post: bold, eye-catching and clearly readable at a small size on a phone screen',kw:['social media post','social media','marketing','promotion','advertising']},
+story:{ar:'9:16',place:'bottom',t:'Vertical composition designed for phone stories and reels, with the main subject low in the frame and empty space at the top for text',kw:['vertical','story background','phone wallpaper','mobile background','social media story']},
+slide:{ar:'16:9',place:'lr',t:'Designed as a presentation slide background: subtle, professional and not distracting, with a large calm area for text and charts',kw:['presentation background','slide background','business presentation','template','background design']},
+blog:{ar:'3:2',place:'auto',t:'Designed as a blog or news article header image that explains the topic at a glance',kw:['blog header','article image','editorial illustration','concept image','header image']},
+poster:{ar:'2:3',place:'auto',t:'Designed as printable wall art: balanced, decorative and finely detailed so it holds up in large prints',kw:['wall art','printable art','poster','home decor','art print']},
+email:{ar:'21:9',place:'lr',t:'Very wide panoramic header layout for email newsletters and website headers, with the subject on one side',kw:['email header','newsletter header','wide banner','panoramic banner','web header']}};
+const USEK=()=>USE[st.use]||null;
+const SKIN=['light','medium','olive','tan','deep brown','dark'];
+function rankKw(primary,extra){const o=[],seen=new Set();for(const k of primary.concat(extra)){const x=String(k||'').toLowerCase().trim();if(!x||x.length<2||seen.has(x))continue;seen.add(x);o.push(x);if(o.length>=49)break}return o}
+const twords=t=>t.toLowerCase().split(/[^a-z0-9'-]+/).filter(w=>w.length>2&&!['and','the','for','with'].includes(w));
 const PLC={left:'Strictly asymmetric layout: all of the artwork sits on the left side of the frame, filling only the left 35 to 40 percent and gently bleeding off the left edge. The right 60 percent is completely empty, clean, plain background with nothing in it, reserved as copy space for text',
 right:'Strictly asymmetric layout: all of the artwork sits on the right side of the frame, filling only the right 35 to 40 percent and gently bleeding off the right edge. The left 60 percent is completely empty, clean, plain background with nothing in it, reserved as copy space for text',
 bottom:'All of the artwork rises from the bottom edge and fills only the lower 35 percent of the frame, bleeding off the bottom edge. The top 65 percent is completely empty, clean, plain background reserved as copy space for text',
@@ -553,7 +567,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const dedupe=s=>{const seen=new Set();return s.split(' ').filter(w=>{const k=w.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/s$/,'');if(k.length<4)return true;if(seen.has(k))return false;seen.add(k);return true}).join(' ')};
 const clean=t=>t.replace(/\b(background|backgrounds|banner|clipart|png|vector|images|image|photos|photo|drawing|drawings|wallpaper|border|cartoon|footage|videos|icons|icon)\b/gi,'').replace(/\s+/g,' ').trim()||t;
-let st={place:'lr',serId:'',mode:'holo',si:0,ci:2,topic:'SEO',n:10,tool:'mj',ar:'16:9',lay:'mix',itxt:'0',seed:12345,hist:[]};
+let st={use:'none',place:'lr',serId:'',mode:'holo',si:0,ci:2,topic:'SEO',n:10,tool:'mj',ar:'16:9',lay:'mix',itxt:'0',seed:12345,hist:[]};
 try{const s=JSON.parse(localStorage.getItem('sps-v2')||'null');if(s)st=Object.assign(st,s)}catch(e){}
 if(!TAX[st.si]||!TAX[st.si].cats[st.ci]){st.si=0;st.ci=0}
 const save=()=>{try{localStorage.setItem('sps-v2',JSON.stringify(st))}catch(e){}};
@@ -570,7 +584,7 @@ function genHolo(){
   const n=st.n,nt=Math.round(n*.8);
   const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
   const ints=sh(INTER),sty=sh(STY),pm=sh(PPL.m),pf=sh(PPL.f),ss=sh(SET.stand),sd=sh(SET.sit),fr=sh(FRAME);
-  const g0=r()<.5?0:1;let free=0;out=[];
+  const g0=r()<.5?0:1,U=USEK();let free=0;out=[];
   for(let i=0;i<n;i++){
     const it=ints[i%ints.length],g=(i+g0)%2?'f':'m',pp=(g==='m'?pm:pf)[Math.floor(i/2)%4];
     const pose=it.pose||((free++ +g0)%2?'sit':'stand');
@@ -579,11 +593,11 @@ function genHolo(){
     const pr=g==='m'?{He:'He',his:'his',him:'him'}:{He:'She',his:'her',him:'her'};
     const inter=it.t.replace('{topic}',topic).replace(/\{He\}/g,pr.He).replace(/\{his\}/g,pr.his).replace(/\{him\}/g,pr.him);
     const txt=tset.has(i),place=PLACE[Math.floor(r()*PLACE.length)];
-    let p=`${frame}. A ${pp[1]} is ${set}. ${inter}. The hologram shows ${icons}${txt?`, with the text "${topic}" in bold, clean sans-serif letters ${place}`:''}. ${y[1]}, ${HPL(i)}. ${CLEAN} ${FACE}${it.dev?' '+DEV[it.dev]:''} No logos, no brand names, no watermark. ${txt?`The text must be spelled exactly "${topic}" and appear only once.`:'No text, letters or numbers anywhere in the image; icons only.'} Photorealistic commercial stock photo, ${LENS[i%3]}, the hands and the hologram in tack-sharp focus with crisp, clean edges, no motion blur, no soft focus, ultra detailed, 8K.`;
+    let p=`${frame}. A ${pp[1]}, with ${SKIN[(i+g0*3)%SKIN.length]} skin tone visible on the hands, is ${set}. ${inter}. The hologram shows ${icons}${txt?`, with the text "${topic}" in bold, clean sans-serif letters ${place}`:''}. ${y[1]}, ${HPL(i)}.${U?' '+U.t+'.':''} ${CLEAN} ${FACE}${it.dev?' '+DEV[it.dev]:''} No logos, no brand names, no watermark. ${txt?`The text must be spelled exactly "${topic}" and appear only once.`:'No text, letters or numbers anywhere in the image; icons only.'} Photorealistic commercial stock photo, ${LENS[i%3]}, the hands and the hologram in tack-sharp focus with crisp, clean edges, no motion blur, no soft focus, ultra detailed, 8K.`;
     p+=toolSfx(st.ar,'face, logo, watermark, messy lines');
-    out.push({p,title:`${pp[0]} ${it.v} holographic ${topic} interface with ${ic.length?ic[0]+' and '+(ic[1]||'digital'):'digital'} icons`,tags:[txt?['t','লেখা: '+topic]:['nt','লেখা নেই'],['',g==='m'?'পুরুষ':'নারী'],['',pose==='sit'?'ডেস্কে বসে':'দাঁড়িয়ে'],['',y[0]]]});
+    out.push({p,title:`${pp[0]} ${it.v} holographic ${topic} interface with ${ic.length?ic[0]+' and '+(ic[1]||'digital'):'digital'} icons`,kw:rankKw([topic,...twords(topic),'hologram','holographic interface',pp[0],'hand','touching','futuristic technology',...ic,...(U?U.kw:[]),...(placeFor(i)?['copy space','space for text']:[]),y[0]],[...catKw(cat),...GEN]),tags:[txt?['t','লেখা: '+topic]:['nt','লেখা নেই'],['',g==='m'?'পুরুষ':'নারী'],['',pose==='sit'?'ডেস্কে বসে':'দাঁড়িয়ে'],['',y[0]]]});
   }
-  kwText=[...new Set([topic.toLowerCase(),...ic.map(x=>x.toLowerCase()),...catKw(cat),...GEN])].slice(0,40).join(', ');
+  kwText=rankKw([topic,...twords(topic),'hologram','holographic interface','hand',...ic,...(U?U.kw:[])],[...catKw(cat),...GEN]).join(', ');
   negText=NEG;ntCount=nt;
 }
 
@@ -602,7 +616,7 @@ function genIcon(){
     const txt=tset.has(i);
     let p=`${cap(lay[0])} ${subj}. Style: ${y[1]}, ${bg}. ${L==='1'?'Perfectly clean geometric lines with no messy, broken, uneven or distorted lines; symmetrical, centered, pixel-perfect, vector style, high resolution.':ICLEAN} ${txt?`A short clean title "${clean(topic)}" in bold sans-serif letters above the ${L==='1'?'icon':'grid'}, spelled exactly "${clean(topic)}"; no other text.`:'No text, no letters, no numbers anywhere.'} No logos, no brand symbols, no watermark. Professional ${L==='1'?'app and web icon':'UI icon pack'} for stock, razor-sharp crisp edges with no blur, even margins. ${IDET[i%IDET.length]} ${IDET[(i+2)%IDET.length]} ${L==='1'?'The icon is centered with about 15% padding on every side and reads clearly even when scaled down to 32px.':'Each icon sits inside an equal invisible square cell with the same padding, the grid is perfectly aligned with equal gaps between rows and columns, and every icon has balanced visual weight so no single icon looks heavier or larger.'} Designed for websites, mobile apps, presentations and infographics. High resolution, sharp edges, professional vector-quality finish.`;
     p+=toolSfx(L==='1'?'1:1':st.ar,'text, logo, watermark, messy lines');
-    out.push({p,title:L==='1'?`${clean(topic)} ${y[0].toLowerCase()} icon isolated`:`${clean(topic)} ${y[0].toLowerCase()} icon set, ${L} ${clean(topic)} icons collection for web and app`,tags:[txt?['t','লেখা: '+clean(topic)]:['nt','লেখা নেই'],['',lay[1]],['',y[0]]]});
+    out.push({p,title:L==='1'?`${clean(topic)} ${y[0].toLowerCase()} icon isolated`:`${clean(topic)} ${y[0].toLowerCase()} icon set, ${L} ${clean(topic)} icons collection for web and app`,kw:rankKw([clean(topic)+' icon',clean(topic)+' icons',clean(topic),...ic,'icon set',y[0]+' icon',L==='1'?'single icon':'icon collection'],[...IKW,...catKw(cat)]),tags:[txt?['t','লেখা: '+clean(topic)]:['nt','লেখা নেই'],['',lay[1]],['',y[0]]]});
   }
   kwText=[...new Set([clean(topic).toLowerCase()+' icon',topic.toLowerCase(),...ic.map(x=>x.toLowerCase()),...IKW,...catKw(cat)])].slice(0,40).join(', ');
   negText=INEG;ntCount=nt;
@@ -616,7 +630,7 @@ function genGeneral(){
   const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
   const ct=clean(topic);out=[];
   const pal=sh(PAL),mood=sh(MOOD);
-  const det=KD[kind]||KD.scene,S=SER();
+  const det=KD[kind]||KD.scene,S=SER(),U=NOPLACE.includes(kind)?null:USEK();
   for(let i=0;i<n;i++){
     const [lab,tpl]=list[i%list.length],txt=tset.has(i);
     const L=kind==='video'?LAY.video:(ARTRX.test(tpl)?LAY.art:LAY.photo);
@@ -624,7 +638,7 @@ function genGeneral(){
     const d1=det[i%det.length],d2=det[(i+1)%det.length];
     const pl=NOPLACE.includes(kind)?null:placeFor(i);
     let body=tpl;if(pl)body=body.replace(/,?\s*(with\s+)?(plenty of\s+)?(empty\s+)?copy space in the center/gi,'').replace(/arranged around the edges and/gi,'arranged in one area, with').replace(/\bcentered\b/gi,'placed');
-    let p=body.replace(/\{t\}/g,topic).replace(/\{T\}/g,cap(topic))+'. '+(pl?PLC[pl]+'. ':'')
+    let p=body.replace(/\{t\}/g,topic).replace(/\{T\}/g,cap(topic))+'. '+(pl?PLC[pl]+'. ':'')+(U?U.t+'. ':'')
       +`${d1}. ${d2}. `
       +(pl?`Lighting: ${S?L.light[S.light%L.light.length]:pick(L.light)}. Color palette: ${S?PAL[S.pal]:pal[i%pal.length]}. Mood: ${S?MOOD[S.mood]:mood[i%mood.length]}. ${S?L.cam[S.cam%L.cam.length]:pick(L.cam)}. ${L.qual} `
        :S?`Composition: ${L.comp[S.comp%L.comp.length]}. Lighting: ${L.light[S.light%L.light.length]}. Color palette: ${PAL[S.pal]}. Mood: ${MOOD[S.mood]}. ${L.cam[S.cam%L.cam.length]}. ${L.qual} `
@@ -632,7 +646,7 @@ function genGeneral(){
       +(KS[kind]||KS.scene)+(NOPPL.includes(kind)?' ':' '+GR+' ')
       +(txt?`Include the text "${ct}" in clean, elegant, correctly spelled lettering placed in the empty space; no other text.`:'No text, letters or numbers anywhere.');
     p+=toolSfx(kind==='pattern'?'1:1':st.ar,'face, logo, watermark, text artifacts');
-    out.push({p,title:dedupe(`${cap(topic)} ${lab}${pl?' '+PLCT[pl]:''}`),tags:[txt?['t','লেখা: '+ct]:['nt','লেখা নেই'],['',KINDBN[kind]||'ছবি'],...(pl?[['',PLCBN[pl]]]:[]),['',cap(lab)]]});
+    out.push({p,kw:rankKw([topic,ct,...twords(topic),lab,...(pl?['copy space','space for text']:[]),...(U?U.kw:[])],[...catKw(cat),...(KK[kind]||KK.scene),...(pl?['banner','border design','text space']:[])]),title:dedupe(`${cap(topic)} ${lab}${pl?' '+PLCT[pl]:''}`),tags:[txt?['t','লেখা: '+ct]:['nt','লেখা নেই'],['',KINDBN[kind]||'ছবি'],...(pl?[['',PLCBN[pl]]]:[]),['',cap(lab)]]});
   }
   kwText=[...new Set([topic.toLowerCase(),ct.toLowerCase(),...topic.toLowerCase().split(/\s+/).filter(w=>w.length>2),...catKw(cat),...(KK[kind]||KK.scene),...(NOPLACE.includes(kind)||st.place==='auto'?[]:['copy space','space for text','banner','border design','text space'])])].slice(0,45).join(', ');
   negText=GNEG;ntCount=nt;
@@ -649,7 +663,7 @@ function render(){
     <div class="tags">${o.tags.map(t=>`<span class="tag ${t[0]}">${esc(t[1])}</span>`).join('')}</div>
     <p class="pr">${esc(o.p)}</p>
     <p class="ttl"><b>টাইটেল:</b> ${esc(o.title)}</p>
-    <div class="cardacts"><button class="btn sm" data-i="${i}" data-w="p">প্রম্পট কপি</button><button class="btn sm" data-i="${i}" data-w="t">টাইটেল কপি</button></div>
+    <div class="cardacts"><button class="btn sm" data-i="${i}" data-w="p">প্রম্পট কপি</button><button class="btn sm" data-i="${i}" data-w="t">টাইটেল কপি</button><button class="btn sm" data-i="${i}" data-w="k">কিওয়ার্ড কপি (${(o.kw||[]).length})</button></div>
   </div></article>`).join('');
 }
 function renderMode(){
@@ -696,10 +710,11 @@ $('q').addEventListener('input',renderTopics);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=$('q').value.trim();if(q){pick(q);run()}}});
 $('go').addEventListener('click',()=>{const q=$('q').value.trim();if(q)pick(q);run()});
 $('again').addEventListener('click',run);
+$('use').value=st.use||'none';$('use').addEventListener('change',()=>{st.use=$('use').value;const u=USE[st.use];if(u){st.ar=u.ar;st.place=u.place;$('ar').value=u.ar;$('place').value=u.place}save();make()});
 ['n','tool','ar','lay','itxt','place'].forEach(id=>{$(id).value=String(st[id]);$(id).addEventListener('change',()=>{st[id]=id==='n'?+$(id).value:$(id).value;save();make()})});
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=out[+b.dataset.i];copy(b.dataset.w==='p'?o.p:o.title,b)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=out[+b.dataset.i];copy(b.dataset.w==='p'?o.p:b.dataset.w==='k'?(o.kw||[]).join(', '):o.title,b)});
 document.querySelector('.meta').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copy(b.dataset.copy==='kw'?kwText:negText,b)});
-$('copyAll').addEventListener('click',e=>copy(out.map((o,i)=>`${i+1}. ${o.p}\nTitle: ${o.title}`).join('\n\n')+`\n\nKeywords: ${kwText}\n\nNegative prompt: ${negText}`,e.currentTarget));
+$('copyAll').addEventListener('click',e=>copy(out.map((o,i)=>`${i+1}. ${o.p}\nTitle: ${o.title}\nKeywords: ${(o.kw||[]).join(', ')}`).join('\n\n')+`\n\nBatch keywords: ${kwText}\n\nNegative prompt: ${negText}`,e.currentTarget));
 
 /* ======================= SECTIONS A–H ======================= */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -775,7 +790,18 @@ function renderRs(){
   const share=a?Math.round(a/t*100):null;
   $('rsScore').innerHTML=`<span class="lv ${lvl[0]}">${lvl[1]}</span>${share!==null?`<p class="hint">AI কনটেন্ট প্রায় ${share}%। ${share>60?'এখানে AI ছবি অনেক বেশি, তাই মান দিয়ে আলাদা হতে হবে।':share<25?'এখানে AI ছবি কম, তাই নতুন কিছু দেওয়ার সুযোগ আছে।':'মাঝামাঝি অবস্থা।'}</p>`:''}`;
 }
-RENDER.plan=renderPlan;
+const EVG=['Teamwork','AI','Cyber Security','Data Analysis','Cloud Computing','Digital Health','Remote Work','Sustainability','E-learning','Online Shopping','Business Growth','Gradient background','Marble texture','Watercolor flowers','Workspace flat lay','Healthy diet','Salad bowl','Mountain lake','Floral seamless pattern','Startup','Online Payment','Telemedicine','Renewable Energy','Mental Health','Abstract shapes','Paper texture','Coffee and book','Self care flat lay','Smart Home','Data Security'];
+function renderToday(){
+  const L=[],day=Math.floor(Date.now()/864e5);
+  events().filter(e=>['now','last'].includes(evStatus(e)[0])).slice(0,2).forEach(e=>L.push([e.topic,'সিজনাল: '+e.bn+', আপলোডের শেষ সময় '+fmtD(new Date(e.d-e.lead*864e5))]));
+  const tp={};(typeof TK!=='undefined'?TK:[]).forEach(t=>{if(['accepted','sold'].includes(t.status)){tp[t.topic]=(tp[t.topic]||0)+1+(+t.earn||0)*5+(+t.dl||0)}});
+  const best=Object.entries(tp).sort((a,b)=>b[1]-a[1])[0];if(best&&!L.some(x=>x[0]===best[0]))L.push([best[0],'আপনার ট্র্যাকারে এই টপিক ভালো চলছে, নতুন অ্যাঙ্গেলে আরও বানান']);
+  let k=0;while(L.length<5&&k<EVG.length){const t=EVG[(day*3+k)%EVG.length];k++;if(!L.some(x=>x[0]===t))L.push([t,'সবসময় চাহিদা থাকে এমন টপিক'])}
+  $('todayList').innerHTML=L.map(([t,why],i)=>{const f=find(t),m=f?f.c.mode:'gen';return `<div class="ev now"><div><b>${i+1}. ${esc(t)}</b><div class="meta2">${esc(why)} · মোড: ${MODEBN[m]}</div></div><button class="btn sm" data-td="${esc(t)}" data-tm="${m}">প্রম্পট বানাও</button></div>`}).join('');
+  $('evgList').innerHTML=EVG.map(t=>`<button class="chip" data-td="${esc(t)}" data-tm="${(find(t)||{c:{mode:'gen'}}).c.mode}">${esc(t)}</button>`).join('');
+}
+['todayList','evgList'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(b)goGen(b.dataset.td,b.dataset.tm)}));
+RENDER.plan=()=>{renderToday();renderPlan()};
 $('evFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;evF=b.dataset.f;LS.set('sps-evf',evF);renderPlan()});
 $('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;goGen(b.dataset.ev,'gen')});
 ['rsTopic','rsTotal','rsAi'].forEach(id=>$(id).addEventListener('input',renderRs));
@@ -786,7 +812,8 @@ const CK=[
 ['IP ও ট্রেডমার্ক',['প্রম্পট, টাইটেল বা কিওয়ার্ডে কোনো শিল্পী, আসল মানুষ বা কাল্পনিক চরিত্রের নাম নেই','কোনো ব্র্যান্ড, লোগো বা কপিরাইটেড কাজের উল্লেখ নেই','ল্যাপটপ, ফোন বা অন্য জিনিসে কোনো লোগো বা নাম দেখা যাচ্ছে না','সরকারি সংস্থার নাম নেই, আর ছবিকে আসল খবরের ঘটনা বলে দাবি করিনি','আসল পরিচিত ভবন বা জায়গার নাম টাইটেলে দিইনি']],
 ['কোয়ালিটি',['হাত, আঙুল আর শরীরের গঠন ঠিক আছে, কোনো বিকৃতি নেই','ছবিতে ভাঙা বা ভুল বানানের লেখা, ওয়াটারমার্ক বা সিগনেচার নেই','হলোগ্রাম আর আইকনের লাইন পরিষ্কার, কোনো আর্টিফ্যাক্ট নেই','মূল বিষয় শার্প ফোকাসে: 100% জুমে ঘোলা, নরম বা মোশন ব্লার নেই','upscale ৬–৮MP-এর বেশি করিনি, তাই artifact বাড়েনি','ছবি কমপক্ষে 4MP, JPEG, sRGB আর 45MB-এর কম','100% জুম করে নয়েজ, ঘোলা ভাব বা অদ্ভুত টেক্সচার দেখেছি']],
 ['একই রকম কনটেন্ট',['একই প্রম্পটের অনেক ভ্যারিয়েশন জমা দিচ্ছি না, সেরা ১–২টা বেছেছি','প্রতিটা ছবি আলাদা কিছু দিচ্ছে: আলাদা বিষয়, কম্পোজিশন বা রঙ']],
-['মেটাডেটা',['টাইটেল ৭০ অক্ষরের মধ্যে, কমা ছাড়া, মূল বিষয় বর্ণনা করছে','কিওয়ার্ড ৫০টার কম, সবচেয়ে গুরুত্বপূর্ণগুলো প্রথম ১০টায়','সব মেটাডেটা ইংরেজিতে, আর ছবির সাথে মেলে','ঠিক ক্যাটাগরি বেছেছি']]];
+['মেটাডেটা',['টাইটেল ৭০ অক্ষরের মধ্যে, কমা ছাড়া, মূল বিষয় বর্ণনা করছে','কিওয়ার্ড ৫০টার কম, সবচেয়ে গুরুত্বপূর্ণগুলো প্রথম ১০টায়','সব মেটাডেটা ইংরেজিতে, আর ছবির সাথে মেলে','ঠিক ক্যাটাগরি বেছেছি']],
+['বিক্রি বাড়ানো',['ছবিতে লেখার জন্য ফাঁকা জায়গা (copy space) আছে','নির্দিষ্ট ব্যবহারের কথা ভেবে বানিয়েছি: ব্যানার, পোস্ট, স্লাইড বা পোস্টার','মানুষ থাকলে বিভিন্ন গায়ের রঙের হাত ও শরীর ব্যবহার করেছি','ভালো বিক্রি হওয়া টপিকে নতুন কম্পোজিশন বা ফরম্যাটে আলাদা ছবি বানাই, একই ছবির কপি নয়','ছবি বাস্তব আর বিশ্বাসযোগ্য, অতিরিক্ত চকচকে "AI লুক" নেই','১০–২০টা আলাদা টপিকের সিরিজ বা সেট হিসেবে জমা দিচ্ছি','কিওয়ার্ডের প্রথম ১০টা ছবির মূল বিষয় আর ব্যবহার বর্ণনা করে']]];
 let ckState=LS.get('sps-ck',{});
 function renderCk(){
   let n=0,d=0;
@@ -817,7 +844,7 @@ function showScan(R,label){
   $('scOut').innerHTML=(label?`<p class="hint">${label}</p>`:'')+(R.length?R.map(r=>`<div class="sc ${r[0]}">${r[0]==='bad'?'✕':'!'} ${esc(r[1])}</div>`).join(''):'<div class="sc ok">✓ কোনো সমস্যা পাওয়া যায়নি।</div>');
 }
 $('scRun').addEventListener('click',()=>showScan(scan($('scTitle').value,$('scKw').value,$('scPr').value)));
-$('scBatch').addEventListener('click',()=>{const R=[];out.forEach((o,i)=>scan(adobeTitle(o.title),kwText,'').forEach(x=>R.push([x[0],`#${i+1}: ${x[1]}`])));
+$('scBatch').addEventListener('click',()=>{const R=[];out.forEach((o,i)=>scan(adobeTitle(o.title),(o.kw||[]).join(', ')||kwText,'').forEach(x=>R.push([x[0],`#${i+1}: ${x[1]}`])));
   const seen=new Set();showScan(R.filter(r=>!seen.has(r[1])&&seen.add(r[1])),`ব্যাচ: ${st.topic}, ${out.length}টা টাইটেল আর কিওয়ার্ড চেক করা হলো।`)});
 
 /* ---------- C: platforms ---------- */
@@ -829,7 +856,7 @@ const PL=[
 {id:'etsy',n:'Etsy (ডিজিটাল ডাউনলোড)',ai:'হ্যাঁ, প্রকাশ করতে হবে',url:'https://www.etsy.com/sell',rows:[['কী বিক্রি','প্রিন্টেবল ওয়াল আর্ট, ক্লিপআর্ট বান্ডেল, প্যাটার্ন প্যাক, আইকন সেট'],['টাইটেল','সর্বোচ্চ ১৪০ অক্ষর, প্রথম কয়েকটা শব্দ সবচেয়ে গুরুত্বপূর্ণ'],['ট্যাগ','১৩টা, প্রতিটা সর্বোচ্চ ২০ অক্ষর, একাধিক শব্দের ফ্রেজ'],['AI','Creativity Standards অনুযায়ী AI দিয়ে বানানো হলে বর্ণনায় জানাতে হবে'],['খরচ','লিস্টিং আর বিক্রিতে ফি আছে, শুরুর আগে দেখে নিন']],tl:140,kn:13,tag:20}];
 function adobeTitle(t){return t.replace(/,/g,'').replace(/\s+/g,' ').trim().slice(0,70).replace(/\s+\S*$/,m=>t.length>70?'':m).trim()}
 function plMeta(o,p){
-  const kws=kwText.split(',').map(x=>x.trim()).filter(Boolean);
+  const kws=o.kw||kwText.split(',').map(x=>x.trim()).filter(Boolean);
   let title=o.title.replace(/\s+/g,' ').trim();
   if(p.id==='adobe')title=adobeTitle(title);
   if(p.id==='etsy'){title=cap(clean(st.topic))+' Digital Download | '+title;if(title.length>140)title=title.slice(0,140).replace(/\s+\S*$/,'')}
@@ -888,8 +915,8 @@ function fnames(){
 }
 function exCat(){const c=+exo.cat;if(c)return c;return KCAT[curCat().kind]||8}
 function csv(){
-  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const f=fnames(),kws=kwText.split(',').map(x=>x.trim()).filter(Boolean).slice(0,49).join(', ');
-  return 'Filename,Title,Keywords,Category,Releases\n'+out.map((o,i)=>[f[i],adobeTitle(o.title),kws,exCat(),''].map(q).join(',')).join('\n')+'\n';
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const f=fnames(),bk=kwText.split(',').map(x=>x.trim()).filter(Boolean);
+  return 'Filename,Title,Keywords,Category,Releases\n'+out.map((o,i)=>[f[i],adobeTitle(o.title),(o.kw||bk).slice(0,49).join(', '),exCat(),''].map(q).join(',')).join('\n')+'\n';
 }
 function renderEx(){
   $('exPat').value=exo.pat;$('exStart').value=exo.start;$('exExt').value=exo.ext;
@@ -903,7 +930,7 @@ RENDER.export=renderEx;
 const exMsg=ok=>{$('exMsg').textContent=ok?'ডাউনলোড শুরু হয়েছে।':'এখানে ডাউনলোড বন্ধ। "CSV কপি" চেপে Notepad-এ পেস্ট করে .csv নামে সেভ করুন।'};
 const stamp=()=>slug(clean(st.topic))+'-'+new Date().toISOString().slice(0,10);
 $('exCsv').addEventListener('click',()=>exMsg(dl('adobe-'+stamp()+'.csv','﻿'+csv(),'text/csv;charset=utf-8')));
-$('exJson').addEventListener('click',()=>{const f=fnames();exMsg(dl(stamp()+'.json',JSON.stringify({topic:st.topic,mode:st.mode,tool:st.tool,created:new Date().toISOString(),keywords:kwText.split(', '),negative:negText,items:out.map((o,i)=>({filename:f[i],title:adobeTitle(o.title),prompt:o.p,tags:o.tags.map(t=>t[1])}))},null,2),'application/json'))});
+$('exJson').addEventListener('click',()=>{const f=fnames();exMsg(dl(stamp()+'.json',JSON.stringify({topic:st.topic,mode:st.mode,tool:st.tool,created:new Date().toISOString(),keywords:kwText.split(', '),negative:negText,items:out.map((o,i)=>({filename:f[i],title:adobeTitle(o.title),keywords:o.kw||[],prompt:o.p,tags:o.tags.map(t=>t[1])}))},null,2),'application/json'))});
 $('exTxt').addEventListener('click',()=>exMsg(dl(stamp()+'-prompts.txt',out.map((o,i)=>`${i+1}. ${o.p}`).join('\n\n'))));
 $('exNames').addEventListener('click',e=>copy(fnames().join('\n'),e.currentTarget));
 $('exCopyCsv').addEventListener('click',e=>copy(csv(),e.currentTarget));
@@ -944,7 +971,7 @@ function renderTk(){
   const f=renderTk.f||'',q=($('tkSearch').value||'').toLowerCase();
   const rows=TK.map((t,i)=>[t,i]).filter(([t])=>(!f||t.status===f)&&(!q||(t.topic+' '+t.file).toLowerCase().includes(q)));
   $('tkTbl').className='tbl stack';
-  $('tkTbl').innerHTML=`<thead><tr><th>তারিখ</th><th>টপিক / ফাইল</th><th>প্ল্যাটফর্ম</th><th>অবস্থা</th><th>কারণ</th><th class="r">ডাউনলোড</th><th class="r">আয় $</th><th></th></tr></thead><tbody>${rows.length?rows.map(([t,i])=>`<tr data-i="${i}"><td>${esc(t.date)}</td><td><b>${esc(t.topic)}</b><br><code>${esc(t.file)}</code></td><td><select data-f="pl">${PL.map(p=>`<option ${p.n===t.pl?'selected':''}>${p.n}</option>`).join('')}</select></td><td><select data-f="status">${TST.map(s=>`<option value="${s[0]}" ${s[0]===t.status?'selected':''}>${s[1]}</option>`).join('')}</select></td><td>${t.status==='rejected'?`<select data-f="reason">${RSN.map(r=>`<option value="${r[0]}" ${r[0]===t.reason?'selected':''}>${r[1]}</option>`).join('')}</select>${t.reason?`<div class="fix">${FIX[t.reason]}</div><button class="btn sm" data-re="${i}">নতুন প্রম্পট</button>`:''}`:''}</td><td class="r"><input data-f="dl" type="number" min="0" value="${+t.dl||0}" class="num"></td><td class="r"><input data-f="earn" type="number" min="0" step="0.01" value="${+t.earn||0}" class="num"></td><td><button class="btn sm" data-x="${i}" aria-label="মুছুন">✕</button></td></tr>`).join(''):'<tr><td colspan="8" class="hint">কিছু নেই। জেনারেটরে প্রম্পট বানিয়ে "জেনারেটরের ব্যাচ যোগ করুন" চাপুন।</td></tr>'}</tbody>`;
+  $('tkTbl').innerHTML=`<thead><tr><th>তারিখ</th><th>টপিক / ফাইল</th><th>প্ল্যাটফর্ম</th><th>অবস্থা</th><th>কারণ</th><th class="r">ডাউনলোড</th><th class="r">আয় $</th><th></th></tr></thead><tbody>${rows.length?rows.map(([t,i])=>`<tr data-i="${i}"><td>${esc(t.date)}</td><td><b>${esc(t.topic)}</b><br><code>${esc(t.file)}</code></td><td><select data-f="pl">${PL.map(p=>`<option ${p.n===t.pl?'selected':''}>${p.n}</option>`).join('')}</select></td><td><select data-f="status">${TST.map(s=>`<option value="${s[0]}" ${s[0]===t.status?'selected':''}>${s[1]}</option>`).join('')}</select></td><td>${t.status==='rejected'?`<select data-f="reason">${RSN.map(r=>`<option value="${r[0]}" ${r[0]===t.reason?'selected':''}>${r[1]}</option>`).join('')}</select>${t.reason?`<div class="fix">${FIX[t.reason]}</div><button class="btn sm" data-re="${i}">নতুন প্রম্পট</button>`:''}`:['accepted','sold'].includes(t.status)?`<div class="fix">ভালো চলছে: একই টপিকে নতুন অ্যাঙ্গেল, রঙ বা ব্যবহারের ধরনে আলাদা ছবি বানান</div><button class="btn sm" data-re="${i}">এই টপিকে নতুন সেট</button>`:''}</td><td class="r"><input data-f="dl" type="number" min="0" value="${+t.dl||0}" class="num"></td><td class="r"><input data-f="earn" type="number" min="0" step="0.01" value="${+t.earn||0}" class="num"></td><td><button class="btn sm" data-x="${i}" aria-label="মুছুন">✕</button></td></tr>`).join(''):'<tr><td colspan="8" class="hint">কিছু নেই। জেনারেটরে প্রম্পট বানিয়ে "জেনারেটরের ব্যাচ যোগ করুন" চাপুন।</td></tr>'}</tbody>`;
   {const hs=[...$('tkTbl').querySelectorAll('thead th')].map(t=>t.textContent);$('tkTbl').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=hs[i]||''))}
   const rc={};TK.filter(t=>t.status==='rejected').forEach(t=>{const k=t.reason||'other';rc[k]=(rc[k]||0)+1});const mx=Math.max(1,...Object.values(rc));
   $('tkReasons').innerHTML=Object.keys(rc).length?Object.entries(rc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${(RSN.find(r=>r[0]===k)||RSN[7])[1]}</span><div class="bt"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join(''):'<p class="hint">এখনো কোনো রিজেকশন নেই।</p>';

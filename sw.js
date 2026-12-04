@@ -1,6 +1,6 @@
 // Stock Prompt Studio service worker
 // অ্যাপ আপডেট করলে নিচের VERSION নম্বর এক বাড়িয়ে দিন (v1 → v2)
-const VERSION = 'v6';
+const VERSION = 'v7';
 const APP = 'sps-app-' + VERSION;
 const FONTS = 'sps-fonts';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
