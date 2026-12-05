@@ -99,6 +99,67 @@ body.m-icon .placeopt{display:none!important}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.top .in{grid-template-columns:minmax(0,1fr)}.rules-mini{justify-content:flex-start}}
 @media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.num{font-size:22px}}
 .page[hidden]{display:none!important}
+.tri{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:10px;background:var(--card)}
+.trih{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.seg button{font:500 13px "Hind Siliguri",sans-serif;border:0;background:transparent;color:var(--ink);padding:4px 10px;min-height:32px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tri.off select,.tri.off .plrow{opacity:.45}
+.tri select:disabled{cursor:not-allowed}
+.plrow{display:flex;gap:8px;align-items:center}.plrow select{flex:1}
+.lp{width:64px;height:40px;flex:none}.lpf{fill:var(--panel);stroke:var(--line);stroke-width:1}.lpa{fill:var(--or);opacity:.85}.lpt{font-size:9px;fill:var(--muted);text-anchor:middle}
+.trinote{font-size:13px;color:var(--muted);margin:8px 0 0}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.row2 input[type=text]{flex:1 1 160px}
+.grow{flex:1 1 160px}
+.ck2{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}.ck2 input{width:18px;height:18px;min-height:0;accent-color:var(--or)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.plab{font-size:13px;color:var(--muted);margin-right:2px}
+.presets .chip,.favrow .chip,.qchip{font-size:13px;min-height:32px;padding:3px 10px}
+.pchip{display:inline-flex;align-items:center}
+.x{border:0;background:transparent;color:var(--muted);font-size:14px;min-width:28px;min-height:28px;cursor:pointer;border-radius:6px}
+.x:hover{background:var(--line);color:var(--ink)}
+.pnew{display:flex;gap:6px;flex:1 1 100%;margin-top:4px}.pnew input{min-height:36px;font-size:14px}
+.queue{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+.favrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;padding-bottom:8px;margin-bottom:4px;border-bottom:1px dashed var(--line)}
+.topics .chip.used{border-style:dashed}
+.topics .chip.used::after{content:" ✓";color:#1f9d5a}
+.tag.tp{background:var(--sky);border-color:var(--sky);color:#10223a;font-weight:600}
+.tag.ab{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+textarea.edit{font:14px/1.6 Inter,sans-serif;min-height:160px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;background:var(--panel)}
+.drop.over{border-color:var(--or);background:color-mix(in srgb,var(--or) 10%,var(--panel))}
+.drop p{margin:6px 0}
+.thumb{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.fl.inl{display:inline-grid;margin:0}.num2{width:90px;flex:none}
+.bcols{display:grid;grid-template-columns:repeat(6,minmax(200px,1fr));gap:12px;margin-top:16px;min-width:1240px}
+@media(max-width:900px){.bcols{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.bcols{grid-template-columns:minmax(0,1fr)}}
+.bcol{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:120px}
+.bcol h4{margin:0 0 8px;font-size:15px}.bcol h4 .n{color:var(--muted);font-weight:400}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.bcard .row2{margin-top:4px}.bcard .btn{min-height:32px;padding:2px 8px}
+.mycat{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;background:var(--card)}
+.mycat select{width:auto;min-height:36px;font-size:14px}
+.chip.sel{outline:3px solid var(--or)}
+.mvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:color-mix(in srgb,var(--or) 15%,var(--card));border-radius:10px;padding:8px 10px;margin:8px 0}
+.mvbar select{width:auto;min-height:36px}
+.expl{margin-top:10px;max-height:380px;overflow:auto}
+.pal[hidden]{display:none!important}
+.pal{position:fixed;inset:0;background:#0008;z-index:20;display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px}
+.palbox{width:min(640px,100%);background:var(--card);border-radius:14px;box-shadow:0 20px 60px #0006;overflow:hidden}
+.palbox input{border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:52px;font-size:17px}
+.palbox ul{list-style:none;margin:0;padding:6px;max-height:55vh;overflow:auto}
+.palbox li{padding:9px 12px;border-radius:8px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.palbox li.on,.palbox li:hover{background:var(--panel)}
+.pk{font-size:12px;color:var(--muted);min-width:72px}
+.tabs .palb{flex:none;margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:40px;font:500 14px "Hind Siliguri",sans-serif;cursor:pointer;white-space:nowrap}
+.mbar{display:none}
+@media(max-width:900px){body.on-gen .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:8;gap:8px;padding:8px max(4vw,12px) calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+ .mbar .go{margin:0;flex:2;min-height:46px}.mbar .btn{flex:1}
+ body.on-gen{padding-bottom:70px}}
+
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line);scrollbar-width:thin}
 @media(min-width:901px){.tabs{position:sticky;top:0;z-index:5}}
 .tabs a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:8px;min-height:40px;display:flex;align-items:center;white-space:nowrap}
@@ -194,6 +255,9 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 </header>
 <nav class="tabs" id="tabs" aria-label="সেকশন">
   <a href="#gen" data-p="gen">প্রম্পট জেনারেটর</a>
+  <a href="#board" data-p="board">কাজের বোর্ড</a>
+  <a href="#mycat" data-p="mycat">আমার ক্যাটাগরি</a>
+  <a href="#images" data-p="images">ছবি চেক ও রিনেম</a>
   <a href="#plan" data-p="plan">A · প্ল্যানিং</a>
   <a href="#check" data-p="check">B · রিজেকশন চেক</a>
   <a href="#platforms" data-p="platforms">C · প্ল্যাটফর্ম</a>
@@ -202,6 +266,7 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
   <a href="#series" data-p="series">F · সিরিজ</a>
   <a href="#track" data-p="track">G · ট্র্যাকার</a>
   <a href="#video" data-p="video">H · ভিডিও</a>
+  <button class="palb" id="palBtn" type="button">🔍 খুঁজুন <kbd>Ctrl K</kbd></button>
 </nav>
 <div class="serbar" id="serbar" hidden></div>
 
@@ -223,13 +288,23 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
       <label>AI টুল<select id="tool"><option value="mj">Midjourney</option><option value="ff">Firefly</option><option value="gen">ChatGPT / Gemini</option><option value="leo">Leonardo</option><option value="ideo">Ideogram</option><option value="bing">Designer / Bing</option></select></label>
       <label>সাইজ<select id="ar"><option>16:9</option><option>3:2</option><option>4:3</option><option>1:1</option><option>9:16</option><option>2:3</option><option>4:5</option><option>21:9</option></select></label>
     </div>
-    <div class="opts" style="margin-top:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="presets" id="presets"></div>
+    <div class="opts" style="margin-top:10px;grid-template-columns:minmax(0,1fr)">
       <label class="iconly">সেট সাইজ<select id="lay"><option value="mix">মিশ্র</option><option value="1">১টা আইকন</option><option value="9">৯টা (3×3)</option><option value="16">১৬টা (4×4)</option><option value="25">২৫টা (5×5)</option></select></label>
-      <label class="placeopt">ক্রেতার ব্যবহার<select id="use"><option value="none">নির্দিষ্ট নয়</option><option value="hero">ওয়েবসাইট হিরো ব্যানার</option><option value="social">সোশ্যাল মিডিয়া পোস্ট</option><option value="story">স্টোরি / রিলস (ভার্টিক্যাল)</option><option value="slide">প্রেজেন্টেশন স্লাইড</option><option value="blog">ব্লগ / আর্টিকেল হেডার</option><option value="poster">প্রিন্ট পোস্টার / ওয়াল আর্ট</option><option value="email">ইমেইল / চওড়া হেডার</option></select></label>
-      <label class="placeopt">ডিজাইনের অবস্থান<select id="place"><option value="lr">বাঁ ও ডান পালাক্রমে</option><option value="left">বাঁয়ে (ডানে ফাঁকা)</option><option value="right">ডানে (বাঁয়ে ফাঁকা)</option><option value="bottom">নিচে (উপরে ফাঁকা)</option><option value="corner">কোণে</option><option value="auto">AI-এর উপর ছেড়ে দিন</option></select></label>
-      <label class="txtopt">টপিকের নাম<select id="itxt"><option value="0">লেখা ছাড়া</option><option value="1">৮০% লেখাসহ</option></select></label>
     </div>
+    <div class="tri placeopt" data-k="use"><div class="trih"><span>ক্রেতার ব্যবহার</span><div class="seg" role="group" aria-label="ক্রেতার ব্যবহার"><button data-v="off">বন্ধ</button><button data-v="fix" title="নির্দিষ্ট">🔒</button><button data-v="mix" title="মিক্স">🎲</button></div></div>
+      <select id="use"><option value="hero">ওয়েবসাইট হিরো ব্যানার</option><option value="social">সোশ্যাল মিডিয়া পোস্ট</option><option value="story">স্টোরি / রিলস (ভার্টিক্যাল)</option><option value="slide">প্রেজেন্টেশন স্লাইড</option><option value="blog">ব্লগ / আর্টিকেল হেডার</option><option value="poster">প্রিন্ট পোস্টার / ওয়াল আর্ট</option><option value="email">ইমেইল / চওড়া হেডার</option></select></div>
+    <div class="tri placeopt" data-k="place"><div class="trih"><span>ডিজাইনের অবস্থান</span><div class="seg" role="group" aria-label="ডিজাইনের অবস্থান"><button data-v="off">বন্ধ</button><button data-v="fix" title="নির্দিষ্ট">🔒</button><button data-v="mix" title="মিক্স">🎲</button></div></div>
+      <div class="plrow"><select id="place"><option value="lr">বাঁ ও ডান পালাক্রমে</option><option value="left">বাঁয়ে (ডানে ফাঁকা)</option><option value="right">ডানে (বাঁয়ে ফাঁকা)</option><option value="bottom">নিচে (উপরে ফাঁকা)</option><option value="corner">কোণে</option></select><svg id="lp" class="lp" viewBox="0 0 64 40" aria-label="লেআউট প্রিভিউ"></svg></div></div>
+    <div class="tri txtopt" data-k="txt"><div class="trih"><span>টপিকের নাম ছবিতে</span><div class="seg" role="group" aria-label="টপিকের নাম"><button data-v="off">বন্ধ</button><button data-v="fix" title="নির্দিষ্ট">🔒</button><button data-v="mix" title="মিক্স: ৮০% লেখাসহ">🎲</button></div></div>
+      <select id="itxt"><option value="0">লেখা ছাড়া</option><option value="all">সবগুলোতে লেখা</option></select></div>
+    <p class="trinote" id="trinote"></p>
+    <div class="row2"><button class="btn sm" id="allOff">সব বন্ধ</button><label class="ck2"><input type="checkbox" id="ab"> A/B টেস্ট (অর্ধেক এক স্টাইলে, অর্ধেক আরেক স্টাইলে)</label></div>
+    <details id="rulesBox"><summary>আমার নিয়ম (চালু করলে সব প্রম্পটে যোগ হবে)</summary><div id="rulesList"></div>
+      <div class="row2"><input id="ruleNew" type="text" placeholder="নিজের নিয়ম ইংরেজিতে লিখুন, যেমন: Soft pastel colors only"><button class="btn sm" id="ruleAdd">যোগ</button></div></details>
     <button class="go" id="go">10টা প্রম্পট বানাও</button>
+    <div class="queue" id="queueBox"><div class="row2"><button class="btn sm" id="qAdd">+ টপিক কিউতে যোগ</button><button class="btn sm solid" id="qRun">কিউর সব টপিক বানাও</button><button class="btn sm" id="qClear">কিউ খালি</button></div><div class="chips" id="qList"></div></div>
+    <p class="hint">শর্টকাট: Ctrl+Enter বানাও · Ctrl+K খুঁজুন</p>
     <details>
       <summary>আপনার নিয়মগুলো (সব প্রম্পটে স্বয়ংক্রিয়ভাবে যুক্ত)</summary>
       <ul>
@@ -417,6 +492,7 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
   <div class="grid2" style="margin-top:20px">
     <div class="panel"><h3>রিজেকশনের কারণ</h3><div id="tkReasons"></div></div>
     <div class="panel"><h3>সেরা টপিক</h3><div id="tkTop"></div></div>
+    <div class="panel"><h3>স্টাইল অনুযায়ী ফলাফল (A/B)</h3><div id="tkStyle"></div></div>
   </div>
 </section>
 
@@ -439,6 +515,57 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
       <h3 style="margin-top:18px">MOGRT (Motion Graphics Template)</h3><div id="vdMog"></div></div>
   </div>
 </section>
+<section class="page wrap" id="p-board" hidden>
+  <div class="ph"><h2>কাজের বোর্ড</h2><p>প্রতিটা ব্যাচ আইডিয়া থেকে জমা পর্যন্ত ধাপে ধাপে এগিয়ে নিন। "জমা" ঘরে নিলে আজকের টার্গেটে গোনা হয়।</p></div>
+  <div class="stats" id="bdStats"></div>
+  <div class="panel" style="margin-top:16px"><div class="acts">
+    <button class="btn solid" id="bdAddBatch">জেনারেটরের ব্যাচ যোগ</button>
+    <input id="bdIdea" type="text" placeholder="নতুন আইডিয়া বা টপিক" class="sel2">
+    <input id="bdCount" type="number" min="1" value="10" class="sel2 num2" aria-label="কতটা ছবি" inputmode="numeric">
+    <button class="btn" id="bdAddIdea">আইডিয়া যোগ</button>
+    <label class="fl inl">দৈনিক টার্গেট<input id="bdTarget" type="number" min="1" inputmode="numeric" class="num2"></label>
+  </div></div>
+  <div class="scroll"><div class="bcols" id="bdCols"></div></div>
+</section>
+
+<section class="page wrap" id="p-mycat" hidden>
+  <div class="ph"><h2>আমার ক্যাটাগরি</h2><p>নিজের ক্যাটাগরি আর টপিক একসাথে অনেকগুলো যোগ করুন। যোগ করা সব জেনারেটরের "বিভাগ"-এ <b>★ আমার ক্যাটাগরি</b> নামে আসবে।</p></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>বাল্ক যোগ (স্মার্ট পেস্ট)</h3>
+      <p class="hint">প্রতি লাইনে <code>Category: topic1, topic2</code> লিখুন, অথবা শুধু টপিকের তালিকা দিন। Excel থেকে সরাসরি কপি করেও পেস্ট করতে পারেন (কলাম: Category, Topic, Mode)।</p>
+      <textarea id="myPaste" rows="7" placeholder="Ramadan: Iftar table, Ramadan lantern, Mosque at night&#10;Winter: Snowy forest, Hot chocolate, Knitted sweater&#10;Coffee latte art"></textarea>
+      <label class="fl">যেসব লাইনে ক্যাটাগরি নেই, সেগুলো এই ক্যাটাগরিতে যাবে<input id="myDef" type="text"></label>
+      <div class="acts"><button class="btn solid" id="myAnalyse">বিশ্লেষণ করুন</button><label class="btn filebtn">CSV ফাইল<input type="file" id="myFile" accept=".csv,.txt,text/csv"></label><button class="btn" id="myExport">আমার ক্যাটাগরি CSV</button></div>
+      <div id="myPrev"></div><button class="btn solid" id="myAddBtn" hidden style="margin-top:10px"></button><p class="hint" id="myMsg"></p>
+    </div>
+    <div class="panel">
+      <h3>টপিক এক্সপ্যান্ডার</h3>
+      <p class="hint">একটা মূল টপিক লিখুন, অ্যাপ তা থেকে ২০টার বেশি সাবটপিক বানাবে। যেগুলো চান টিক রেখে যোগ করুন।</p>
+      <div class="row2"><input id="expSeed" type="text" placeholder="যেমন: Ramadan" class="grow"><button class="btn solid" id="expGo">সাবটপিক বানাও</button></div>
+      <div id="expList" class="expl"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px"><div class="ckhead"><h3>সম্পাদনা</h3><span class="hint">টপিকে ক্লিক করলে অন্য ক্যাটাগরিতে সরানো যায়</span></div>
+    <div class="mvbar" id="mvBar" hidden><span id="mvTxt"></span><select id="mvTo"></select><button class="btn sm solid" id="mvGo">সরান</button><button class="btn sm" id="mvCancel">বাতিল</button></div>
+    <div id="myList"></div></div>
+</section>
+
+<section class="page wrap" id="p-images" hidden>
+  <div class="ph"><h2>ছবি চেক ও রিনেম</h2><p>AI থেকে বানানো ছবিগুলো এখানে টেনে আনুন। অ্যাপ প্রতিটা ছবি চেক করবে, একই রকম ছবি ধরবে, আর জেনারেটরের প্রম্পট অনুযায়ী নতুন নাম দিয়ে ZIP বানাবে, ভেতরে Adobe CSV-সহ। সব কাজ আপনার ব্রাউজারেই হয়, ছবি কোথাও আপলোড হয় না।</p></div>
+  <div class="drop" id="imDrop"><p><b>ছবি এখানে টেনে আনুন</b> বা</p><label class="btn solid filebtn">ছবি বেছে নিন<input type="file" id="imFile" accept="image/jpeg,image/png,image/webp" multiple></label><p class="hint">একবারে ২০–৩০টা দিলে দুর্বল কম্পিউটারেও দ্রুত চলে</p></div>
+  <div class="acts" style="margin-top:12px">
+    <label class="fl inl">সাজানো<select id="imSort"><option value="name">ফাইলের নাম অনুযায়ী</option><option value="date">তৈরির সময় অনুযায়ী</option></select></label>
+    <button class="btn solid" id="imZip">ZIP ডাউনলোড (নতুন নাম + CSV)</button><button class="btn" id="imCsv">CSV কপি</button><button class="btn" id="imClear">সব সরান</button>
+  </div>
+  <p class="hint" id="imMsg"></p><div id="imSum"></div>
+  <div class="scroll"><table class="tbl" id="imTbl"></table></div>
+  <p class="hint">শার্পনেস আর "একই রকম" চেক আনুমানিক। সাদামাটা ব্যাকগ্রাউন্ডে শার্পনেস স্কোর এমনিতেই কম আসে, তাই চূড়ান্ত সিদ্ধান্ত 100% জুমে নিজের চোখে দেখে নিন।</p>
+</section>
+
+<div class="pal" id="pal" hidden><div class="palbox" role="dialog" aria-label="খুঁজুন"><input id="palIn" type="text" placeholder="টপিক, সেকশন বা কাজ খুঁজুন… (Esc বন্ধ)" autocomplete="off"><ul id="palList"></ul></div></div>
+<div class="mbar" id="mbar"><button class="btn" id="mbCopy">সব কপি</button><button class="go" id="mbGo">প্রম্পট বানাও</button></div>
+
 
 <script>
 {
@@ -536,7 +663,7 @@ KD.tech=KD.scene;
 const KS={bg:'No people, no logos. High resolution, sharp, commercial stock quality.',pattern:'Clean precise edges, no messy lines, no logos. Square tile, high resolution.',food:'Appetizing, high detail, commercial stock quality, no logos, no brand packaging.',nature:'No logos, no real named landmarks. High resolution, sharp focus, commercial stock quality.',holiday:'Festive and joyful, high detail, no logos, no brand names.',illus:'Clean precise lines, no messy or broken strokes, no logos, no copyrighted characters. High resolution.',animal:'Anatomically correct, natural proportions, no logos.',scene:'No logos, no brand names. High resolution commercial stock quality.',fantasy:'Original design, no copyrighted characters, no logos. Ultra detailed, high resolution.',interior:'No logos, no brand products. Realistic proportions, high resolution.',mockup:'Completely blank surface, no logos, no brand marks. Photorealistic, sharp, high resolution.',frame:'Perfectly clean, symmetrical lines, no messy strokes, no logos. High resolution.',video:'Stable footage, no logos, commercial stock video quality.'};
 KS.tech=KS.scene;
 const GR='If any person appears, the face is never visible; only hands, arms or body are shown. Any laptop has no logo or brand name, and any phone is shown only from the front.';
-const HPL=i=>{const p=placeFor(i);if(!p)return COPY[i%3];const side=(p==='right'||p==='cornerB')?'right':'left',other=side==='left'?'right':'left';return `asymmetric layout with the person and the hologram placed in the ${side} third of the frame, while the ${other} two thirds are clean, uncluttered, softly blurred background reserved as copy space for text`};
+const HPL=i=>{const p=placeFor(i);if(!p)return st.placeMode==='off'?'':COPY[i%3];const side=(p==='right'||p==='cornerB')?'right':'left',other=side==='left'?'right':'left';return `asymmetric layout with the person and the hologram placed in the ${side} third of the frame, while the ${other} two thirds are clean, uncluttered, softly blurred background reserved as copy space for text`};
 const USE={hero:{ar:'16:9',place:'lr',t:'Designed to be used as a website hero banner: wide layout with a calm, uncluttered background behind the empty area so a headline is easy to read',kw:['website banner','hero image','web header','landing page','banner background']},
 social:{ar:'1:1',place:'corner',t:'Designed for a social media post: bold, eye-catching and clearly readable at a small size on a phone screen',kw:['social media post','social media','marketing','promotion','advertising']},
 story:{ar:'9:16',place:'bottom',t:'Vertical composition designed for phone stories and reels, with the main subject low in the frame and empty space at the top for text',kw:['vertical','story background','phone wallpaper','mobile background','social media story']},
@@ -556,7 +683,14 @@ cornerB:'All of the artwork clusters in the top-right corner and bleeds off the 
 const PLCBN={left:'ডিজাইন বাঁয়ে',right:'ডিজাইন ডানে',bottom:'ডিজাইন নিচে',cornerA:'নিচে-বাঁ কোণে',cornerB:'উপরে-ডান কোণে'};
 const PLCT={left:'on left side with copy space',right:'on right side with copy space',bottom:'border with copy space above',cornerA:'corner design with copy space',cornerB:'corner design with copy space'};
 const NOPLACE=['pattern','frame','mockup','video'];
-function placeFor(i){const p=st.place||'lr';if(p==='auto')return null;if(p==='lr')return i%2?'right':'left';if(p==='corner')return i%2?'cornerB':'cornerA';return p}
+let BATCH={place:[],use:[]};
+function mixArr(sh,n,vals){const a=[];for(let i=0;i<n;i++)a.push(vals[i%vals.length]);return sh(a)}
+function prepBatch(sh,n){BATCH={place:st.placeMode==='mix'?mixArr(sh,n,['left','right','left','right',null]):[],use:st.useMode==='mix'?mixArr(sh,n,['hero','social','slide','blog','story']):[]}}
+function textPlan(sh,n){if(st.txtMode==='off')return{off:true,set:new Set(),nt:0};if(st.txtMode==='mix'){const nt=Math.round(n*.8);return{set:new Set(sh([...Array(n).keys()]).slice(0,nt)),nt}}if(st.itxt==='all')return{set:new Set([...Array(n).keys()]),nt:n};return{set:new Set(),nt:0}}
+function placeFor(i){const m=st.placeMode||'fix';if(m==='off')return null;if(m==='mix')return BATCH.place[i]||null;const p=st.place||'lr';if(p==='lr')return i%2?'right':'left';if(p==='corner')return i%2?'cornerB':'cornerA';return p}
+function useFor(i){const m=st.useMode||'off';if(m==='off')return null;if(m==='mix')return USE[BATCH.use[i]]||null;return USE[st.use]||null}
+function arFor(i){const u=st.useMode==='mix'?useFor(i):null;return u?u.ar:st.ar}
+function abIdx(i,n){return i<Math.ceil(n/2)?0:1}
 const NOPPL=['bg','pattern','frame','illus','nature','fantasy','animal'];
 const GNEG='out of focus, soft focus, motion blur, blurry subject, face, visible face, logo, brand name, trademark, watermark, back of phone, messy lines, distorted lines, extra fingers, deformed hands, misspelled text, blurry, low quality, copyrighted character';
 const KK={bg:['background','texture','abstract','backdrop','wallpaper','copy space','design','pattern','surface','decorative'],pattern:['seamless','pattern','repeat','tile','textile','wallpaper','fabric','print','background','decorative'],food:['food','delicious','meal','fresh','tasty','cuisine','gourmet','dish','healthy','cooking'],nature:['nature','landscape','outdoor','scenic','beautiful','environment','season','travel','natural','view'],holiday:['holiday','celebration','festive','greeting','card','banner','decoration','event','festival','party'],illus:['illustration','vector','drawing','cartoon','graphic','design','clipart','art','isolated','cute'],animal:['animal','wildlife','cute','nature','pet','mammal','wild','adorable','fauna','zoo'],scene:['concept','lifestyle','modern','object','still life','background','copy space','minimal','design','creative'],fantasy:['fantasy','magic','surreal','dreamy','digital art','imagination','mystical','sci-fi','otherworldly','epic'],interior:['interior','room','home','design','architecture','modern','cozy','furniture','decor','house'],mockup:['mockup','blank','template','branding','presentation','product','empty','display','design','mock up'],frame:['frame','border','decorative','ornament','copy space','card','invitation','elegant','design','template'],video:['video','footage','4k','motion','loop','cinematic','clip','background','animation','stock video']};
@@ -569,6 +703,10 @@ const dedupe=s=>{const seen=new Set();return s.split(' ').filter(w=>{const k=w.t
 const clean=t=>t.replace(/\b(background|backgrounds|banner|clipart|png|vector|images|image|photos|photo|drawing|drawings|wallpaper|border|cartoon|footage|videos|icons|icon)\b/gi,'').replace(/\s+/g,' ').trim()||t;
 let st={use:'none',place:'lr',serId:'',mode:'holo',si:0,ci:2,topic:'SEO',n:10,tool:'mj',ar:'16:9',lay:'mix',itxt:'0',seed:12345,hist:[]};
 try{const s=JSON.parse(localStorage.getItem('sps-v2')||'null');if(s)st=Object.assign(st,s)}catch(e){}
+if(!st.useMode){st.useMode=(st.use&&st.use!=='none')?'fix':'off'}if(st.use==='none'||!st.use)st.use='hero';
+if(!st.placeMode){st.placeMode=st.place==='auto'?'off':'fix'}if(st.place==='auto')st.place='lr';
+if(!st.txtMode){st.txtMode=st.itxt==='1'?'mix':'fix'}if(st.itxt==='1')st.itxt='0';
+if(!Array.isArray(st.queue))st.queue=[];
 if(!TAX[st.si]||!TAX[st.si].cats[st.ci]){st.si=0;st.ci=0}
 const save=()=>{try{localStorage.setItem('sps-v2',JSON.stringify(st))}catch(e){}};
 let out=[],kwText='',negText=NEG,ntCount=0;
@@ -583,21 +721,23 @@ function genHolo(){
   const ic=(cat.ic&&cat.ic[topic])?icons.split(', '):[];
   const n=st.n,nt=Math.round(n*.8);
   const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
+  prepBatch(sh,n);
   const ints=sh(INTER),sty=sh(STY),pm=sh(PPL.m),pf=sh(PPL.f),ss=sh(SET.stand),sd=sh(SET.sit),fr=sh(FRAME);
-  const g0=r()<.5?0:1,U=USEK();let free=0;out=[];
+  const g0=r()<.5?0:1,U0=useFor(0);let free=0;out=[];
   for(let i=0;i<n;i++){
+    const U=useFor(i);
     const it=ints[i%ints.length],g=(i+g0)%2?'f':'m',pp=(g==='m'?pm:pf)[Math.floor(i/2)%4];
     const pose=it.pose||((free++ +g0)%2?'sit':'stand');
     const set=(pose==='sit'?sd:ss)[i%(pose==='sit'?sd.length:ss.length)];
-    const frs=fr.filter(x=>!x[1]||x[1]===pose),frame=frs[i%frs.length][0],y=SER()?STY[SER().hsty]:sty[i%sty.length];
+    const frs=fr.filter(x=>!x[1]||x[1]===pose),frame=frs[i%frs.length][0],y=SER()?STY[SER().hsty]:st.ab?sty[abIdx(i,n)]:sty[i%sty.length];
     const pr=g==='m'?{He:'He',his:'his',him:'him'}:{He:'She',his:'her',him:'her'};
     const inter=it.t.replace('{topic}',topic).replace(/\{He\}/g,pr.He).replace(/\{his\}/g,pr.his).replace(/\{him\}/g,pr.him);
     const txt=tset.has(i),place=PLACE[Math.floor(r()*PLACE.length)];
-    let p=`${frame}. A ${pp[1]}, with ${SKIN[(i+g0*3)%SKIN.length]} skin tone visible on the hands, is ${set}. ${inter}. The hologram shows ${icons}${txt?`, with the text "${topic}" in bold, clean sans-serif letters ${place}`:''}. ${y[1]}, ${HPL(i)}.${U?' '+U.t+'.':''} ${CLEAN} ${FACE}${it.dev?' '+DEV[it.dev]:''} No logos, no brand names, no watermark. ${txt?`The text must be spelled exactly "${topic}" and appear only once.`:'No text, letters or numbers anywhere in the image; icons only.'} Photorealistic commercial stock photo, ${LENS[i%3]}, the hands and the hologram in tack-sharp focus with crisp, clean edges, no motion blur, no soft focus, ultra detailed, 8K.`;
-    p+=toolSfx(st.ar,'face, logo, watermark, messy lines');
+    let p=`${frame}. A ${pp[1]}, with ${SKIN[(i+g0*3)%SKIN.length]} skin tone visible on the hands, is ${set}. ${inter}. The hologram shows ${icons}${txt?`, with the text "${topic}" in bold, clean sans-serif letters ${place}`:''}. ${y[1]}${HPL(i)?', '+HPL(i):''}.${U?' '+U.t+'.':''} ${CLEAN} ${FACE}${it.dev?' '+DEV[it.dev]:''} No logos, no brand names, no watermark. ${txt?`The text must be spelled exactly "${topic}" and appear only once.`:'No text, letters or numbers anywhere in the image; icons only.'} Photorealistic commercial stock photo, ${LENS[i%3]}, the hands and the hologram in tack-sharp focus with crisp, clean edges, no motion blur, no soft focus, ultra detailed, 8K.`;
+    p+=rulesText('holo')+toolSfx(arFor(i),'face, logo, watermark, messy lines');
     out.push({p,title:`${pp[0]} ${it.v} holographic ${topic} interface with ${ic.length?ic[0]+' and '+(ic[1]||'digital'):'digital'} icons`,kw:rankKw([topic,...twords(topic),'hologram','holographic interface',pp[0],'hand','touching','futuristic technology',...ic,...(U?U.kw:[]),...(placeFor(i)?['copy space','space for text']:[]),y[0]],[...catKw(cat),...GEN]),tags:[txt?['t','লেখা: '+topic]:['nt','লেখা নেই'],['',g==='m'?'পুরুষ':'নারী'],['',pose==='sit'?'ডেস্কে বসে':'দাঁড়িয়ে'],['',y[0]]]});
   }
-  kwText=rankKw([topic,...twords(topic),'hologram','holographic interface','hand',...ic,...(U?U.kw:[])],[...catKw(cat),...GEN]).join(', ');
+  kwText=rankKw([topic,...twords(topic),'hologram','holographic interface','hand',...ic,...(U0?U0.kw:[])],[...catKw(cat),...GEN]).join(', ');
   negText=NEG;ntCount=nt;
 }
 
@@ -605,17 +745,16 @@ function genIcon(){
   const {r,sh}=rng();
   const topic=st.topic,cat=curCat();
   const ic=cat.ic&&cat.ic[topic]?cat.ic[topic].split(', '):[];
-  const n=st.n,nt=st.itxt==='1'?Math.round(n*.8):0;
-  const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
+  const n=st.n,TP=textPlan(sh,n),nt=TP.nt,tset=TP.set;
   const sty=sh(ISTY),lays=sh(['9','16','25','1','16','9']);out=[];
   for(let i=0;i<n;i++){
-    const y=SER()?ISTY[SER().isty]:sty[i%sty.length],L=st.lay==='mix'?lays[i%lays.length]:st.lay,lay=ILAY[L];
+    const y=SER()?ISTY[SER().isty]:st.ab?sty[abIdx(i,n)]:sty[i%sty.length],L=st.lay==='mix'?lays[i%lays.length]:st.lay,lay=ILAY[L];
     const bg=y[2]==='dark'?'on a deep navy background':IBG[i%IBG.length];
     const items=ic.length?sh(ic):[];
     const subj=L==='1'?`representing ${clean(topic)}${items.length?`, combining a ${items[0]} with a small ${items[1]||'accent'} symbol`:' through its most iconic, instantly recognizable symbol'}`:`about ${clean(topic)}${items.length?`, including ${items.join(', ')} and other clearly related ${clean(topic)} symbols`:`, each a clear and different symbol related to ${clean(topic)}`}`;
     const txt=tset.has(i);
-    let p=`${cap(lay[0])} ${subj}. Style: ${y[1]}, ${bg}. ${L==='1'?'Perfectly clean geometric lines with no messy, broken, uneven or distorted lines; symmetrical, centered, pixel-perfect, vector style, high resolution.':ICLEAN} ${txt?`A short clean title "${clean(topic)}" in bold sans-serif letters above the ${L==='1'?'icon':'grid'}, spelled exactly "${clean(topic)}"; no other text.`:'No text, no letters, no numbers anywhere.'} No logos, no brand symbols, no watermark. Professional ${L==='1'?'app and web icon':'UI icon pack'} for stock, razor-sharp crisp edges with no blur, even margins. ${IDET[i%IDET.length]} ${IDET[(i+2)%IDET.length]} ${L==='1'?'The icon is centered with about 15% padding on every side and reads clearly even when scaled down to 32px.':'Each icon sits inside an equal invisible square cell with the same padding, the grid is perfectly aligned with equal gaps between rows and columns, and every icon has balanced visual weight so no single icon looks heavier or larger.'} Designed for websites, mobile apps, presentations and infographics. High resolution, sharp edges, professional vector-quality finish.`;
-    p+=toolSfx(L==='1'?'1:1':st.ar,'text, logo, watermark, messy lines');
+    let p=`${cap(lay[0])} ${subj}. Style: ${y[1]}, ${bg}. ${L==='1'?'Perfectly clean geometric lines with no messy, broken, uneven or distorted lines; symmetrical, centered, pixel-perfect, vector style, high resolution.':ICLEAN} ${txt?`A short clean title "${clean(topic)}" in bold sans-serif letters above the ${L==='1'?'icon':'grid'}, spelled exactly "${clean(topic)}"; no other text.`:TP.off?'':'No text, no letters, no numbers anywhere.'} No logos, no brand symbols, no watermark. Professional ${L==='1'?'app and web icon':'UI icon pack'} for stock, razor-sharp crisp edges with no blur, even margins. ${IDET[i%IDET.length]} ${IDET[(i+2)%IDET.length]} ${L==='1'?'The icon is centered with about 15% padding on every side and reads clearly even when scaled down to 32px.':'Each icon sits inside an equal invisible square cell with the same padding, the grid is perfectly aligned with equal gaps between rows and columns, and every icon has balanced visual weight so no single icon looks heavier or larger.'} Designed for websites, mobile apps, presentations and infographics. High resolution, sharp edges, professional vector-quality finish.`;
+    p+=rulesText('icon')+toolSfx(L==='1'?'1:1':st.ar,'text, logo, watermark, messy lines');
     out.push({p,title:L==='1'?`${clean(topic)} ${y[0].toLowerCase()} icon isolated`:`${clean(topic)} ${y[0].toLowerCase()} icon set, ${L} ${clean(topic)} icons collection for web and app`,kw:rankKw([clean(topic)+' icon',clean(topic)+' icons',clean(topic),...ic,'icon set',y[0]+' icon',L==='1'?'single icon':'icon collection'],[...IKW,...catKw(cat)]),tags:[txt?['t','লেখা: '+clean(topic)]:['nt','লেখা নেই'],['',lay[1]],['',y[0]]]});
   }
   kwText=[...new Set([clean(topic).toLowerCase()+' icon',topic.toLowerCase(),...ic.map(x=>x.toLowerCase()),...IKW,...catKw(cat)])].slice(0,40).join(', ');
@@ -626,13 +765,13 @@ function genGeneral(){
   const {r,sh}=rng();
   const topic=st.topic,cat=curCat(),kind=cat.kind||'scene';
   const list=sh(KT[kind]||KT.scene);
-  const n=st.n,nt=st.itxt==='1'?Math.round(n*.8):0;
-  const tset=new Set(sh([...Array(n).keys()]).slice(0,nt));
+  const n=st.n,TP=textPlan(sh,n),nt=TP.nt,tset=TP.set;
+  prepBatch(sh,n);
   const ct=clean(topic);out=[];
   const pal=sh(PAL),mood=sh(MOOD);
-  const det=KD[kind]||KD.scene,S=SER(),U=NOPLACE.includes(kind)?null:USEK();
+  const det=KD[kind]||KD.scene,S=SER();
   for(let i=0;i<n;i++){
-    const [lab,tpl]=list[i%list.length],txt=tset.has(i);
+    const [lab,tpl]=(st.ab&&!S)?list[abIdx(i,n)]:list[i%list.length],txt=tset.has(i),U=NOPLACE.includes(kind)?null:useFor(i);
     const L=kind==='video'?LAY.video:(ARTRX.test(tpl)?LAY.art:LAY.photo);
     const pick=a=>a[Math.floor(r()*a.length)];
     const d1=det[i%det.length],d2=det[(i+1)%det.length];
@@ -644,15 +783,16 @@ function genGeneral(){
        :S?`Composition: ${L.comp[S.comp%L.comp.length]}. Lighting: ${L.light[S.light%L.light.length]}. Color palette: ${PAL[S.pal]}. Mood: ${MOOD[S.mood]}. ${L.cam[S.cam%L.cam.length]}. ${L.qual} `
        :`Composition: ${pick(L.comp)}. Lighting: ${pick(L.light)}. Color palette: ${pal[i%pal.length]}. Mood: ${mood[i%mood.length]}. ${pick(L.cam)}. ${L.qual} `)
       +(KS[kind]||KS.scene)+(NOPPL.includes(kind)?' ':' '+GR+' ')
-      +(txt?`Include the text "${ct}" in clean, elegant, correctly spelled lettering placed in the empty space; no other text.`:'No text, letters or numbers anywhere.');
-    p+=toolSfx(kind==='pattern'?'1:1':st.ar,'face, logo, watermark, text artifacts');
+      +(txt?`Include the text "${ct}" in clean, elegant, correctly spelled lettering placed in the empty space; no other text.`:TP.off?'':'No text, letters or numbers anywhere.');
+    p+=rulesText('gen')+toolSfx(kind==='pattern'?'1:1':arFor(i),'face, logo, watermark, text artifacts');
     out.push({p,kw:rankKw([topic,ct,...twords(topic),lab,...(pl?['copy space','space for text']:[]),...(U?U.kw:[])],[...catKw(cat),...(KK[kind]||KK.scene),...(pl?['banner','border design','text space']:[])]),title:dedupe(`${cap(topic)} ${lab}${pl?' '+PLCT[pl]:''}`),tags:[txt?['t','লেখা: '+ct]:['nt','লেখা নেই'],['',KINDBN[kind]||'ছবি'],...(pl?[['',PLCBN[pl]]]:[]),['',cap(lab)]]});
   }
-  kwText=[...new Set([topic.toLowerCase(),ct.toLowerCase(),...topic.toLowerCase().split(/\s+/).filter(w=>w.length>2),...catKw(cat),...(KK[kind]||KK.scene),...(NOPLACE.includes(kind)||st.place==='auto'?[]:['copy space','space for text','banner','border design','text space'])])].slice(0,45).join(', ');
+  kwText=[...new Set([topic.toLowerCase(),ct.toLowerCase(),...topic.toLowerCase().split(/\s+/).filter(w=>w.length>2),...catKw(cat),...(KK[kind]||KK.scene),...(NOPLACE.includes(kind)||st.placeMode==='off'?[]:['copy space','space for text','banner','border design','text space'])])].slice(0,45).join(', ');
   negText=GNEG;ntCount=nt;
 }
 
-function make(){(st.mode==='icon'?genIcon:st.mode==='gen'?genGeneral:genHolo)();render()}
+function genOne(){(st.mode==='icon'?genIcon:st.mode==='gen'?genGeneral:genHolo)();const n=out.length;out.forEach((o,i)=>{o.topic=o.topic||st.topic;if(st.ab&&!SER())o.tags.push(['ab',abIdx(i,n)?'B':'A'])})}
+function make(){if(st.multi&&st.queue.length)makeMulti();else genOne();render()}
 
 function render(){
   $('rt').textContent=st.topic;
@@ -706,12 +846,11 @@ $('sec').addEventListener('change',()=>{st.si=+$('sec').value;st.ci=0;$('q').val
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.ci=+b.dataset.c;const c=TAX[st.si].cats[st.ci];st.topic=c.items[0];st.mode=c.mode;$('q').value='';renderMode();run()});
 $('topics').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;pick(b.dataset.t);run()});
 $('hist').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;pick(b.dataset.h);$('q').value=find(st.topic)?'':st.topic;run()});
-$('q').addEventListener('input',renderTopics);
+$('q').addEventListener('input',()=>renderTopics());
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=$('q').value.trim();if(q){pick(q);run()}}});
 $('go').addEventListener('click',()=>{const q=$('q').value.trim();if(q)pick(q);run()});
-$('again').addEventListener('click',run);
-$('use').value=st.use||'none';$('use').addEventListener('change',()=>{st.use=$('use').value;const u=USE[st.use];if(u){st.ar=u.ar;st.place=u.place;$('ar').value=u.ar;$('place').value=u.place}save();make()});
-['n','tool','ar','lay','itxt','place'].forEach(id=>{$(id).value=String(st[id]);$(id).addEventListener('change',()=>{st[id]=id==='n'?+$(id).value:$(id).value;save();make()})});
+$('again').addEventListener('click',()=>run());
+['n','tool','ar','lay'].forEach(id=>{$(id).value=String(st[id]);$(id).addEventListener('change',()=>{st[id]=id==='n'?+$(id).value:$(id).value;save();make()})});
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const o=out[+b.dataset.i];copy(b.dataset.w==='p'?o.p:b.dataset.w==='k'?(o.kw||[]).join(', '):o.title,b)});
 document.querySelector('.meta').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;copy(b.dataset.copy==='kw'?kwText:negText,b)});
 $('copyAll').addEventListener('click',e=>copy(out.map((o,i)=>`${i+1}. ${o.p}\nTitle: ${o.title}\nKeywords: ${(o.kw||[]).join(', ')}`).join('\n\n')+`\n\nBatch keywords: ${kwText}\n\nNegative prompt: ${negText}`,e.currentTarget));
@@ -728,11 +867,11 @@ function goGen(topic,mode){if(topic){pick(topic)}if(mode){st.mode=mode;renderMod
 const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'image';
 
 /* ---------- routing ---------- */
-const PAGES=['gen','plan','check','platforms','tools','export','series','track','video'];
+const PAGES=['gen','board','mycat','images','plan','check','platforms','tools','export','series','track','video'];
 const RENDER={};
 function route(){
   let h=(location.hash||'#gen').slice(1);if(!PAGES.includes(h))h='gen';
-  document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='p-'+h);
+  document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='p-'+h);document.body.classList.toggle('on-gen',h==='gen');
   document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.p===h?'page':'false'));
   if(RENDER[h])RENDER[h]();
   const t=document.querySelector(`#tabs a[data-p="${h}"]`);if(t&&t.scrollIntoView)try{t.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
@@ -854,7 +993,7 @@ const PL=[
 {id:'dreamstime',n:'Dreamstime',ai:'হ্যাঁ, শর্তসহ',url:'https://www.dreamstime.com/sell-stock-photos-images',rows:[['ক্যাটাগরি','একটা ক্যাটাগরি অবশ্যই Illustrations and Clipart → AI-generated'],['মানুষ','নীতিমালায় AI দিয়ে বানানো মানুষের মুখ গ্রহণ না করার কথা ছিল। আপনার "মুখ নয়" নিয়ম এখানে কাজে লাগবে।'],['অধিকার','ছবির সব অধিকার আপনার থাকতে হবে'],['মেটাডেটা','টাইটেল, বর্ণনা আর কিওয়ার্ড লাগে'],['নোট','নীতিমালা পুরোনো ঘোষণা থেকে নেওয়া, আপলোডের আগে বর্তমান নিয়ম দেখুন']],tl:100,kn:50,desc:1},
 {id:'123rf',n:'123RF',ai:'হ্যাঁ',url:'https://www.123rf.com/contributors/',rows:[['মান','শরীরের গঠন ঠিক থাকতে হবে, অর্থহীন লেখা, গ্লিচ বা ওয়াটারমার্ক থাকলে রিজেক্ট'],['রিলিজ','চেনা যায় এমন মানুষ, ব্র্যান্ড বা জায়গা থাকলে রিলিজ লাগে'],['অধিকার','AI কনটেন্টের অধিকার আপনার থাকতে হবে'],['মেটাডেটা','টাইটেল আর কিওয়ার্ড']],tl:100,kn:50},
 {id:'etsy',n:'Etsy (ডিজিটাল ডাউনলোড)',ai:'হ্যাঁ, প্রকাশ করতে হবে',url:'https://www.etsy.com/sell',rows:[['কী বিক্রি','প্রিন্টেবল ওয়াল আর্ট, ক্লিপআর্ট বান্ডেল, প্যাটার্ন প্যাক, আইকন সেট'],['টাইটেল','সর্বোচ্চ ১৪০ অক্ষর, প্রথম কয়েকটা শব্দ সবচেয়ে গুরুত্বপূর্ণ'],['ট্যাগ','১৩টা, প্রতিটা সর্বোচ্চ ২০ অক্ষর, একাধিক শব্দের ফ্রেজ'],['AI','Creativity Standards অনুযায়ী AI দিয়ে বানানো হলে বর্ণনায় জানাতে হবে'],['খরচ','লিস্টিং আর বিক্রিতে ফি আছে, শুরুর আগে দেখে নিন']],tl:140,kn:13,tag:20}];
-function adobeTitle(t){return t.replace(/,/g,'').replace(/\s+/g,' ').trim().slice(0,70).replace(/\s+\S*$/,m=>t.length>70?'':m).trim()}
+function adobeTitle(t){let x=t.replace(/,/g,'').replace(/\s+/g,' ').trim();if(x.length<=70)return x;for(const [r,w] of [[/ on (left|right) side with copy space$/,' with copy space'],[/ border with copy space above$/,' border copy space'],[/ corner design with copy space$/,' corner design'],[/ with copy space$/,'']]){if(x.length<=70)break;x=x.replace(r,w)}if(x.length<=70)return x;x=x.slice(0,71).replace(/\s+\S*$/,'');while(/\s(with|and|on|of|for|the|a|an|in|at|to)$/i.test(x))x=x.replace(/\s\S+$/,'');return x.trim()}
 function plMeta(o,p){
   const kws=o.kw||kwText.split(',').map(x=>x.trim()).filter(Boolean);
   let title=o.title.replace(/\s+/g,' ').trim();
@@ -908,7 +1047,7 @@ let exo=LS.get('sps-ex',{pat:'topic',start:1,ext:'jpg',cat:0});
 function fnames(){
   const yy=new Date().toISOString().slice(2,10).replace(/-/g,'');
   const ser=SER(),ext=exo.ext,s=+exo.start||1;
-  return out.map((o,i)=>{const n=String(s+i).padStart(2,'0');let base=slug(clean(st.topic));
+  return out.map((o,i)=>{const n=String(s+i).padStart(2,'0');let base=slug(clean(o.topic||st.topic));
     const sty=slug((o.tags[o.tags.length-1]||['',''])[1]).split('-').slice(0,2).join('-');
     let parts=exo.pat==='topicstyle'?[base,sty]:exo.pat==='date'?[base,yy]:exo.pat==='series'&&ser?[slug(ser.name).slice(0,8),base]:[base];
     const room=30-ext.length-1-n.length-1;let stem=parts.join('-').slice(0,room).replace(/-+$/,'');return `${stem}-${n}.${ext}`});
@@ -982,7 +1121,7 @@ function renderTk(){
 RENDER.track=renderTk;
 $('tkAddBatch').addEventListener('click',()=>{const f=fnames(),d=new Date().toISOString().slice(0,10);out.forEach((o,i)=>TK.push({date:d,topic:st.topic,file:f[i],title:adobeTitle(o.title),pl:'Adobe Stock',status:'generated',reason:'',dl:0,earn:0}));saveTk();$('tkMsg').textContent=`${out.length}টা ফাইল যোগ হয়েছে (${st.topic})।`;renderTk()});
 $('tkFilter').addEventListener('change',()=>{renderTk.f=$('tkFilter').value;renderTk()});
-$('tkSearch').addEventListener('input',renderTk);
+$('tkSearch').addEventListener('input',()=>renderTk());
 $('tkTbl').addEventListener('change',e=>{const el=e.target.closest('[data-f]'),tr=e.target.closest('tr[data-i]');if(!el||!tr)return;const t=TK[+tr.dataset.i];t[el.dataset.f]=el.value;if(el.dataset.f==='status'&&el.value!=='rejected')t.reason='';saveTk();renderTk()});
 $('tkTbl').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),re=e.target.closest('[data-re]');if(x){TK.splice(+x.dataset.x,1);saveTk();renderTk()}if(re){goGen(TK[+re.dataset.re].topic)}});
 $('tkBackup').addEventListener('click',()=>{const ok=dl('stock-prompt-studio-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({v:1,track:TK,series:SERS,checklist:ckState,settings:st},null,2),'application/json');$('tkMsg').textContent=ok?'ব্যাকআপ ডাউনলোড হয়েছে।':'এখানে ডাউনলোড বন্ধ, ইনস্টল করা অ্যাপে চেষ্টা করুন।'});
@@ -1012,7 +1151,361 @@ $('vdCopy').addEventListener('click',e=>copy(vdOut.map((p,i)=>`${i+1}. ${p}`).jo
 $('vdOut').addEventListener('click',e=>{const b=e.target.closest('[data-vd]');if(b)copy(vdOut[+b.dataset.vd],b)});
 
 
-renderMode();renderSec();renderCats();renderTopics();renderHist();make();
+
+/* ======================= v5 FEATURES ======================= */
+const today=()=>new Date().toISOString().slice(0,10);
+
+/* ---------- my categories (merged into TAX) ---------- */
+let MY=LS.get('sps-my',[]);
+function reindex(){
+  const at=TAX.findIndex(s=>s.id==='my');
+  if(MY.length){const sec={id:'my',bn:'★ আমার ক্যাটাগরি',en:'My categories',src:'mine',cats:MY};if(at>=0)TAX[at]=sec;else TAX.push(sec)}
+  else if(at>=0){TAX.splice(at,1);if(st.si>=TAX.length){st.si=0;st.ci=0}}
+  ALL.length=0;TAX.forEach((s,si)=>s.cats.forEach((c,ci)=>c.items.forEach(t=>ALL.push({t,si,ci,l:t.toLowerCase()}))));
+  if(!TAX[st.si]||!TAX[st.si].cats[st.ci]){st.si=0;st.ci=0}
+}
+const saveMy=()=>{LS.set('sps-my',MY);reindex()};
+reindex();
+
+/* ---------- favorites & used ---------- */
+let FAV=LS.get('sps-fav',[]),USED=LS.get('sps-used',{});
+const isFav=t=>FAV.includes(t);
+function toggleFav(t){FAV=isFav(t)?FAV.filter(x=>x!==t):[t,...FAV].slice(0,60);LS.set('sps-fav',FAV)}
+function markUsed(t){USED[t]=today();LS.set('sps-used',USED)}
+
+/* ---------- settings: 3-state switches, preview, presets ---------- */
+const TRI={use:'useMode',place:'placeMode',txt:'txtMode'};
+function renderTri(){
+  document.querySelectorAll('.tri').forEach(row=>{const k=TRI[row.dataset.k],v=st[k];
+    row.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+    const sel=row.querySelector('select');sel.disabled=v!=='fix';row.classList.toggle('off',v==='off');row.classList.toggle('mix',v==='mix')});
+  $('use').value=st.use;$('place').value=st.place;$('itxt').value=st.itxt;$('ab').checked=!!st.ab;
+  const N={off:'বন্ধ',fix:'নির্দিষ্ট',mix:'মিক্স'};
+  $('trinote').textContent=`ব্যবহার: ${N[st.useMode]}${st.useMode==='mix'?' (ব্যানার, পোস্ট, স্লাইড, ব্লগ, স্টোরি মিলিয়ে)':''} · অবস্থান: ${N[st.placeMode]}${st.placeMode==='mix'?' (বাঁ, ডান আর অবস্থান ছাড়া মিলিয়ে)':''} · লেখা: ${N[st.txtMode]}${st.txtMode==='mix'?' (৮০% লেখাসহ)':''}`;
+  drawLp();
+}
+function drawLp(){
+  const [aw,ah]=(st.ar||'16:9').split(':').map(Number),W=60,H=Math.max(14,Math.min(38,Math.round(W*ah/aw))),x0=2,y0=(40-H)/2;
+  let art='';const r=(x,y,w,h)=>`<rect x="${x0+x*W}" y="${y0+y*H}" width="${w*W}" height="${h*H}" rx="2" class="lpa"/>`;
+  if(st.placeMode==='off')art=`<text x="32" y="23" class="lpt">বন্ধ</text>`;
+  else if(st.placeMode==='mix')art=r(0,0,.38,1)+`<text x="44" y="24" class="lpt">🎲</text>`;
+  else{const p=st.place;art=p==='right'?r(.62,0,.38,1):p==='bottom'?r(0,.65,1,.35):p==='corner'?r(0,.6,.4,.4):r(0,0,.38,1)}
+  $('lp').innerHTML=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="3" class="lpf"/>${art}`;
+}
+document.querySelectorAll('.tri .seg').forEach(seg=>seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[TRI[seg.closest('.tri').dataset.k]]=b.dataset.v;save();renderTri();make()}));
+$('allOff').addEventListener('click',()=>{st.useMode='off';st.placeMode='off';st.txtMode='off';save();renderTri();make()});
+$('ab').addEventListener('change',()=>{st.ab=$('ab').checked;save();make()});
+$('place').addEventListener('change',()=>{st.place=$('place').value;save();renderTri();make()});
+$('itxt').addEventListener('change',()=>{st.itxt=$('itxt').value;save();make()});
+$('use').addEventListener('change',()=>{st.use=$('use').value;const u=USE[st.use];if(u&&st.useMode!=='off'){st.ar=u.ar;$('ar').value=u.ar;if(u.place==='auto')st.placeMode='off';else{st.place=u.place;st.placeMode='fix'}}save();renderTri();make()});
+$('ar').addEventListener('change',drawLp);
+
+const PKEYS=['mode','n','tool','ar','lay','itxt','txtMode','use','useMode','place','placeMode','ab'];
+const BUILTIN=[
+ {name:'ক্লিন',s:{useMode:'off',placeMode:'off',txtMode:'off',ab:false}},
+ {name:'ব্যানার প্যাক',s:{useMode:'fix',use:'hero',placeMode:'fix',place:'lr',txtMode:'fix',itxt:'0',ar:'16:9'}},
+ {name:'সোশ্যাল প্যাক',s:{useMode:'mix',placeMode:'mix',txtMode:'fix',itxt:'0'}},
+ {name:'উৎসব প্যাক',s:{useMode:'off',placeMode:'fix',place:'corner',txtMode:'mix',ar:'16:9'}}];
+let PRE=LS.get('sps-presets',[]);
+function renderPresets(){
+  $('presets').innerHTML='<span class="plab">কাজের মোড:</span>'+BUILTIN.map((p,i)=>`<button class="chip" data-pb="${i}">${p.name}</button>`).join('')
+   +PRE.map((p,i)=>`<span class="pchip"><button class="chip" data-pu="${i}">★ ${esc(p.name)}</button><button class="x" data-pd="${i}" aria-label="মুছুন">✕</button></span>`).join('')
+   +`<span class="pnew"><input id="preName" type="text" placeholder="নতুন মোডের নাম"><button class="btn sm" id="preSave">বর্তমান সেটিং সেভ</button></span>`;
+}
+function applyPreset(s){Object.assign(st,s);['n','tool','ar','lay'].forEach(id=>$(id).value=String(st[id]));renderMode();renderTri();save();make()}
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-pb],[data-pu],[data-pd],#preSave');if(!b)return;
+  if(b.dataset.pb)applyPreset(BUILTIN[+b.dataset.pb].s);
+  else if(b.dataset.pu)applyPreset(PRE[+b.dataset.pu].s);
+  else if(b.dataset.pd){PRE.splice(+b.dataset.pd,1);LS.set('sps-presets',PRE);renderPresets()}
+  else{const name=$('preName').value.trim()||('মোড '+(PRE.length+1));const s={};PKEYS.forEach(k=>s[k]=st[k]);s.rulesOn={...RULES.on};PRE.push({name,s});LS.set('sps-presets',PRE);renderPresets()}});
+
+/* ---------- my rules ---------- */
+const RBUILT=[['nopeople','মানুষ থাকবে না (হলোগ্রাম মোডে নয়)','No people, no hands and no human body parts anywhere in the image.',['gen','icon']],
+ ['white','শুধু সাদা ব্যাকগ্রাউন্ড','Use a plain pure white background.'],['warm','উষ্ণ রঙ','Use a warm color palette of reds, oranges and golden yellows.'],
+ ['cool','ঠান্ডা রঙ','Use a cool color palette of blues, teals and soft greens.'],['minimal','মিনিমাল','Keep the design minimal with few elements and lots of breathing room.'],
+ ['premium','প্রিমিয়াম লুক','Give it a premium, luxury look with refined details.'],['kids','শিশুদের উপযোগী','Friendly, cheerful style suitable for children.']];
+let RULES=LS.get('sps-rules',{on:{},custom:[]});
+function rulesText(mode){
+  const t=[];RBUILT.forEach(r=>{if(RULES.on[r[0]]&&(!r[3]||r[3].includes(mode)))t.push(r[2])});
+  RULES.custom.forEach(c=>{if(RULES.on[c.id])t.push(c.t.replace(/[.\s]*$/,'.'))});
+  return t.length?' '+t.join(' '):'';
+}
+function renderRules(){
+  const row=(id,label,del)=>`<label class="ck"><input type="checkbox" data-rule="${id}" ${RULES.on[id]?'checked':''}><span>${esc(label)}</span>${del?`<button class="x" data-rdel="${id}" aria-label="মুছুন">✕</button>`:''}</label>`;
+  $('rulesList').innerHTML=RBUILT.map(r=>row(r[0],r[1])).join('')+RULES.custom.map(c=>row(c.id,c.t,1)).join('');
+  const n=Object.values(RULES.on).filter(Boolean).length;$('rulesBox').querySelector('summary').textContent=`আমার নিয়ম${n?` (${n}টা চালু)`:''} · চালু করলে সব প্রম্পটে যোগ হবে`;
+}
+$('rulesList').addEventListener('change',e=>{const c=e.target.closest('[data-rule]');if(!c)return;RULES.on[c.dataset.rule]=c.checked;LS.set('sps-rules',RULES);renderRules();make()});
+$('rulesList').addEventListener('click',e=>{const d=e.target.closest('[data-rdel]');if(!d)return;e.preventDefault();RULES.custom=RULES.custom.filter(c=>c.id!==d.dataset.rdel);delete RULES.on[d.dataset.rdel];LS.set('sps-rules',RULES);renderRules();make()});
+$('ruleAdd').addEventListener('click',()=>{const t=$('ruleNew').value.trim();if(!t)return;const id='c'+Date.now().toString(36);RULES.custom.push({id,t});RULES.on[id]=true;LS.set('sps-rules',RULES);$('ruleNew').value='';renderRules();make()});
+
+/* ---------- multi-topic queue ---------- */
+function renderQueue(){$('qList').innerHTML=st.queue.length?st.queue.map((t,i)=>`<span class="pchip"><span class="chip qchip">${esc(t)}</span><button class="x" data-qd="${i}" aria-label="সরান">✕</button></span>`).join(''):'<span class="hint">টপিক বেছে "কিউতে যোগ" চাপুন। একবারে সব টপিকের প্রম্পট আর একটা CSV পাবেন।</span>';$('qRun').disabled=!st.queue.length}
+function makeMulti(){
+  const keep={topic:st.topic,si:st.si,ci:st.ci,seed:st.seed},all=[];let kws=[];
+  st.queue.forEach((t,k)=>{pick(t);st.seed=(keep.seed+k*7919)%2147483646+1;genOne();out.forEach(o=>o.tags.unshift(['tp',t]));all.push(...out);kws=kws.concat(kwText.split(', ').slice(0,8))});
+  Object.assign(st,keep);out=all;kwText=[...new Set(kws)].slice(0,49).join(', ');ntCount=out.filter(o=>o.tags.some(t=>t[0]==='t')).length;
+}
+$('qAdd').addEventListener('click',()=>{if(!st.queue.includes(st.topic))st.queue.push(st.topic);save();renderQueue()});
+$('qClear').addEventListener('click',()=>{st.queue=[];st.multi=false;save();renderQueue();make()});
+$('qList').addEventListener('click',e=>{const b=e.target.closest('[data-qd]');if(!b)return;st.queue.splice(+b.dataset.qd,1);if(!st.queue.length)st.multi=false;save();renderQueue()});
+$('qRun').addEventListener('click',()=>{if(!st.queue.length)return;st.multi=true;st.seed=Math.floor(Math.random()*2e9)+1;st.queue.forEach(markUsed);save();make();renderTopics()});
+
+/* ---------- wrap render: multi header, topic tag, edit & single regenerate ---------- */
+const _render=render;
+render=function(){
+  _render();
+  if(st.multi&&st.queue.length){$('rt').textContent=`${st.queue.length}টা টপিক (কিউ)`;$('rs').textContent=`${MODEBN[st.mode]} · মোট ${out.length}টা প্রম্পট · ${st.queue.join(', ')}`}
+  document.querySelectorAll('#list .cardacts').forEach((a,i)=>{a.insertAdjacentHTML('beforeend',`<button class="btn sm" data-ed="${i}">এডিট</button><button class="btn sm" data-rg="${i}">শুধু এইটা আবার</button>`)});
+  if(location.hash==='#images'&&RENDER.images)RENDER.images();
+};
+$('list').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-ed]'),rg=e.target.closest('[data-rg]'),sv=e.target.closest('[data-sv]');
+  if(ed){const i=+ed.dataset.ed,card=ed.closest('.card'),pr=card.querySelector('.pr');pr.outerHTML=`<textarea class="edit" rows="7" id="ed${i}">${esc(out[i].p)}</textarea>`;ed.outerHTML=`<button class="btn sm solid" data-sv="${i}">সেভ</button>`;const ta=$('ed'+i);ta.focus()}
+  if(sv){const i=+sv.dataset.sv;out[i].p=$('ed'+i).value.trim();out[i].edited=true;if(!out[i].tags.some(t=>t[1]==='এডিট করা'))out[i].tags.push(['','এডিট করা']);render()}
+  if(rg){const i=+rg.dataset.rg,old=out,o=old[i],keep={topic:st.topic,si:st.si,ci:st.ci,seed:st.seed,multi:st.multi};
+    pick(o.topic||st.topic);st.multi=false;st.seed=Math.floor(Math.random()*2e9)+1;const n0=st.n;genOne();
+    const k=old.filter((x,j)=>j<i&&x.topic===o.topic).length%out.length,ni=out[(k+1)%out.length];
+    if(o.tags[0]&&o.tags[0][0]==='tp')ni.tags.unshift(o.tags[0]);ni.tags.push(['','নতুন']);
+    out=old;out[i]=ni;Object.assign(st,keep);st.n=n0;render()}
+});
+
+/* ---------- topics: favorites, used marks ---------- */
+const _renderTopics=renderTopics;
+renderTopics=function(){
+  _renderTopics();
+  document.querySelectorAll('#topics [data-t]').forEach(b=>{const t=b.dataset.t;if(isFav(t))b.insertAdjacentHTML('afterbegin','★ ');if(USED[t]){b.classList.add('used');b.title='শেষ ব্যবহার: '+USED[t]}});
+  const fav=FAV.length?`<div class="favrow"><span class="plab">★ প্রিয়:</span>${FAV.map(t=>`<button class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:'';
+  $('topics').insertAdjacentHTML('afterbegin',fav);
+  $('sel').insertAdjacentHTML('beforeend',`<div class="row2" style="margin-top:6px"><button class="btn sm" id="favBtn">${isFav(st.topic)?'★ প্রিয় থেকে সরান':'☆ প্রিয়তে যোগ'}</button>${USED[st.topic]?`<span class="hint">শেষ ব্যবহার: ${USED[st.topic]}</span>`:''}</div>`);
+};
+$('sel').addEventListener('click',e=>{if(e.target.id==='favBtn'){toggleFav(st.topic);renderTopics()}});
+const _run=run;
+run=function(){st.multi=false;markUsed(st.topic);_run()};
+
+/* ---------- my categories page ---------- */
+const KRX=[['pattern',/pattern|seamless|tile/],['frame',/\bframe|border/],['mockup',/mockup|mock-up/],['video',/video|footage|loop|timelapse/],
+ ['holiday',/christmas|eid|ramadan|diwali|halloween|valentine|easter|new year|festival|holiday|sale|birthday|wedding|puja|boishakh|thanksgiving|mother'?s day|father'?s day|victory|independence/],
+ ['food',/food|cake|pizza|coffee|tea|burger|fruit|vegetable|dessert|bread|drink|juice|meal|biryani|curry|cookie|chocolate|salad|soup|spice/],
+ ['bg',/background|texture|gradient|wallpaper|abstract|bokeh|marble|paper/],
+ ['animal',/\bcat|dog|bird|tiger|lion|elephant|fish|horse|rabbit|panda|animal|butterfly|bee|owl|fox|deer|cow|duck/],
+ ['interior',/room|interior|kitchen|bedroom|living|office space|house|cafe interior/],
+ ['nature',/flower|leaf|leaves|plant|tree|forest|mountain|sky|sunset|sunrise|beach|ocean|sea|river|lake|garden|rain|snow|nature|landscape|field|botanical|floral/],
+ ['tech',/\bai\b|artificial|data|cloud|cyber|tech|digital|robot|app|software|network|crypto|blockchain|marketing|seo|business|finance|security|online|internet|computer|automation|analytics|fintech|startup|e-?commerce/],
+ ['illus',/clipart|cartoon|icon|sticker|doodle|vector|illustration|character|kawaii|silhouette/]];
+const guessKind=t=>{const l=t.toLowerCase();for(const [k,rx] of KRX)if(rx.test(l))return k;return 'scene'};
+const modeFor=(k,t)=>k==='tech'?'holo':/icon/i.test(t)?'icon':'gen';
+const MKIND=['scene','tech','bg','pattern','food','nature','holiday','illus','animal','fantasy','interior','mockup','frame','video'];
+let PREVIEW=[];
+function parseCSV(text){const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','||c==='\t'){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function analyse(text,defCat,isCsv){
+  const out2=[],clean2=s=>s.replace(/^\s*(?:[-*•▪◦]|\d+[.)])\s*/,'').replace(/\s+/g,' ').trim();
+  if(isCsv||/^\s*category\s*[,\t]\s*topic/i.test(text)){const rows=parseCSV(text);const h=rows[0].map(x=>x.trim().toLowerCase());const ci=h.indexOf('category'),ti=h.indexOf('topic'),mi=h.indexOf('mode');
+    const body=ci>=0&&ti>=0?rows.slice(1):rows;body.forEach(r=>{const cat=clean2(ci>=0?r[ci]||'':r[0]||'')||defCat,top=clean2(ti>=0?r[ti]||'':r[1]||'');if(top)out2.push({cat,topic:top,mode:mi>=0?(r[mi]||'').trim().toLowerCase():''})})}
+  else text.split(/\n/).forEach(line=>{line=line.trim();if(!line)return;const m=line.match(/^([^:：]{1,60})[:：](.*)$/);
+    if(m&&m[2].trim())m[2].split(/[,;|]/).map(clean2).filter(Boolean).forEach(t=>out2.push({cat:clean2(m[1]),topic:t,mode:''}));
+    else line.split(/[,;|]/).map(clean2).filter(Boolean).forEach(t=>out2.push({cat:defCat,topic:t,mode:''}))});
+  const seen=new Set();
+  return out2.map(r=>{const k=guessKind(r.topic),l=r.topic.toLowerCase();const dupe=ALL.some(x=>x.l===l)?'আগে থেকেই আছে':seen.has(l)?'তালিকায় দুবার':'';seen.add(l);
+    return{...r,kind:k,mode:['holo','icon','gen'].includes(r.mode)?r.mode:modeFor(k,r.topic),dupe}});
+}
+function renderPreview(){
+  if(!PREVIEW.length){$('myPrev').innerHTML='';$('myAddBtn').hidden=true;return}
+  const ok=PREVIEW.filter(r=>!r.dupe).length;
+  $('myPrev').innerHTML=`<p class="hint">${PREVIEW.length}টা টপিক পাওয়া গেছে, এর মধ্যে ${ok}টা নতুন। ধরন আর মোড ঠিক না হলে বদলে দিন।</p><div class="scroll"><table class="tbl"><thead><tr><th>ক্যাটাগরি</th><th>টপিক</th><th>ধরন</th><th>মোড</th><th>অবস্থা</th></tr></thead><tbody>${PREVIEW.map((r,i)=>`<tr><td>${esc(r.cat)}</td><td>${esc(r.topic)}</td><td><select data-pk="${i}">${MKIND.map(k=>`<option value="${k}" ${k===r.kind?'selected':''}>${KINDBN[k]||k}</option>`).join('')}</select></td><td><select data-pm="${i}">${['holo','icon','gen'].map(m=>`<option value="${m}" ${m===r.mode?'selected':''}>${MODEBN[m]}</option>`).join('')}</select></td><td>${r.dupe?`<span class="st late">${r.dupe}</span>`:'<span class="st now">নতুন</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+  $('myAddBtn').hidden=!ok;$('myAddBtn').textContent=`${ok}টা নতুন টপিক যোগ করুন`;
+}
+function addTopics(rows){
+  let added=0;rows.forEach(r=>{if(r.dupe)return;let c=MY.find(x=>x.n.toLowerCase()===r.cat.toLowerCase());
+    if(!c){c={n:r.cat,bn:r.cat,lv:'good',kind:r.kind,mode:r.mode,items:[]};MY.push(c)}
+    if(!c.items.some(t=>t.toLowerCase()===r.topic.toLowerCase())){c.items.push(r.topic);added++}});
+  MY.forEach(c=>{const ks={};c.items.forEach(t=>{const k=guessKind(t);ks[k]=(ks[k]||0)+1});const top=Object.entries(ks).sort((a,b)=>b[1]-a[1])[0];if(top&&!c.fixed){c.kind=top[0];c.mode=modeFor(top[0],c.n)}});
+  saveMy();renderSec();renderCats();renderTopics();return added;
+}
+const EXP={tech:['concept','technology background','icon set','infographic','hologram interface','banner','abstract network background','isometric illustration','dashboard concept','flat vector illustration','3D render','minimal background','presentation background','social media post','header image','vertical story background','line icons','neon background','glassmorphism background','wallpaper'],
+ any:['background','banner','seamless pattern','icon set','border','frame','flat lay','greeting card','sale banner','watercolor illustration','clipart','3D render','minimal background','vertical story background','wallpaper','sticker set','vector illustration','social media post','concept','header image']};
+function expand(seed){
+  const k=guessKind(seed),base=k==='tech'?EXP.tech:EXP.any,l=seed.toLowerCase();
+  const rel=ALL.filter(x=>x.l.includes(l)&&x.l!==l).slice(0,8).map(x=>x.t);
+  return [...new Set(base.map(s=>`${seed} ${s}`).concat(rel))].slice(0,24);
+}
+function renderMy(){
+  $('myDef').placeholder=MY[0]?MY[0].n:'My Topics';
+  $('myList').innerHTML=MY.length?MY.map((c,ci)=>`<div class="mycat"><div class="row2"><input type="text" value="${esc(c.n)}" data-rn="${ci}" aria-label="ক্যাটাগরির নাম" class="grow"><select data-ck="${ci}">${MKIND.map(k=>`<option value="${k}" ${k===c.kind?'selected':''}>${KINDBN[k]||k}</option>`).join('')}</select><select data-cm="${ci}">${['holo','icon','gen'].map(m=>`<option value="${m}" ${m===c.mode?'selected':''}>${MODEBN[m]}</option>`).join('')}</select><button class="btn sm" data-cgo="${ci}">খুলুন</button><button class="btn sm" data-cdel="${ci}">ক্যাটাগরি মুছুন</button></div>
+    <div class="chips" style="margin-top:8px">${c.items.map((t,ti)=>`<span class="pchip"><button class="chip ${MV&&MV.ci===ci&&MV.ti===ti?'sel':''}" data-mv="${ci}:${ti}">${esc(t)}</button><button class="x" data-tdel="${ci}:${ti}" aria-label="মুছুন">✕</button></span>`).join('')}</div></div>`).join(''):'<p class="hint">এখনো নিজের কোনো ক্যাটাগরি নেই। উপরে তালিকা পেস্ট করুন।</p>';
+  $('mvBar').hidden=!MV;if(MV&&MY[MV.ci]){$('mvTxt').textContent=`"${MY[MV.ci].items[MV.ti]}" সরাবেন:`;$('mvTo').innerHTML=MY.map((c,i)=>`<option value="${i}">${esc(c.n)}</option>`).join('')}
+}
+let MV=null;
+RENDER.mycat=()=>{renderMy();renderPreview()};
+$('myAnalyse').addEventListener('click',()=>{PREVIEW=analyse($('myPaste').value,$('myDef').value.trim()||'My Topics');renderPreview()});
+$('myFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{PREVIEW=analyse(String(r.result),$('myDef').value.trim()||'My Topics',true);renderPreview()};r.readAsText(f);e.target.value=''});
+$('myPrev').addEventListener('change',e=>{const k=e.target.closest('[data-pk]'),m=e.target.closest('[data-pm]');if(k)PREVIEW[+k.dataset.pk].kind=k.value;if(m)PREVIEW[+m.dataset.pm].mode=m.value});
+$('myAddBtn').addEventListener('click',()=>{const n=addTopics(PREVIEW);PREVIEW=[];$('myPaste').value='';renderPreview();renderMy();$('myMsg').textContent=`${n}টা টপিক যোগ হয়েছে। জেনারেটরের "বিভাগ"-এ ★ আমার ক্যাটাগরি দেখুন।`});
+$('expGo').addEventListener('click',()=>{const s=$('expSeed').value.trim();if(!s)return;$('expList').innerHTML=expand(s).map((t,i)=>`<label class="ck"><input type="checkbox" checked data-ex="${esc(t)}"><span>${esc(t)}</span></label>`).join('')+`<button class="btn solid" id="expAdd" style="margin-top:8px">নির্বাচিতগুলো যোগ করুন</button>`});
+$('expList').addEventListener('click',e=>{if(e.target.id!=='expAdd')return;const cat=$('expSeed').value.trim();const rows=[...document.querySelectorAll('#expList [data-ex]:checked')].map(c=>({cat,topic:c.dataset.ex}));const A=analyse(rows.map(r=>r.topic).join('\n'),cat);const n=addTopics(A);$('expList').innerHTML=`<p class="hint">${n}টা টপিক "${esc(cat)}" ক্যাটাগরিতে যোগ হয়েছে।</p>`;renderMy()});
+$('myList').addEventListener('change',e=>{const rn=e.target.closest('[data-rn]'),ck=e.target.closest('[data-ck]'),cm=e.target.closest('[data-cm]');
+  if(rn){const v=rn.value.trim();if(v){MY[+rn.dataset.rn].n=v;MY[+rn.dataset.rn].bn=v}}
+  if(ck){MY[+ck.dataset.ck].kind=ck.value;MY[+ck.dataset.ck].fixed=true}if(cm){MY[+cm.dataset.cm].mode=cm.value;MY[+cm.dataset.cm].fixed=true}saveMy();renderSec();renderCats()});
+$('myList').addEventListener('click',e=>{const d=e.target.closest('[data-cdel]'),td=e.target.closest('[data-tdel]'),mv=e.target.closest('[data-mv]'),go=e.target.closest('[data-cgo]');
+  if(d){MY.splice(+d.dataset.cdel,1);MV=null;saveMy();renderSec();renderCats();renderTopics();renderMy()}
+  if(td){const [ci,ti]=td.dataset.tdel.split(':').map(Number);MY[ci].items.splice(ti,1);if(!MY[ci].items.length)MY.splice(ci,1);MV=null;saveMy();renderSec();renderCats();renderTopics();renderMy()}
+  if(mv){const [ci,ti]=mv.dataset.mv.split(':').map(Number);MV=MV&&MV.ci===ci&&MV.ti===ti?null:{ci,ti};renderMy()}
+  if(go){const c=MY[+go.dataset.cgo];if(c&&c.items[0]){st.mode=c.mode;renderMode();goGen(c.items[0])}}});
+$('mvGo').addEventListener('click',()=>{if(!MV)return;const to=+$('mvTo').value,t=MY[MV.ci].items.splice(MV.ti,1)[0];MY[to].items.push(t);if(!MY[MV.ci].items.length)MY.splice(MV.ci,1);MV=null;saveMy();renderSec();renderCats();renderTopics();renderMy()});
+$('mvCancel').addEventListener('click',()=>{MV=null;renderMy()});
+$('myExport').addEventListener('click',e=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const csv2='Category,Topic,Mode\n'+MY.flatMap(c=>c.items.map(t=>[c.n,t,c.mode].map(q).join(','))).join('\n');if(!dl('my-categories.csv','﻿'+csv2,'text/csv;charset=utf-8'))copy(csv2,e.currentTarget)});
+
+/* ---------- images: check, similar, rename ZIP ---------- */
+let IMG=[];
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+async function makeZip(files){ // files: [{name, data:Blob|string}]
+  const enc=new TextEncoder(),parts=[],central=[];let off=0;
+  const le=(n,b)=>{const a=new Uint8Array(b);for(let i=0;i<b;i++)a[i]=(n>>>(8*i))&255;return a};
+  for(const f of files){const nb=enc.encode(f.name),buf=f.data instanceof Blob?new Uint8Array(await f.data.arrayBuffer()):enc.encode(f.data),c=crc32(buf),sz=buf.length;
+    const lh=[le(0x04034b50,4),le(20,2),le(0x0800,2),le(0,2),le(0,2),le(0,2),le(c,4),le(sz,4),le(sz,4),le(nb.length,2),le(0,2),nb];
+    const lhLen=30+nb.length;parts.push(...lh,f.data instanceof Blob?f.data:buf);
+    central.push(le(0x02014b50,4),le(20,2),le(20,2),le(0x0800,2),le(0,2),le(0,2),le(0,2),le(c,4),le(sz,4),le(sz,4),le(nb.length,2),le(0,2),le(0,2),le(0,2),le(0,2),le(0,4),le(off,4),nb);
+    off+=lhLen+sz}
+  const cl=central.reduce((a,x)=>a+x.length,0);
+  return new Blob([...parts,...central,le(0x06054b50,4),le(0,2),le(0,2),le(files.length,2),le(files.length,2),le(cl,4),le(off,4),le(0,2)],{type:'application/zip'});
+}
+async function analyseImg(file){
+  const url=URL.createObjectURL(file),img=new Image();img.decoding='async';img.src=url;await img.decode();
+  const w=img.naturalWidth,h=img.naturalHeight;
+  const head=new Uint8Array(await file.slice(0,262144).arrayBuffer());let txt='';for(let i=0;i<head.length;i++)txt+=String.fromCharCode(head[i]);
+  const icc=txt.includes('ICC_PROFILE')||txt.includes('iCCP'),srgb=/sRGB/.test(txt),p3=!srgb&&/Display P3/.test(txt),argb=!srgb&&/Adobe RGB|AdobeRGB/.test(txt);
+  const s=Math.min(1024,w,h),cv=document.createElement('canvas');cv.width=s;cv.height=s;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,(w-s)/2,(h-s)/2,s,s,0,0,s,s);
+  const d=cx.getImageData(0,0,s,s).data,g=new Float32Array(s*s);for(let i=0;i<s*s;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+  let sum=0,sq=0,cnt=0;for(let y=1;y<s-1;y++)for(let x=1;x<s-1;x++){const k=y*s+x,v=-4*g[k]+g[k-1]+g[k+1]+g[k-s]+g[k+s];sum+=v;sq+=v*v;cnt++}
+  const sharp=cnt?sq/cnt-(sum/cnt)**2:0;
+  const hc=document.createElement('canvas');hc.width=9;hc.height=8;const hx=hc.getContext('2d',{willReadFrequently:true});hx.drawImage(img,0,0,9,8);const hd=hx.getImageData(0,0,9,8).data,bits=[];
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){const a=(y*9+x)*4,b=(y*9+x+1)*4;bits.push((hd[a]+hd[a+1]+hd[a+2])>(hd[b]+hd[b+1]+hd[b+2])?1:0)}
+  return{file,url,w,h,mp:w*h/1e6,mb:file.size/1e6,jpeg:/jpe?g$/i.test(file.name)||file.type==='image/jpeg',icc,srgb,other:p3||argb,sharp,hash:bits};
+}
+function natCmp(a,b){return a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})}
+function imgRows(){
+  const f=fnames(),sim=new Map();
+  for(let i=0;i<IMG.length;i++)for(let j=i+1;j<IMG.length;j++){let d=0;for(let k=0;k<64;k++)if(IMG[i].hash[k]!==IMG[j].hash[k])d++;if(d<=8){(sim.get(i)||sim.set(i,[]).get(i)).push(j+1);(sim.get(j)||sim.set(j,[]).get(j)).push(i+1)}}
+  return IMG.map((m,i)=>{const o=out[i],ext=m.jpeg?'jpg':(m.file.name.split('.').pop()||'jpg').toLowerCase(),name=o?f[i].replace(/\.[a-z0-9]+$/,'.'+ext):'';const bad=[],warn=[];
+    if(m.mp<4)bad.push('4MP-এর কম');if(m.mp>100)bad.push('100MP-এর বেশি');if(m.mb>45)bad.push('45MB-এর বেশি');if(!m.jpeg)warn.push('JPEG নয়');
+    if(m.other)warn.push('sRGB নয়');else if(!m.icc)warn.push('কালার প্রোফাইল নেই (sRGB ধরা হলো)');
+    if(m.mp>8.5)warn.push('৮MP-এর বেশি, artifact দেখুন');if(m.sharp<40)warn.push('নরম লাগতে পারে');if(sim.get(i))warn.push('#'+sim.get(i).join(', #')+' এর মতো');if(!o)warn.push('প্রম্পট নেই');
+    return{m,o,name,bad,warn}});
+}
+function renderImages(){
+  if(!IMG.length){$('imTbl').innerHTML='';$('imSum').textContent='';return}
+  const R=imgRows(),ok=R.filter(r=>!r.bad.length&&!r.warn.length).length,bad=R.filter(r=>r.bad.length).length;
+  $('imSum').innerHTML=`<span class="st now">✓ ঠিক আছে ${ok}টা</span> <span class="st last">সতর্কতা ${R.length-ok-bad}টা</span> <span class="st late">✕ সমস্যা ${bad}টা</span> · জেনারেটরের ব্যাচ: ${esc(st.multi?st.queue.length+'টা টপিক':st.topic)}, ${out.length}টা প্রম্পট`;
+  $('imTbl').className='tbl stack';
+  $('imTbl').innerHTML=`<thead><tr><th>#</th><th>ছবি</th><th>নতুন নাম ও টাইটেল</th><th class="r">মাপ</th><th class="r">শার্পনেস</th><th>অবস্থা</th><th></th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${i+1}</td><td><img src="${r.m.url}" alt="" class="thumb"><div class="meta2">${esc(r.m.file.name)}</div></td><td>${r.o?`<code>${esc(r.name)}</code><div class="meta2">${esc(adobeTitle(r.o.title))}</div>`:'—'}</td><td class="r">${r.m.w}×${r.m.h}<br>${r.m.mp.toFixed(1)}MP · ${r.m.mb.toFixed(1)}MB</td><td class="r">${Math.round(r.m.sharp)}</td><td>${r.bad.map(x=>`<div class="sc bad">✕ ${x}</div>`).join('')}${r.warn.map(x=>`<div class="sc warn">! ${x}</div>`).join('')}${!r.bad.length&&!r.warn.length?'<div class="sc ok">✓ ঠিক আছে</div>':''}</td><td><button class="btn sm" data-up="${i}" aria-label="উপরে">▲</button><button class="btn sm" data-dn="${i}" aria-label="নিচে">▼</button><button class="btn sm" data-rm="${i}" aria-label="সরান">✕</button></td></tr>`).join('')}</tbody>`;
+  const hs=[...$('imTbl').querySelectorAll('thead th')].map(t=>t.textContent);$('imTbl').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=hs[i]||''));
+}
+RENDER.images=renderImages;
+async function addImages(files){
+  const list=[...files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name));if(!list.length)return;
+  $('imMsg').textContent=`${list.length}টা ছবি পড়া হচ্ছে…`;
+  for(const f of list){try{IMG.push(await analyseImg(f))}catch(e){$('imMsg').textContent=`${f.name} পড়া গেল না।`}}
+  sortImg();$('imMsg').textContent=`${IMG.length}টা ছবি। প্রম্পটের ক্রম অনুযায়ী সাজানো, দরকার হলে ▲▼ দিয়ে বদলান।`;renderImages();
+}
+function sortImg(){const by=$('imSort').value;IMG.sort(by==='date'?(a,b)=>a.file.lastModified-b.file.lastModified:(a,b)=>natCmp(a.file.name,b.file.name))}
+$('imFile').addEventListener('change',e=>{addImages(e.target.files);e.target.value=''});
+const dz=$('imDrop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>addImages(e.dataTransfer.files));
+$('imSort').addEventListener('change',()=>{sortImg();renderImages()});
+$('imClear').addEventListener('click',()=>{IMG.forEach(m=>URL.revokeObjectURL(m.url));IMG=[];renderImages();$('imMsg').textContent=''});
+$('imTbl').addEventListener('click',e=>{const u=e.target.closest('[data-up]'),d=e.target.closest('[data-dn]'),r=e.target.closest('[data-rm]');
+  if(u){const i=+u.dataset.up;if(i>0)[IMG[i-1],IMG[i]]=[IMG[i],IMG[i-1]]}if(d){const i=+d.dataset.dn;if(i<IMG.length-1)[IMG[i+1],IMG[i]]=[IMG[i],IMG[i+1]]}
+  if(r){const i=+r.dataset.rm;URL.revokeObjectURL(IMG[i].url);IMG.splice(i,1)}if(u||d||r)renderImages()});
+function imgCsv(R){const q=s=>'"'+String(s).replace(/"/g,'""')+'"',bk=kwText.split(',').map(x=>x.trim()).filter(Boolean);return 'Filename,Title,Keywords,Category,Releases\n'+R.filter(r=>r.o).map(r=>[r.name,adobeTitle(r.o.title),(r.o.kw||bk).slice(0,49).join(', '),exCat(),''].map(q).join(',')).join('\n')+'\n'}
+$('imZip').addEventListener('click',async()=>{
+  if(!IMG.length){$('imMsg').textContent='আগে ছবি যোগ করুন।';return}
+  const R=imgRows().filter(r=>r.o);if(!R.length){$('imMsg').textContent='জেনারেটরে আগে প্রম্পট বানান, তারপর ছবি মেলান।';return}
+  $('imMsg').textContent='ZIP তৈরি হচ্ছে…';
+  const z=await makeZip([...R.map(r=>({name:r.name,data:r.m.file})),{name:'adobe-stock-metadata.csv',data:'﻿'+imgCsv(R)}]);
+  let framed=true;try{framed=window.self!==window.top}catch(e){}
+  if(framed){$('imMsg').textContent='এখানে ডাউনলোড বন্ধ। ইনস্টল করা অ্যাপে ZIP ডাউনলোড হবে। এখন "CSV কপি" ব্যবহার করুন।';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=`${slug(clean(st.multi?'batch':st.topic))}-renamed-${today()}.zip`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  $('imMsg').textContent=`ZIP ডাউনলোড হয়েছে: ${R.length}টা ছবি নতুন নামে + CSV (${(z.size/1e6).toFixed(1)}MB)।`;
+});
+$('imCsv').addEventListener('click',e=>{if(!IMG.length)return;copy(imgCsv(imgRows()),e.currentTarget)});
+
+/* ---------- work board ---------- */
+const COLS=['আইডিয়া','প্রম্পট','ছবি','Upscale','মেটাডেটা','জমা'];
+let BD=LS.get('sps-board',{cards:[],target:20,log:{}});
+const saveBd=()=>LS.set('sps-board',BD);
+function streak(){let n=0;const d=new Date();if(!BD.log[today()])d.setDate(d.getDate()-1);for(;;){const k=d.toISOString().slice(0,10);if(BD.log[k]>0){n++;d.setDate(d.getDate()-1)}else break}return n}
+function renderBoard(){
+  const done=BD.log[today()]||0,t=Math.max(1,+BD.target||20),pct=Math.min(100,Math.round(done/t*100));
+  $('bdTarget').value=BD.target;
+  $('bdStats').innerHTML=`<div class="stat"><span>আজ জমা</span><b>${done}/${t}</b><div class="bt" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div class="stat"><span>টানা কাজ</span><b>${streak()} দিন</b></div><div class="stat"><span>বোর্ডে ব্যাচ</span><b>${BD.cards.length}</b></div><div class="stat"><span>মোট জমা (৭ দিন)</span><b>${[...Array(7)].reduce((a,_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return a+(BD.log[d.toISOString().slice(0,10)]||0)},0)}</b></div>`;
+  $('bdCols').innerHTML=COLS.map((c,ci)=>{const cards=BD.cards.filter(x=>x.col===ci);return `<div class="bcol"><h4>${c} <span class="n">${cards.reduce((a,x)=>a+(+x.count||0),0)}</span></h4>${cards.map(x=>`<div class="bcard"><b>${esc(x.topic)}</b><div class="meta2">${x.count}টা · ${esc(x.date)}</div><div class="row2"><button class="btn sm" data-bl="${x.id}" ${ci===0?'disabled':''} aria-label="আগের ধাপ">◀</button><button class="btn sm" data-br="${x.id}" ${ci===5?'disabled':''} aria-label="পরের ধাপ">▶</button>${ci===0?`<button class="btn sm" data-bg="${x.id}">প্রম্পট</button>`:''}${ci===5&&!x.tracked?`<button class="btn sm" data-bt="${x.id}">ট্র্যাকারে</button>`:''}<button class="btn sm" data-bx="${x.id}" aria-label="মুছুন">✕</button></div></div>`).join('')||'<p class="hint">খালি</p>'}</div>`}).join('');
+}
+RENDER.board=renderBoard;
+$('bdAddBatch').addEventListener('click',()=>{const t=st.multi?st.queue.join(', '):st.topic;BD.cards.push({id:Date.now().toString(36),topic:t,count:out.length,col:1,date:today()});saveBd();renderBoard()});
+$('bdAddIdea').addEventListener('click',()=>{const t=$('bdIdea').value.trim();if(!t)return;BD.cards.push({id:Date.now().toString(36),topic:t,count:+$('bdCount').value||10,col:0,date:today()});$('bdIdea').value='';saveBd();renderBoard()});
+$('bdTarget').addEventListener('change',()=>{BD.target=+$('bdTarget').value||20;saveBd();renderBoard()});
+$('bdCols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.bl||b.dataset.br||b.dataset.bx||b.dataset.bg||b.dataset.bt,c=BD.cards.find(x=>x.id===id);if(!c)return;
+  if(b.dataset.br){c.col++;if(c.col===5){BD.log[today()]=(BD.log[today()]||0)+(+c.count||0);c.subDate=today()}}
+  if(b.dataset.bl){if(c.col===5&&c.subDate){BD.log[c.subDate]=Math.max(0,(BD.log[c.subDate]||0)-(+c.count||0));c.subDate=null}c.col--}
+  if(b.dataset.bx)BD.cards=BD.cards.filter(x=>x!==c);
+  if(b.dataset.bg){c.col=1;goGen(c.topic.split(',')[0].trim())}
+  if(b.dataset.bt){for(let i=0;i<(+c.count||0);i++)TK.push({date:today(),topic:c.topic,file:'',title:'',pl:'Adobe Stock',status:'submitted',reason:'',dl:0,earn:0});saveTk();c.tracked=true}
+  saveBd();renderBoard()});
+
+/* ---------- A/B and style results in tracker ---------- */
+const _tkAdd=$('tkAddBatch');
+_tkAdd.replaceWith(_tkAdd.cloneNode(true));
+$('tkAddBatch').addEventListener('click',()=>{const f=fnames(),d=today();out.forEach((o,i)=>{const ab=(o.tags.find(t=>t[0]==='ab')||[])[1]||'';const sty=(o.tags.filter(t=>(!t[0])&&!['নতুন','এডিট করা'].includes(t[1])).slice(-1)[0]||['',''])[1];
+  TK.push({date:d,topic:o.topic||st.topic,file:f[i],title:adobeTitle(o.title),pl:'Adobe Stock',status:'generated',reason:'',dl:0,earn:0,style:sty,ab})});saveTk();$('tkMsg').textContent=`${out.length}টা ফাইল যোগ হয়েছে।`;renderTk()});
+const _renderTk=renderTk;
+renderTk=function(){
+  _renderTk();
+  const g={};TK.forEach(t=>{if(!t.style)return;const k=t.style+(t.ab?` (${t.ab})`:'');const o=g[k]||(g[k]={n:0,a:0,r:0,d:0,e:0});o.n++;if(['accepted','sold'].includes(t.status))o.a++;if(t.status==='rejected')o.r++;o.d+=+t.dl||0;o.e+=+t.earn||0});
+  const rows=Object.entries(g).sort((a,b)=>b[1].e-a[1].e||b[1].d-a[1].d||b[1].a-a[1].a);
+  $('tkStyle').innerHTML=rows.length?`<div class="scroll"><table class="tbl"><thead><tr><th>স্টাইল</th><th class="r">ফাইল</th><th class="r">অ্যাকসেপ্ট রেট</th><th class="r">ডাউনলোড</th><th class="r">আয় $</th></tr></thead><tbody>${rows.map(([k,o])=>`<tr><td>${esc(k)}</td><td class="r">${o.n}</td><td class="r">${o.a+o.r?Math.round(o.a/(o.a+o.r)*100)+'%':'—'}</td><td class="r">${o.d}</td><td class="r">${o.e.toFixed(2)}</td></tr>`).join('')}</tbody></table></div><p class="hint">A/B টেস্টের ব্যাচে (A) আর (B) আলাদা দেখায়। কয়েক সপ্তাহের ডেটা জমলে কোন স্টাইল ভালো চলে বোঝা যাবে।</p>`:'<p class="hint">জেনারেটরের ব্যাচ ট্র্যাকারে যোগ করলে স্টাইল অনুযায়ী ফলাফল এখানে দেখাবে।</p>';
+};
+RENDER.track=renderTk;
+
+/* ---------- backup includes everything ---------- */
+const _bk=$('tkBackup');_bk.replaceWith(_bk.cloneNode(true));
+$('tkBackup').addEventListener('click',()=>{const ok=dl('stock-prompt-studio-backup-'+today()+'.json',JSON.stringify({v:2,track:TK,series:SERS,checklist:ckState,settings:st,my:MY,fav:FAV,used:USED,presets:PRE,rules:RULES,board:BD},null,2),'application/json');$('tkMsg').textContent=ok?'ব্যাকআপ ডাউনলোড হয়েছে।':'এখানে ডাউনলোড বন্ধ, ইনস্টল করা অ্যাপে চেষ্টা করুন।'});
+const _rs=$('tkRestore');_rs.replaceWith(_rs.cloneNode(true));
+$('tkRestore').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);
+  if(Array.isArray(d.track)){TK=d.track;saveTk()}if(Array.isArray(d.series)){SERS=d.series;LS.set('sps-series',SERS)}if(d.checklist){ckState=d.checklist;LS.set('sps-ck',ckState)}
+  if(Array.isArray(d.my)){MY=d.my;saveMy()}if(Array.isArray(d.fav)){FAV=d.fav;LS.set('sps-fav',FAV)}if(d.used){USED=d.used;LS.set('sps-used',USED)}
+  if(Array.isArray(d.presets)){PRE=d.presets;LS.set('sps-presets',PRE)}if(d.rules){RULES=d.rules;LS.set('sps-rules',RULES)}if(d.board){BD=d.board;saveBd()}
+  $('tkMsg').textContent=`রিস্টোর হয়েছে: ${TK.length}টা এন্ট্রি, ${MY.length}টা নিজের ক্যাটাগরি, ${SERS.length}টা সিরিজ।`;renderSec();renderCats();renderTopics();renderPresets();renderRules();renderTk()}catch(x){$('tkMsg').textContent='ফাইলটা পড়া গেল না, ঠিক ব্যাকআপ ফাইল কিনা দেখুন।'}};r.readAsText(f);e.target.value=''});
+
+/* ---------- command palette & shortcuts ---------- */
+const TABN={gen:'প্রম্পট জেনারেটর',board:'কাজের বোর্ড',mycat:'আমার ক্যাটাগরি',images:'ছবি চেক ও রিনেম',plan:'প্ল্যানিং',check:'রিজেকশন চেক',platforms:'প্ল্যাটফর্ম',tools:'জেনারেটর সেটিং',export:'এক্সপোর্ট',series:'সিরিজ',track:'ট্র্যাকার',video:'ভিডিও'};
+let PAL_SEL=0,PAL_ITEMS=[];
+function openPal(){$('pal').hidden=false;$('palIn').value='';palFill();$('palIn').focus()}
+function closePal(){$('pal').hidden=true}
+function palFill(){
+  const q=$('palIn').value.trim().toLowerCase(),I=[];
+  Object.entries(TABN).forEach(([k,v])=>{if(!q||v.toLowerCase().includes(q)||k.includes(q))I.push(['সেকশন',v,()=>{location.hash=k}])});
+  [['প্রম্পট বানাও',()=>{location.hash='gen';run()}],['সব প্রম্পট কপি',()=>$('copyAll').click()],['সব সুইচ বন্ধ',()=>$('allOff').click()],['নতুন ভ্যারিয়েশন',()=>run()]].forEach(a=>{if(!q||a[0].toLowerCase().includes(q))I.push(['কাজ',a[0],a[1]])});
+  BUILTIN.concat(PRE).forEach(p=>{if(!q||p.name.toLowerCase().includes(q))I.push(['কাজের মোড',p.name,()=>{location.hash='gen';applyPreset(p.s)}])});
+  if(q){ALL.filter(x=>x.l.includes(q)).slice(0,25).forEach(x=>I.push(['টপিক',x.t,()=>goGen(x.t)]));if(!ALL.some(x=>x.l===q))I.push(['নিজের টপিক',$('palIn').value.trim(),()=>goGen($('palIn').value.trim())])}
+  PAL_ITEMS=I.slice(0,40);PAL_SEL=0;palDraw();
+}
+function palDraw(){$('palList').innerHTML=PAL_ITEMS.map((x,i)=>`<li class="${i===PAL_SEL?'on':''}" data-pi="${i}"><span class="pk">${x[0]}</span>${esc(x[1])}</li>`).join('')||'<li class="hint">কিছু পাওয়া যায়নি</li>';const on=$('palList').querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
+function palRun(i){const x=PAL_ITEMS[i];if(!x)return;closePal();x[2]()}
+$('palIn').addEventListener('input',palFill);
+$('palIn').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){PAL_SEL=Math.min(PAL_ITEMS.length-1,PAL_SEL+1);palDraw();e.preventDefault()}else if(e.key==='ArrowUp'){PAL_SEL=Math.max(0,PAL_SEL-1);palDraw();e.preventDefault()}else if(e.key==='Enter'){palRun(PAL_SEL)}else if(e.key==='Escape')closePal()});
+$('palList').addEventListener('click',e=>{const li=e.target.closest('[data-pi]');if(li)palRun(+li.dataset.pi)});
+$('pal').addEventListener('click',e=>{if(e.target.id==='pal')closePal()});
+$('palBtn').addEventListener('click',openPal);
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==='k'){e.preventDefault();$('pal').hidden?openPal():closePal()}
+  else if((e.ctrlKey||e.metaKey)&&k==='enter'){e.preventDefault();if(location.hash&&location.hash!=='#gen')location.hash='gen';run()}
+  else if(k==='escape'&&!$('pal').hidden)closePal()});
+$('mbGo').addEventListener('click',()=>run());
+$('mbCopy').addEventListener('click',e=>$('copyAll').click());
+
+renderMode();renderTri();renderPresets();renderRules();renderQueue();renderSec();renderCats();renderTopics();renderHist();make();
 serBar();route();
 }
 </script>
