@@ -99,6 +99,64 @@ body.m-icon .placeopt{display:none!important}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.top .in{grid-template-columns:minmax(0,1fr)}.rules-mini{justify-content:flex-start}}
 @media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.num{font-size:22px}}
 .page[hidden]{display:none!important}
+/* ---------- skins (themes from the user's UI concepts) ---------- */
+html[data-skin=neon]{color-scheme:dark;--bg:#120e26;--bgimg:radial-gradient(1100px 600px at 90% -10%,#7c3aed55,transparent 60%),radial-gradient(900px 520px at -10% 105%,#db277744,transparent 60%),linear-gradient(160deg,#120e26,#1b1240 55%,#120e26);--ink:#f3efff;--muted:#b9afd8;--panel:#ffffff0d;--card:#ffffff12;--line:#ffffff21;--sky:#a855f7;--or:#f97316;--grad:linear-gradient(115deg,#22d3ee 0%,#8b5cf6 40%,#d946ef 70%,#f97316 100%);--topink:#fff;--btn:linear-gradient(90deg,#6366f1,#a855f7 50%,#f97316);--btnink:#fff;--tabbg:#ffffff08;--tabon:linear-gradient(90deg,#6366f1,#a855f7);--tabonink:#fff;--shadow:0 10px 30px #0005;--r:18px;--numgrad:linear-gradient(135deg,#fb923c,#ec4899 50%,#8b5cf6);--t1:#8b5cf63d;--t1i:#ddd0ff;--t2:#3b82f63d;--t2i:#c3dbff;--t3:#f973163d;--t3i:#ffd4b8;--t4:#10b9813d;--t4i:#b8f5dc;--bar1:#a855f7;--bar2:#22d3ee;--bar3:#f97316;--bar4:#ec4899;--inp:#ffffff10;--opt:#1b1240}
+html[data-skin=sunset]{color-scheme:light;--bg:#fbf3ea;--bgimg:#fbf3ea;--ink:#2a1530;--muted:#7b5d66;--panel:#f6e8db;--card:#ffffff;--line:#efd9c8;--sky:#fb923c;--or:#f8566a;--grad:linear-gradient(100deg,#f8566a 0%,#fb923c 45%,#fbbf24 68%,#9d4f7f 100%);--topink:#fff;--btn:linear-gradient(90deg,#f8566a,#fb923c);--btnink:#fff;--tabbg:#fff6ee;--tabon:linear-gradient(90deg,#f8566a,#fb923c);--tabonink:#fff;--shadow:0 8px 24px #c2410c17;--r:20px;--numgrad:linear-gradient(135deg,#f8566a,#fb923c);--t1:#ffe2d2;--t1i:#9a3412;--t2:#fde4ee;--t2i:#9d174d;--t3:#fff0c2;--t3i:#854d0e;--t4:#efe1f7;--t4i:#6b21a8;--bar1:#f8566a;--bar2:#fb923c;--bar3:#fbbf24;--bar4:#9d4f7f;--inp:#fff;--opt:#fff}
+html[data-skin=fresh]{color-scheme:light;--bg:#edf5fb;--bgimg:linear-gradient(180deg,#edf5fb,#f4f9fd);--ink:#12303f;--muted:#557080;--panel:#ffffff;--card:#ffffff;--line:#d6e6f0;--sky:#38bdf8;--or:#ff6b4a;--grad:linear-gradient(90deg,#5eead4,#38bdf8 60%,#60a5fa);--topink:#06303b;--btn:linear-gradient(90deg,#ff6b4a,#ff8a5b);--btnink:#fff;--tabbg:#ffffff;--tabon:#cff3f7;--tabonink:#0b4a55;--shadow:0 6px 20px #0f4c6612;--r:16px;--numgrad:linear-gradient(135deg,#14b8a6,#3b82f6);--t1:#ffe4d6;--t1i:#9a3412;--t2:#ede4ff;--t2i:#5b21b6;--t3:#d5f6ec;--t3i:#065f46;--t4:#dbeefe;--t4i:#1e40af;--bar1:#5eead4;--bar2:#c4b5fd;--bar3:#fdba74;--bar4:#93c5fd;--inp:#fff;--opt:#fff}
+html[data-skin=navy]{color-scheme:dark;--bg:#0a1324;--bgimg:linear-gradient(180deg,#0a1324,#0d1830);--ink:#e8edf6;--muted:#9aa8c0;--panel:#0f1b31;--card:#111f38;--line:#24365a;--sky:#22d3ee;--or:#e8b65a;--grad:linear-gradient(90deg,#0a1324,#14233f);--topink:#f1d39a;--btn:linear-gradient(90deg,#22d3ee,#38e1f5);--btnink:#04202a;--tabbg:#0c172b;--tabon:#2b2412;--tabonink:#f1d39a;--shadow:0 10px 30px #0007;--r:14px;--numgrad:linear-gradient(135deg,#f7dc9c,#d29a3c);--t1:#22d3ee22;--t1i:#86eaf8;--t2:#e8b65a26;--t2i:#f3d08b;--t3:#22d3ee22;--t3i:#86eaf8;--t4:#e8b65a26;--t4i:#f3d08b;--bar1:#e8b65a;--bar2:#22d3ee;--bar3:#e8b65a;--bar4:#22d3ee;--inp:#0c1730;--opt:#0f1b31}
+html[data-skin]:not([data-skin=classic]) body{background:var(--bgimg,var(--bg));background-attachment:fixed;color:var(--ink)}
+html[data-skin]:not([data-skin=classic]) .top{background:var(--grad);color:var(--topink)}
+html[data-skin]:not([data-skin=classic]) .top p{color:var(--topink);opacity:.92}
+html[data-skin]:not([data-skin=classic]) .rules-mini span{background:#ffffff26;color:var(--topink);border:1px solid #ffffff45}
+html[data-skin=navy] .top{border-bottom:1px solid var(--line)}
+html[data-skin=navy] .top h1{text-transform:uppercase;letter-spacing:.06em;font-weight:500;color:#f1d39a}
+html[data-skin=navy] .rules-mini span{border-color:#e8b65a66;background:#e8b65a14}
+html[data-skin=neon] .top h1,html[data-skin=sunset] .top h1{text-shadow:0 2px 12px #0003}
+html[data-skin]:not([data-skin=classic]) .tabs{background:var(--tabbg);border-color:var(--line)}
+html[data-skin]:not([data-skin=classic]) .tabs a{color:var(--ink)}
+html[data-skin]:not([data-skin=classic]) .tabs a[aria-current=page]{background:var(--tabon);color:var(--tabonink);box-shadow:var(--shadow)}
+html[data-skin=navy] .tabs a[aria-current=page]{box-shadow:inset 0 -2px 0 #e8b65a}
+html[data-skin]:not([data-skin=classic]) :is(.ctl,.panel){background:var(--panel);border-color:var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+html[data-skin]:not([data-skin=classic]) :is(.card,.box,.pcard,.stat,.ev,.bcol,.mycat,.tri,.ser,.cv,.bcard,.drop,.palbox){background:var(--card);border-color:var(--line);border-radius:var(--r)}
+html[data-skin]:not([data-skin=classic]) :is(.card,.box,.pcard,.stat){box-shadow:var(--shadow)}
+html[data-skin]:not([data-skin=classic]) :is(input,select,textarea){background:var(--inp);color:var(--ink);border-color:var(--line)}
+html[data-skin]:not([data-skin=classic]) option{background:var(--opt);color:var(--ink)}
+html[data-skin]:not([data-skin=classic]) :is(.go,.btn.solid,.mbar .go){background:var(--btn);color:var(--btnink);border-color:transparent}
+html[data-skin]:not([data-skin=classic]) .go{box-shadow:0 10px 28px color-mix(in srgb,var(--or) 35%,transparent)}
+html[data-skin]:not([data-skin=classic]) .btn{border-color:var(--line);color:var(--ink);background:var(--inp)}
+html[data-skin]:not([data-skin=classic]) .btn.solid{color:var(--btnink)}
+html[data-skin]:not([data-skin=classic]) .chip{background:var(--inp);border-color:var(--line);color:var(--ink)}
+html[data-skin]:not([data-skin=classic]) .chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:transparent}
+html[data-skin]:not([data-skin=classic]) .seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+html[data-skin]:not([data-skin=classic]) .seg{border-color:var(--line)}
+html[data-skin]:not([data-skin=classic]) .num{background:var(--numgrad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:34px;font-weight:700}
+html[data-skin]:not([data-skin=classic]) .list .card{border-left:4px solid var(--bar1)}
+html[data-skin]:not([data-skin=classic]) .list .card:nth-child(4n+2){border-left-color:var(--bar2)}
+html[data-skin]:not([data-skin=classic]) .list .card:nth-child(4n+3){border-left-color:var(--bar3)}
+html[data-skin]:not([data-skin=classic]) .list .card:nth-child(4n+4){border-left-color:var(--bar4)}
+html[data-skin]:not([data-skin=classic]) .tags .tag{border:0;font-weight:600}
+html[data-skin]:not([data-skin=classic]) .tags .tag:nth-child(4n+1){background:var(--t1);color:var(--t1i)}
+html[data-skin]:not([data-skin=classic]) .tags .tag:nth-child(4n+2){background:var(--t2);color:var(--t2i)}
+html[data-skin]:not([data-skin=classic]) .tags .tag:nth-child(4n+3){background:var(--t3);color:var(--t3i)}
+html[data-skin]:not([data-skin=classic]) .tags .tag:nth-child(4n+4){background:var(--t4);color:var(--t4i)}
+html[data-skin]:not([data-skin=classic]) .tags .tag.t{background:var(--btn);color:var(--btnink)}
+html[data-skin]:not([data-skin=classic]) .tags .tag.nt{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+html[data-skin]:not([data-skin=classic]) .tags .tag.tp{background:var(--grad);color:var(--topink)}
+html[data-skin]:not([data-skin=classic]) :is(.hint,.sel,.meta2,.ttl,.res-head p,.ph p,.box p){color:var(--muted)}
+html[data-skin]:not([data-skin=classic]) .ttl b,html[data-skin]:not([data-skin=classic]) .sel b{color:var(--ink)}
+html[data-skin]:not([data-skin=classic]) .stat b{background:var(--numgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-skin]:not([data-skin=classic]) .bt i{background:var(--btn)}
+html[data-skin]:not([data-skin=classic]) .mbar{background:var(--panel);backdrop-filter:blur(10px);border-color:var(--line)}
+html[data-skin]:not([data-skin=classic]) .favrow,html[data-skin]:not([data-skin=classic]) .queue{border-color:var(--line)}
+html[data-skin]:not([data-skin=classic]) .lpf{fill:var(--inp)}
+html[data-skin]:not([data-skin=classic]) .tabs .palb{background:var(--inp);border-color:var(--line);color:var(--ink)}
+html[data-skin]:not([data-skin=classic]) code{color:var(--ink)}
+.skins{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+.skins .sk{width:30px;height:30px;border-radius:50%;border:2px solid #ffffffb0;cursor:pointer;padding:0;box-shadow:0 2px 8px #0003}
+.skins .sk[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+.skins .skl{font-size:13px;opacity:.9;margin-right:2px}
+@media(max-width:900px){.skins{justify-content:flex-start}}
+
 .tri{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:10px;background:var(--card)}
 .trih{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;color:var(--muted)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
@@ -248,9 +306,10 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
       <p>Adobe Stock sitemap-এর আর আমার যোগ করা AI-বান্ধব ক্যাটাগরি মিলিয়ে মোট 67টা ক্যাটাগরি, 1290টা টপিক। টপিক বাছুন, আপনার নিয়ম মেনে বিস্তারিত প্রম্পট তৈরি হবে।</p>
       <span class="offl" id="offl" hidden></span>
     </div>
-    <div class="rules-mini" aria-label="সব প্রম্পটে যুক্ত নিয়ম">
+    <div class="hright"><div class="rules-mini" aria-label="সব প্রম্পটে যুক্ত নিয়ম">
       <span>মুখ দেখা যাবে না</span><span>ল্যাপটপে লোগো নেই</span><span>ফোন শুধু সামনে থেকে</span><span>পরিষ্কার লাইন ও আইকন</span><span>৮০% প্রম্পটে টপিকের নাম</span>
     </div>
+      <div class="skins" id="skins" role="group" aria-label="থিম"><span class="skl">থিম:</span><button class="sk" data-skin="neon" title="নিয়ন গ্লাস" style="background:linear-gradient(135deg,#22d3ee,#8b5cf6,#f97316)"></button><button class="sk" data-skin="sunset" title="সানসেট" style="background:linear-gradient(135deg,#f8566a,#fb923c,#fbbf24)"></button><button class="sk" data-skin="fresh" title="ফ্রেশ টিল" style="background:linear-gradient(135deg,#5eead4,#38bdf8,#ff6b4a)"></button><button class="sk" data-skin="navy" title="নেভি গোল্ড" style="background:linear-gradient(135deg,#0a1324 45%,#e8b65a 46%,#22d3ee)"></button><button class="sk" data-skin="classic" title="ক্লাসিক" style="background:linear-gradient(135deg,#4fb3e8,#fff 60%,#ff7a1a)"></button></div></div>
   </div>
 </header>
 <nav class="tabs" id="tabs" aria-label="সেকশন">
@@ -1487,6 +1546,7 @@ function palFill(){
   const q=$('palIn').value.trim().toLowerCase(),I=[];
   Object.entries(TABN).forEach(([k,v])=>{if(!q||v.toLowerCase().includes(q)||k.includes(q))I.push(['সেকশন',v,()=>{location.hash=k}])});
   [['প্রম্পট বানাও',()=>{location.hash='gen';run()}],['সব প্রম্পট কপি',()=>$('copyAll').click()],['সব সুইচ বন্ধ',()=>$('allOff').click()],['নতুন ভ্যারিয়েশন',()=>run()]].forEach(a=>{if(!q||a[0].toLowerCase().includes(q))I.push(['কাজ',a[0],a[1]])});
+  Object.entries({neon:'নিয়ন গ্লাস',sunset:'সানসেট',fresh:'ফ্রেশ টিল',navy:'নেভি গোল্ড',classic:'ক্লাসিক'}).forEach(([k,v])=>{if(!q||('থিম '+v).toLowerCase().includes(q)||'theme'.includes(q))I.push(['থিম',v,()=>setSkin(k)])});
   BUILTIN.concat(PRE).forEach(p=>{if(!q||p.name.toLowerCase().includes(q))I.push(['কাজের মোড',p.name,()=>{location.hash='gen';applyPreset(p.s)}])});
   if(q){ALL.filter(x=>x.l.includes(q)).slice(0,25).forEach(x=>I.push(['টপিক',x.t,()=>goGen(x.t)]));if(!ALL.some(x=>x.l===q))I.push(['নিজের টপিক',$('palIn').value.trim(),()=>goGen($('palIn').value.trim())])}
   PAL_ITEMS=I.slice(0,40);PAL_SEL=0;palDraw();
@@ -1505,6 +1565,10 @@ document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
 $('mbGo').addEventListener('click',()=>run());
 $('mbCopy').addEventListener('click',e=>$('copyAll').click());
 
+const SKN={neon:'নিয়ন গ্লাস',sunset:'সানসেট',fresh:'ফ্রেশ টিল',navy:'নেভি গোল্ড',classic:'ক্লাসিক'},SKC={neon:'#8b5cf6',sunset:'#f8566a',fresh:'#38bdf8',navy:'#0a1324',classic:'#4fb3e8'};
+function setSkin(v){if(!SKN[v])v='neon';document.documentElement.dataset.skin=v;LS.set('sps-skin',v);document.querySelectorAll('#skins .sk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===v));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKC[v]}
+$('skins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b)setSkin(b.dataset.skin)});
+setSkin(LS.get('sps-skin','neon'));
 renderMode();renderTri();renderPresets();renderRules();renderQueue();renderSec();renderCats();renderTopics();renderHist();make();
 serBar();route();
 }
