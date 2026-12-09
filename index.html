@@ -394,6 +394,7 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
       <div>
         <h2 id="rt">SEO</h2>
         <p id="rs"></p>
+        <div id="crowd" class="sc warn" hidden style="margin-top:8px"></div>
       </div>
       <div class="acts">
         <button class="btn solid" id="copyAll">সব কপি করুন</button>
@@ -853,8 +854,12 @@ function genGeneral(){
 function genOne(){(st.mode==='icon'?genIcon:st.mode==='gen'?genGeneral:genHolo)();const n=out.length;out.forEach((o,i)=>{o.topic=o.topic||st.topic;if(st.ab&&!SER())o.tags.push(['ab',abIdx(i,n)?'B':'A'])})}
 function make(){if(st.multi&&st.queue.length)makeMulti();else genOne();render()}
 
+const CROWD=[[/paint splat|ink splash|splatter|splash/i,'পেইন্ট বা কালির ছিটা'],[/watercolou?r (background|texture|wash)/i,'ওয়াটারকালার ব্যাকগ্রাউন্ড'],[/bokeh/i,'বোকেহ'],[/gradient/i,'গ্রেডিয়েন্ট'],[/marble/i,'মার্বেল টেক্সচার'],[/paper texture|grunge|old paper/i,'কাগজ বা গ্রাঞ্জ টেক্সচার'],[/wood(en)? (texture|background)/i,'কাঠের টেক্সচার'],[/abstract (background|wave|lines)/i,'অ্যাবস্ট্র্যাক্ট ব্যাকগ্রাউন্ড'],[/smoke|glitter|confetti|bubbles?/i,'ধোঁয়া, গ্লিটার বা কনফেটি'],[/brush ?stroke/i,'ব্রাশ স্ট্রোক'],[/mandala/i,'মান্ডালা'],[/geometric pattern|seamless pattern/i,'সাধারণ প্যাটার্ন']];
+function crowdWarn(){const t=st.multi&&st.queue.length?st.queue.join(' | '):st.topic,h=CROWD.find(c=>c[0].test(t)),el=$('crowd');if(!el)return;
+  if(!h){el.hidden=true;return}el.hidden=false;
+  el.innerHTML=`<b>ভিড়ের টপিক: ${h[1]}।</b> Adobe-এ এমন ছবি অনেক আছে, তাই "Similar content" রিজেকশন বেশি হয়। আলাদা কম্পোজিশন, অপ্রত্যাশিত রঙ আর নির্দিষ্ট ব্যবহার (যেমন কার্ড, প্যাকেজিং, ব্যানার) দিন। একই সেট থেকে মাত্র ২–৩টা বাছাই করে জমা দিন। ${RULES.on.unique?'<span class="sc ok" style="display:inline-block;padding:2px 8px">✓ "আলাদা ধাঁচ" নিয়ম চালু</span>':'<button class="btn sm" id="crowdOn">"আলাদা ধাঁচ" নিয়ম চালু করো</button>'}`}
 function render(){
-  $('rt').textContent=st.topic;
+  $('rt').textContent=st.topic;crowdWarn();
   $('rs').textContent=`${MODEBN[st.mode]} · ${st.n}টা প্রম্পট · ${ntCount?`${ntCount}টায় টপিকের নাম আছে, ${st.n-ntCount}টায় নেই`:'কোনোটায় লেখা নেই'}`;
   $('kw').textContent=kwText;$('neg').textContent=negText;
   $('go').textContent=`${st.n}টা প্রম্পট বানাও`;
@@ -1008,7 +1013,7 @@ $('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');i
 const CK=[
 ['AI ডিসক্লোজার',['প্রতিটা ছবিতে "Created using generative AI tools" টিক দিয়েছি','কাল্পনিক মানুষ বা জায়গা থাকলে "People and Property are fictional" টিক দিয়েছি','AI দিয়ে বানানো ছবি ফটো নয়, Illustrations হিসেবে জমা দিচ্ছি','টাইটেলে "generative AI" শব্দ বা প্রম্পটের প্যারামিটার (--ar ইত্যাদি) নেই','যে AI টুল ব্যবহার করেছি, তার শর্তে কমার্শিয়াল বিক্রির অনুমতি আছে']],
 ['IP ও ট্রেডমার্ক',['প্রম্পট, টাইটেল বা কিওয়ার্ডে কোনো শিল্পী, আসল মানুষ বা কাল্পনিক চরিত্রের নাম নেই','কোনো ব্র্যান্ড, লোগো বা কপিরাইটেড কাজের উল্লেখ নেই','ল্যাপটপ, ফোন বা অন্য জিনিসে কোনো লোগো বা নাম দেখা যাচ্ছে না','সরকারি সংস্থার নাম নেই, আর ছবিকে আসল খবরের ঘটনা বলে দাবি করিনি','আসল পরিচিত ভবন বা জায়গার নাম টাইটেলে দিইনি']],
-['কোয়ালিটি',['হাত, আঙুল আর শরীরের গঠন ঠিক আছে, কোনো বিকৃতি নেই','ছবিতে ভাঙা বা ভুল বানানের লেখা, ওয়াটারমার্ক বা সিগনেচার নেই','হলোগ্রাম আর আইকনের লাইন পরিষ্কার, কোনো আর্টিফ্যাক্ট নেই','মূল বিষয় শার্প ফোকাসে: 100% জুমে ঘোলা, নরম বা মোশন ব্লার নেই','upscale ৬–৮MP-এর বেশি করিনি, তাই artifact বাড়েনি','ছবি কমপক্ষে 4MP, JPEG, sRGB আর 45MB-এর কম','100% জুম করে নয়েজ, ঘোলা ভাব বা অদ্ভুত টেক্সচার দেখেছি']],
+['কোয়ালিটি',['হাত, আঙুল আর শরীরের গঠন ঠিক আছে, কোনো বিকৃতি নেই','কোনো বাড়তি, ঝাপসা বা স্বচ্ছ হাত নেই; কিবোর্ডের কি গলে যায়নি','ছবিতে ভাঙা বা ভুল বানানের লেখা, ওয়াটারমার্ক বা সিগনেচার নেই','হলোগ্রাম আর আইকনের লাইন পরিষ্কার, কোনো আর্টিফ্যাক্ট নেই','মূল বিষয় শার্প ফোকাসে: 100% জুমে ঘোলা, নরম বা মোশন ব্লার নেই','upscale ৬–৮MP-এর বেশি করিনি, তাই artifact বাড়েনি','ছবি কমপক্ষে 4MP, JPEG, sRGB আর 45MB-এর কম','100% জুম করে নয়েজ, ঘোলা ভাব বা অদ্ভুত টেক্সচার দেখেছি']],
 ['একই রকম কনটেন্ট',['একই প্রম্পটের অনেক ভ্যারিয়েশন জমা দিচ্ছি না, সেরা ১–২টা বেছেছি','প্রতিটা ছবি আলাদা কিছু দিচ্ছে: আলাদা বিষয়, কম্পোজিশন বা রঙ']],
 ['মেটাডেটা',['টাইটেল ৭০ অক্ষরের মধ্যে, কমা ছাড়া, মূল বিষয় বর্ণনা করছে','কিওয়ার্ড ৫০টার কম, সবচেয়ে গুরুত্বপূর্ণগুলো প্রথম ১০টায়','সব মেটাডেটা ইংরেজিতে, আর ছবির সাথে মেলে','ঠিক ক্যাটাগরি বেছেছি']],
 ['বিক্রি বাড়ানো',['ছবিতে লেখার জন্য ফাঁকা জায়গা (copy space) আছে','নির্দিষ্ট ব্যবহারের কথা ভেবে বানিয়েছি: ব্যানার, পোস্ট, স্লাইড বা পোস্টার','মানুষ থাকলে বিভিন্ন গায়ের রঙের হাত ও শরীর ব্যবহার করেছি','ভালো বিক্রি হওয়া টপিকে নতুন কম্পোজিশন বা ফরম্যাটে আলাদা ছবি বানাই, একই ছবির কপি নয়','ছবি বাস্তব আর বিশ্বাসযোগ্য, অতিরিক্ত চকচকে "AI লুক" নেই','১০–২০টা আলাদা টপিকের সিরিজ বা সেট হিসেবে জমা দিচ্ছি','কিওয়ার্ডের প্রথম ১০টা ছবির মূল বিষয় আর ব্যবহার বর্ণনা করে']]];
@@ -1158,7 +1163,7 @@ $('srList').addEventListener('click',e=>{const on=e.target.closest('[data-on]'),
 /* ---------- G: tracker ---------- */
 const TST=[['planned','পরিকল্পনা'],['generated','ছবি বানানো'],['submitted','জমা দেওয়া'],['accepted','অ্যাকসেপ্ট'],['rejected','রিজেক্ট'],['sold','বিক্রি হয়েছে']];
 const RSN=[['','—'],['quality','কোয়ালিটি / টেকনিক্যাল'],['similar','অনেক কাছাকাছি (Similar)'],['ip','IP / ট্রেডমার্ক'],['meta','টাইটেল বা কিওয়ার্ড'],['ailabel','AI লেবেল'],['release','রিলিজ দরকার'],['other','অন্যান্য']];
-const FIX={quality:'আরও পরিষ্কার জেনারেশন নিন, হাত আর লাইন 100% জুমে দেখুন, upscale করুন, আর্টিফ্যাক্ট সরান।',similar:'একই টপিকে সম্পূর্ণ ভিন্ন কম্পোজিশন বা রঙ নিন। একই প্রম্পটের ভ্যারিয়েশন আর দেবেন না।',ip:'লোগো, ব্র্যান্ড, চরিত্র বা ডিভাইসের নাম সরিয়ে নতুন করে বানান। স্ক্যানার দিয়ে টাইটেল চেক করুন।',meta:'টাইটেল ৭০ অক্ষরের মধ্যে, কমা ছাড়া, ছবির সাথে মিলিয়ে লিখুন। অপ্রাসঙ্গিক কিওয়ার্ড বাদ দিন।',ailabel:'"Created using generative AI tools" টিক দিয়ে আবার জমা দিন।',release:'চেনা যায় এমন মানুষ বা জায়গা বাদ দিয়ে নতুন করে বানান।',other:'রিজেকশনের বার্তা পড়ে চেকলিস্ট মিলিয়ে নিন।'};
+const FIX={quality:'আরও পরিষ্কার জেনারেশন নিন, হাত আর লাইন 100% জুমে দেখুন, upscale করুন, আর্টিফ্যাক্ট সরান।',similar:'একই টপিকে সম্পূর্ণ ভিন্ন কম্পোজিশন বা রঙ নিন। একই প্রম্পটের ভ্যারিয়েশন আর দেবেন না। ভিড়ের টপিকে (পেইন্ট স্প্ল্যাটার, ওয়াটারকালার, বোকেহ) "আলাদা ধাঁচ" নিয়ম চালু করুন আর সেট থেকে ২–৩টা সেরা বাছুন।',ip:'লোগো, ব্র্যান্ড, চরিত্র বা ডিভাইসের নাম সরিয়ে নতুন করে বানান। স্ক্যানার দিয়ে টাইটেল চেক করুন।',meta:'টাইটেল ৭০ অক্ষরের মধ্যে, কমা ছাড়া, ছবির সাথে মিলিয়ে লিখুন। অপ্রাসঙ্গিক কিওয়ার্ড বাদ দিন।',ailabel:'"Created using generative AI tools" টিক দিয়ে আবার জমা দিন।',release:'চেনা যায় এমন মানুষ বা জায়গা বাদ দিয়ে নতুন করে বানান।',other:'রিজেকশনের বার্তা পড়ে চেকলিস্ট মিলিয়ে নিন।'};
 let TK=LS.get('sps-track',[]);
 const saveTk=()=>LS.set('sps-track',TK);
 function renderTk(){
@@ -1283,8 +1288,13 @@ $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-pb],[d
 const RBUILT=[['nopeople','মানুষ থাকবে না (হলোগ্রাম মোডে নয়)','No people, no hands and no human body parts anywhere in the image.',['gen','icon']],
  ['white','শুধু সাদা ব্যাকগ্রাউন্ড','Use a plain pure white background.'],['warm','উষ্ণ রঙ','Use a warm color palette of reds, oranges and golden yellows.'],
  ['cool','ঠান্ডা রঙ','Use a cool color palette of blues, teals and soft greens.'],['minimal','মিনিমাল','Keep the design minimal with few elements and lots of breathing room.'],
+ ['hands','হাত-আঙুল নিখুঁত (হলোগ্রাম)','Anatomically correct hands: only the person\'s own two hands, each with five solid, opaque fingers, no extra, ghost or semi-transparent hands, and fingers never merging into the hologram.',['holo']],
+ ['nokb','কিবোর্ড ফ্রেমের বাইরে বা ঝাপসা','Keep any keyboard out of the frame or softly out of focus in the background, never in sharp detail.',['holo']],
+ ['cleanbg','পরিষ্কার মসৃণ ব্যাকগ্রাউন্ড','Perfectly clean, smooth background with no paper texture, no grain, no noise and no stains.',['gen','icon']],
+ ['unique','আলাদা ধাঁচ (Similar রিজেকশন এড়াতে)','Make it clearly different from the common stock versions of this subject: an unusual composition, an unexpected color combination and one specific real-world use or story.'],
  ['premium','প্রিমিয়াম লুক','Give it a premium, luxury look with refined details.'],['kids','শিশুদের উপযোগী','Friendly, cheerful style suitable for children.']];
 let RULES=LS.get('sps-rules',{on:{},custom:[]});
+if(!RULES.v6){RULES.v6=1;if(RULES.on.hands===undefined)RULES.on.hands=true;LS.set('sps-rules',RULES)}
 function rulesText(mode){
   const t=[];RBUILT.forEach(r=>{if(RULES.on[r[0]]&&(!r[3]||r[3].includes(mode)))t.push(r[2])});
   RULES.custom.forEach(c=>{if(RULES.on[c.id])t.push(c.t.replace(/[.\s]*$/,'.'))});
@@ -1295,6 +1305,7 @@ function renderRules(){
   $('rulesList').innerHTML=RBUILT.map(r=>row(r[0],r[1])).join('')+RULES.custom.map(c=>row(c.id,c.t,1)).join('');
   const n=Object.values(RULES.on).filter(Boolean).length;$('rulesBox').querySelector('summary').textContent=`আমার নিয়ম${n?` (${n}টা চালু)`:''} · চালু করলে সব প্রম্পটে যোগ হবে`;
 }
+document.addEventListener('click',e=>{if(e.target.id!=='crowdOn')return;RULES.on.unique=true;LS.set('sps-rules',RULES);renderRules();make()});
 $('rulesList').addEventListener('change',e=>{const c=e.target.closest('[data-rule]');if(!c)return;RULES.on[c.dataset.rule]=c.checked;LS.set('sps-rules',RULES);renderRules();make()});
 $('rulesList').addEventListener('click',e=>{const d=e.target.closest('[data-rdel]');if(!d)return;e.preventDefault();RULES.custom=RULES.custom.filter(c=>c.id!==d.dataset.rdel);delete RULES.on[d.dataset.rdel];LS.set('sps-rules',RULES);renderRules();make()});
 $('ruleAdd').addEventListener('click',()=>{const t=$('ruleNew').value.trim();if(!t)return;const id='c'+Date.now().toString(36);RULES.custom.push({id,t});RULES.on[id]=true;LS.set('sps-rules',RULES);$('ruleNew').value='';renderRules();make()});
@@ -1447,18 +1458,25 @@ async function analyseImg(file){
   const d=cx.getImageData(0,0,s,s).data,g=new Float32Array(s*s);for(let i=0;i<s*s;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
   let sum=0,sq=0,cnt=0;for(let y=1;y<s-1;y++)for(let x=1;x<s-1;x++){const k=y*s+x,v=-4*g[k]+g[k-1]+g[k+1]+g[k-s]+g[k+s];sum+=v;sq+=v*v;cnt++}
   const sharp=cnt?sq/cnt-(sum/cnt)**2:0;
+  let noise=0;{const ns=Math.min(512,w,h),nc=document.createElement('canvas');nc.width=ns;nc.height=ns;const nx=nc.getContext('2d',{willReadFrequently:true});
+   for(const fx of [.2,.5,.8]){nx.drawImage(img,Math.max(0,Math.min(w-ns,fx*w-ns/2)),(h-ns)/2,ns,ns,0,0,ns,ns);const nd=nx.getImageData(0,0,ns,ns).data,G=new Float32Array(ns*ns),I=new Float64Array((ns+1)*(ns+1));
+    for(let i=0;i<ns*ns;i++)G[i]=.299*nd[i*4]+.587*nd[i*4+1]+.114*nd[i*4+2];
+    for(let y=0;y<ns;y++){let r=0;for(let x=0;x<ns;x++){r+=G[y*ns+x];I[(y+1)*(ns+1)+x+1]=I[y*(ns+1)+x+1]+r}}
+    const B=(x,y)=>(I[(y+3)*(ns+1)+x+3]-I[(y-2)*(ns+1)+x+3]-I[(y+3)*(ns+1)+x-2]+I[(y-2)*(ns+1)+x-2])/25;
+    const hist=new Uint32Array(401);let n=0,tot=0;for(let y=3;y<ns-4;y+=2)for(let x=3;x<ns-4;x+=2){tot++;const b=B(x,y),gr=Math.abs(B(x+1,y)-b)+Math.abs(B(x,y+1)-b);if(gr<.8){hist[Math.min(400,Math.round(Math.abs(G[y*ns+x]-b)*20))]++;n++}}
+    if(n>tot*.3){let c=0,k=0;for(;k<401;k++){c+=hist[k];if(c>=n/2)break}const mad=1.4826*k/20;if(mad>noise)noise=mad}}}
   const hc=document.createElement('canvas');hc.width=9;hc.height=8;const hx=hc.getContext('2d',{willReadFrequently:true});hx.drawImage(img,0,0,9,8);const hd=hx.getImageData(0,0,9,8).data,bits=[];
   for(let y=0;y<8;y++)for(let x=0;x<8;x++){const a=(y*9+x)*4,b=(y*9+x+1)*4;bits.push((hd[a]+hd[a+1]+hd[a+2])>(hd[b]+hd[b+1]+hd[b+2])?1:0)}
-  return{file,url,w,h,mp:w*h/1e6,mb:file.size/1e6,jpeg:/jpe?g$/i.test(file.name)||file.type==='image/jpeg',icc,srgb,other:p3||argb,sharp,hash:bits};
+  return{file,url,w,h,mp:w*h/1e6,mb:file.size/1e6,jpeg:/jpe?g$/i.test(file.name)||file.type==='image/jpeg',icc,srgb,other:p3||argb,sharp,hash:bits,noise};
 }
 function natCmp(a,b){return a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})}
 function imgRows(){
   const f=fnames(),sim=new Map();
   for(let i=0;i<IMG.length;i++)for(let j=i+1;j<IMG.length;j++){let d=0;for(let k=0;k<64;k++)if(IMG[i].hash[k]!==IMG[j].hash[k])d++;if(d<=8){(sim.get(i)||sim.set(i,[]).get(i)).push(j+1);(sim.get(j)||sim.set(j,[]).get(j)).push(i+1)}}
   return IMG.map((m,i)=>{const o=out[i],ext=m.jpeg?'jpg':(m.file.name.split('.').pop()||'jpg').toLowerCase(),name=o?f[i].replace(/\.[a-z0-9]+$/,'.'+ext):'';const bad=[],warn=[];
-    if(m.mp<4)bad.push('4MP-এর কম');if(m.mp>100)bad.push('100MP-এর বেশি');if(m.mb>45)bad.push('45MB-এর বেশি');if(!m.jpeg)warn.push('JPEG নয়');
+    if(m.mp<4)bad.push('4MP-এর কম ('+m.mp.toFixed(1)+'MP): Colab upscaler দিয়ে ৬–৮MP করুন');if(m.mp>100)bad.push('100MP-এর বেশি');if(m.mb>45)bad.push('45MB-এর বেশি');if(!m.jpeg)warn.push('JPEG নয়');
     const info=[];if(m.other)warn.push('sRGB নয়: AI টুল বা এডিটরে sRGB-তে এক্সপোর্ট করুন');else if(!m.icc){if(m.jpeg)info.push('sRGB প্রোফাইল ZIP-এ যোগ হবে');else warn.push('কালার প্রোফাইল নেই')}
-    if(m.mp>8.5)warn.push('৮MP-এর বেশি, artifact দেখুন');if(m.sharp<40)warn.push('নরম লাগতে পারে');if(sim.get(i))warn.push('#'+sim.get(i).join(', #')+' এর মতো');if(!o)warn.push('প্রম্পট নেই');
+    if(m.mp>8.5)warn.push('৮MP-এর বেশি, artifact দেখুন');if(m.sharp<40)warn.push('নরম লাগতে পারে');if(m.noise>=.8)warn.push('ফাঁকা অংশে noise বা দানা: 100% জুমে দেখুন, ব্যাকগ্রাউন্ড মসৃণ করুন');if(sim.get(i))warn.push('#'+sim.get(i).join(', #')+' এর মতো');if(!o)warn.push('প্রম্পট নেই');
     return{m,o,name,bad,warn,info}});
 }
 function renderImages(){
