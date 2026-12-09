@@ -1415,6 +1415,14 @@ $('mvCancel').addEventListener('click',()=>{MV=null;renderMy()});
 $('myExport').addEventListener('click',e=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const csv2='Category,Topic,Mode\n'+MY.flatMap(c=>c.items.map(t=>[c.n,t,c.mode].map(q).join(','))).join('\n');if(!dl('my-categories.csv','﻿'+csv2,'text/csv;charset=utf-8'))copy(csv2,e.currentTarget)});
 
 /* ---------- images: check, similar, rename ZIP ---------- */
+const SRGB_ICC=Uint8Array.from(atob('AAACTGxjbXMEQAAAbW50clJHQiBYWVogB+oADAAJABAADQARYWNzcEFQUEwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y1sY21zAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALZGVzYwAAAQgAAAA2Y3BydAAAAUAAAABMd3RwdAAAAYwAAAAUY2hhZAAAAaAAAAAsclhZWgAAAcwAAAAUYlhZWgAAAeAAAAAUZ1hZWgAAAfQAAAAUclRSQwAAAggAAAAgZ1RSQwAAAggAAAAgYlRSQwAAAggAAAAgY2hybQAAAigAAAAkbWx1YwAAAAAAAAABAAAADGVuVVMAAAAaAAAAHABzAFIARwBCACAAYgB1AGkAbAB0AC0AaQBuAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAADAAAAAcAE4AbwAgAGMAbwBwAHkAcgBpAGcAaAB0ACwAIAB1AHMAZQAgAGYAcgBlAGUAbAB5WFlaIAAAAAAAAPbWAAEAAAAA0y1zZjMyAAAAAAABDEIAAAXe///zJQAAB5MAAP2Q///7of///aIAAAPcAADAblhZWiAAAAAAAABvoAAAOPUAAAOQWFlaIAAAAAAAACSfAAAPhAAAtsNYWVogAAAAAAAAYpcAALeHAAAY2XBhcmEAAAAAAAMAAAACZmYAAPKnAAANWQAAE9AAAApbY2hybQAAAAAAAwAAAACj1wAAVHsAAEzNAACZmgAAJmYAAA9c'),c=>c.charCodeAt(0));
+async function withSrgb(file){ // embed sRGB ICC profile into a JPEG without re-encoding (pixels untouched)
+  const u=new Uint8Array(await file.arrayBuffer());if(u[0]!==0xFF||u[1]!==0xD8)return file;
+  let pos=2;if(u[2]===0xFF&&u[3]===0xE0)pos=4+((u[4]<<8)|u[5]);
+  const head=new TextEncoder().encode('ICC_PROFILE\0'),len=2+head.length+2+SRGB_ICC.length,seg=new Uint8Array(2+len);
+  seg.set([0xFF,0xE2,(len>>8)&255,len&255]);seg.set(head,4);seg.set([1,1],4+head.length);seg.set(SRGB_ICC,6+head.length);
+  return new Blob([u.slice(0,pos),seg,u.slice(pos)],{type:'image/jpeg'});
+}
 let IMG=[];
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
@@ -1448,16 +1456,16 @@ function imgRows(){
   for(let i=0;i<IMG.length;i++)for(let j=i+1;j<IMG.length;j++){let d=0;for(let k=0;k<64;k++)if(IMG[i].hash[k]!==IMG[j].hash[k])d++;if(d<=8){(sim.get(i)||sim.set(i,[]).get(i)).push(j+1);(sim.get(j)||sim.set(j,[]).get(j)).push(i+1)}}
   return IMG.map((m,i)=>{const o=out[i],ext=m.jpeg?'jpg':(m.file.name.split('.').pop()||'jpg').toLowerCase(),name=o?f[i].replace(/\.[a-z0-9]+$/,'.'+ext):'';const bad=[],warn=[];
     if(m.mp<4)bad.push('4MP-এর কম');if(m.mp>100)bad.push('100MP-এর বেশি');if(m.mb>45)bad.push('45MB-এর বেশি');if(!m.jpeg)warn.push('JPEG নয়');
-    if(m.other)warn.push('sRGB নয়');else if(!m.icc)warn.push('কালার প্রোফাইল নেই (sRGB ধরা হলো)');
+    const info=[];if(m.other)warn.push('sRGB নয়: AI টুল বা এডিটরে sRGB-তে এক্সপোর্ট করুন');else if(!m.icc){if(m.jpeg)info.push('sRGB প্রোফাইল ZIP-এ যোগ হবে');else warn.push('কালার প্রোফাইল নেই')}
     if(m.mp>8.5)warn.push('৮MP-এর বেশি, artifact দেখুন');if(m.sharp<40)warn.push('নরম লাগতে পারে');if(sim.get(i))warn.push('#'+sim.get(i).join(', #')+' এর মতো');if(!o)warn.push('প্রম্পট নেই');
-    return{m,o,name,bad,warn}});
+    return{m,o,name,bad,warn,info}});
 }
 function renderImages(){
   if(!IMG.length){$('imTbl').innerHTML='';$('imSum').textContent='';return}
   const R=imgRows(),ok=R.filter(r=>!r.bad.length&&!r.warn.length).length,bad=R.filter(r=>r.bad.length).length;
   $('imSum').innerHTML=`<span class="st now">✓ ঠিক আছে ${ok}টা</span> <span class="st last">সতর্কতা ${R.length-ok-bad}টা</span> <span class="st late">✕ সমস্যা ${bad}টা</span> · জেনারেটরের ব্যাচ: ${esc(st.multi?st.queue.length+'টা টপিক':st.topic)}, ${out.length}টা প্রম্পট`;
   $('imTbl').className='tbl stack';
-  $('imTbl').innerHTML=`<thead><tr><th>#</th><th>ছবি</th><th>নতুন নাম ও টাইটেল</th><th class="r">মাপ</th><th class="r">শার্পনেস</th><th>অবস্থা</th><th></th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${i+1}</td><td><img src="${r.m.url}" alt="" class="thumb"><div class="meta2">${esc(r.m.file.name)}</div></td><td>${r.o?`<code>${esc(r.name)}</code><div class="meta2">${esc(adobeTitle(r.o.title))}</div>`:'—'}</td><td class="r">${r.m.w}×${r.m.h}<br>${r.m.mp.toFixed(1)}MP · ${r.m.mb.toFixed(1)}MB</td><td class="r">${Math.round(r.m.sharp)}</td><td>${r.bad.map(x=>`<div class="sc bad">✕ ${x}</div>`).join('')}${r.warn.map(x=>`<div class="sc warn">! ${x}</div>`).join('')}${!r.bad.length&&!r.warn.length?'<div class="sc ok">✓ ঠিক আছে</div>':''}</td><td><button class="btn sm" data-up="${i}" aria-label="উপরে">▲</button><button class="btn sm" data-dn="${i}" aria-label="নিচে">▼</button><button class="btn sm" data-rm="${i}" aria-label="সরান">✕</button></td></tr>`).join('')}</tbody>`;
+  $('imTbl').innerHTML=`<thead><tr><th>#</th><th>ছবি</th><th>নতুন নাম ও টাইটেল</th><th class="r">মাপ</th><th class="r">শার্পনেস</th><th>অবস্থা</th><th></th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${i+1}</td><td><img src="${r.m.url}" alt="" class="thumb"><div class="meta2">${esc(r.m.file.name)}</div></td><td>${r.o?`<code>${esc(r.name)}</code><div class="meta2">${esc(adobeTitle(r.o.title))}</div>`:'—'}</td><td class="r">${r.m.w}×${r.m.h}<br>${r.m.mp.toFixed(1)}MP · ${r.m.mb.toFixed(1)}MB</td><td class="r">${Math.round(r.m.sharp)}</td><td>${r.bad.map(x=>`<div class="sc bad">✕ ${x}</div>`).join('')}${r.warn.map(x=>`<div class="sc warn">! ${x}</div>`).join('')}${!r.bad.length&&!r.warn.length?'<div class="sc ok">✓ ঠিক আছে</div>':''}${r.info.map(x=>`<div class="sc ok">✓ ${x}</div>`).join('')}</td><td><button class="btn sm" data-up="${i}" aria-label="উপরে">▲</button><button class="btn sm" data-dn="${i}" aria-label="নিচে">▼</button><button class="btn sm" data-rm="${i}" aria-label="সরান">✕</button></td></tr>`).join('')}</tbody>`;
   const hs=[...$('imTbl').querySelectorAll('thead th')].map(t=>t.textContent);$('imTbl').querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=hs[i]||''));
 }
 RENDER.images=renderImages;
@@ -1482,7 +1490,8 @@ $('imZip').addEventListener('click',async()=>{
   if(!IMG.length){$('imMsg').textContent='আগে ছবি যোগ করুন।';return}
   const R=imgRows().filter(r=>r.o);if(!R.length){$('imMsg').textContent='জেনারেটরে আগে প্রম্পট বানান, তারপর ছবি মেলান।';return}
   $('imMsg').textContent='ZIP তৈরি হচ্ছে…';
-  const z=await makeZip([...R.map(r=>({name:r.name,data:r.m.file})),{name:'adobe-stock-metadata.csv',data:'﻿'+imgCsv(R)}]);
+  const files=[];for(const r of R)files.push({name:r.name,data:(r.m.jpeg&&!r.m.icc&&!r.m.other)?await withSrgb(r.m.file):r.m.file});
+  const z=await makeZip([...files,{name:'adobe-stock-metadata.csv',data:'﻿'+imgCsv(R)}]);
   let framed=true;try{framed=window.self!==window.top}catch(e){}
   if(framed){$('imMsg').textContent='এখানে ডাউনলোড বন্ধ। ইনস্টল করা অ্যাপে ZIP ডাউনলোড হবে। এখন "CSV কপি" ব্যবহার করুন।';return}
   const a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=`${slug(clean(st.multi?'batch':st.topic))}-renamed-${today()}.zip`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
