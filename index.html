@@ -344,7 +344,7 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
     <h2>সেটিংস</h2>
     <div class="opts">
       <label>সংখ্যা<select id="n"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
-      <label>AI টুল<select id="tool"><option value="mj">Midjourney</option><option value="ff">Firefly</option><option value="gen">ChatGPT / Gemini</option><option value="leo">Leonardo</option><option value="ideo">Ideogram</option><option value="bing">Designer / Bing</option></select></label>
+      <label>AI টুল<select id="tool"><option value="mj">Midjourney</option><option value="ff">Firefly</option><option value="gen">ChatGPT / Gemini</option><option value="leo">Leonardo</option><option value="ideo">Ideogram</option><option value="bing">Designer / Bing</option><option value="muse">Muse AI (Meta)</option></select></label>
       <label>সাইজ<select id="ar"><option>16:9</option><option>3:2</option><option>4:3</option><option>1:1</option><option>9:16</option><option>2:3</option><option>4:5</option><option>21:9</option></select></label>
     </div>
     <div class="presets" id="presets"></div>
@@ -1091,6 +1091,7 @@ const TL=[
 {n:'Ideogram',v:'ideo',free:'ফ্রি প্ল্যানে সীমিত জেনারেশন',best:'ছবিতে লেখা (টপিকের নাম) সবচেয়ে নির্ভুল আসে, তাই ৮০% লেখাসহ প্রম্পটের জন্য ভালো',set:['Magic Prompt বন্ধ রাখুন, অ্যাপের প্রম্পট আগে থেকেই বিস্তারিত','Style: Realistic বা Design','Aspect ratio টুলের মেনু থেকে মিলিয়ে নিন']},
 {n:'Leonardo AI',v:'leo',free:'ফ্রি প্ল্যানে দৈনিক টোকেন',best:'স্টাইল নিয়ন্ত্রণ আর Negative prompt',set:['Negative prompt বক্সে অ্যাপের Negative কপি করুন','Alchemy বা উচ্চ মানের মোড থাকলে ব্যবহার করুন','ফ্রি প্ল্যানের ছবি কমার্শিয়ালি ব্যবহার করা যায় কিনা শর্তে দেখে নিন']},
 {n:'Microsoft Designer / Bing',v:'bing',free:'ফ্রি, দৈনিক সীমা আছে',best:'দ্রুত আইডিয়া আর ইলাস্ট্রেশন',set:['লম্বা প্রম্পট অনেক সময় ছোট করে নিতে হয়','সাইজ স্কয়ার আসলে পরে ক্রপ করুন','কমার্শিয়াল ব্যবহারের শর্ত দেখে নিন']},
+{n:'Muse AI (Meta)',v:'muse',free:'Meta AI অ্যাপ ও meta.ai-তে ফ্রি, সীমা আছে',best:'ছবি থেকে শুরু করে ছোট ভিডিও; একই স্টাইল বা চরিত্র ধরে সিরিজ বানাতে সুবিধা',set:['প্রম্পটের শেষে "Aspect ratio 16:9" লেখা থাকে, সেটাই রাখুন','লম্বা প্রম্পট পুরোটা পেস্ট করুন, ছোট করবেন না','ছবি বানানোর পর একই চ্যাটে "same style, new subject" লিখে সিরিজ বানান','ছবিতে কোনো ওয়াটারমার্ক বা "AI" লেবেল থাকলে Adobe-এ জমা দেবেন না','কমার্শিয়াল বিক্রির অনুমতি আছে কিনা Meta-র শর্তে দেখে নিন','ভিডিওর জন্য H · ভিডিও সেকশনের প্রম্পট ব্যবহার করুন']},
 {n:'Midjourney',v:'mj',free:'ফ্রি প্ল্যান নেই',best:'সবচেয়ে শৈল্পিক আর ধারাবাহিক স্টাইল',set:['--ar দিয়ে সাইজ, --style raw দিয়ে বাস্তবধর্মী','--no দিয়ে অপ্রয়োজনীয় জিনিস বাদ','সিরিজের জন্য --seed আর --sref']}];
 function renderTl(){
   $('tlCards').innerHTML=TL.map(t=>`<article class="pcard${st.tool===t.v?' on':''}"><div class="ckhead"><h3>${t.n}</h3><span class="lv ${t.v==='mj'?'avoid':'good'}">${t.free}</span></div><p><b>কিসের জন্য ভালো:</b> ${t.best}</p><ul class="ul">${t.set.map(s=>`<li>${s}</li>`).join('')}</ul><button class="btn sm" data-tl="${t.v}">${st.tool===t.v?'এখন এটা চালু':'এই টুল বেছে নিন'}</button></article>`).join('')
