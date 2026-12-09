@@ -291,6 +291,21 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 @media(max-width:600px){.ev{flex-direction:column;align-items:flex-start}.ser{flex-direction:column}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}.stack td:empty{display:none}}
+.rdot{font-weight:600;white-space:nowrap}
+.zm[hidden]{display:none!important}
+.zm{position:fixed;inset:0;background:#000b;z-index:30;display:flex;justify-content:center;align-items:flex-start;padding:16px;overflow:auto}
+.zmbox{background:var(--card,#fff);color:var(--ink);border-radius:14px;box-shadow:0 20px 60px #0008;padding:14px;max-width:100%;width:max-content;min-width:min(520px,100%)}
+html[data-skin=neon] .zmbox,html[data-skin=navy] .zmbox{background:var(--opt)}
+.zmhead{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap}.zmhead b{word-break:break-all}
+.zmview{position:relative;overflow:hidden;max-width:calc(100vw - 60px);background:repeating-conic-gradient(#ccc 0 25%,#eee 0 50%) 0 0/16px 16px;border-radius:6px;margin:0 auto}
+.zmview img{position:absolute;left:0;top:0;max-width:none!important;max-height:none!important;image-rendering:auto}
+.zmmap{display:grid;gap:3px;margin:10px auto 0;max-width:360px}
+.zt{min-height:14px;padding:0;border:1px solid #0003;border-radius:3px;cursor:pointer;background:#fff}
+.zt.ok{background:#2fb96b}.zt.bad{background:#e0453c}.zt.empty{background:#bbb}.zt.todo{background:#fff}.zt.cur{outline:3px solid var(--or);outline-offset:1px}
+.mkimg{display:block;max-width:min(860px,100%);max-height:60vh;margin:10px auto;border-radius:8px;box-shadow:0 6px 24px #0004}
+.pfbox{margin-top:16px}
+.tdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
+.tdgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pwa{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:15px;box-shadow:0 6px 24px #0004;z-index:9;max-width:calc(100vw - 32px)}
 .pwa[hidden]{display:none}
 .pwa button{font:600 14px "Hind Siliguri",sans-serif;border:0;border-radius:8px;padding:8px 12px;min-height:40px;background:var(--or);color:#10223a;cursor:pointer}
@@ -313,6 +328,7 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
   </div>
 </header>
 <nav class="tabs" id="tabs" aria-label="সেকশন">
+  <a href="#today" data-p="today">আজ</a>
   <a href="#gen" data-p="gen">প্রম্পট জেনারেটর</a>
   <a href="#board" data-p="board">কাজের বোর্ড</a>
   <a href="#mycat" data-p="mycat">আমার ক্যাটাগরি</a>
@@ -359,6 +375,7 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
       <select id="itxt"><option value="0">লেখা ছাড়া</option><option value="all">সবগুলোতে লেখা</option></select></div>
     <p class="trinote" id="trinote"></p>
     <div class="row2"><button class="btn sm" id="allOff">সব বন্ধ</button><label class="ck2"><input type="checkbox" id="ab"> A/B টেস্ট (অর্ধেক এক স্টাইলে, অর্ধেক আরেক স্টাইলে)</label></div>
+    <label class="ck2" style="margin-top:6px"><input type="checkbox" id="vary"> ভিন্নতার ছক: প্রতিটা প্রম্পটে আলাদা ভিউ বা কম্পোজিশন, রঙ আর ব্যবহার ("Similar" রিজেকশন এড়াতে; আইকন সেটে চলে না)</label>
     <details id="rulesBox"><summary>আমার নিয়ম (চালু করলে সব প্রম্পটে যোগ হবে)</summary><div id="rulesList"></div>
       <div class="row2"><input id="ruleNew" type="text" placeholder="নিজের নিয়ম ইংরেজিতে লিখুন, যেমন: Soft pastel colors only"><button class="btn sm" id="ruleAdd">যোগ</button></div></details>
     <button class="go" id="go">10টা প্রম্পট বানাও</button>
@@ -409,6 +426,22 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
     <p class="note" id="note"></p>
   </section>
 </main>
+
+<section class="page wrap" id="p-today" hidden>
+  <div class="ph"><h2 id="tdHead">আজ</h2><p>আজকের লক্ষ্য, এখন কী বানাবেন, কোন রিজেক্ট ঠিক করবেন আর ব্যাকআপ, সব এক পাতায়।</p>
+    <div class="tdgo"><a class="btn solid" href="#gen">প্রম্পট বানাও</a><a class="btn" href="#images">ছবি চেক</a><a class="btn" href="#board">কাজের বোর্ড</a><a class="btn" href="#track">ট্র্যাকার</a></div></div>
+  <div class="stats" id="tdStats"></div>
+  <div class="tdgrid">
+    <div class="panel"><h3>এখন বানানোর সময়</h3><div class="list2" id="tdMake"></div></div>
+    <div class="panel"><h3>ঠিক করে আবার জমা দিন</h3><div class="list2" id="tdFix"></div></div>
+    <div class="panel"><h3>চলমান ব্যাচ</h3><div class="list2" id="tdRun"></div></div>
+    <div class="panel"><h3>ব্যাকআপ ও রিস্টোর</h3><div id="tdBk"></div>
+      <p class="hint">সব সেটিং, নিয়ম, নিজের ক্যাটাগরি, সিরিজ, বোর্ড, ট্র্যাকার আর পোর্টফোলিও মেমোরি একটা ফাইলে। অন্য কম্পিউটার বা ফোনে রিস্টোর করলে একই ডেটা পাবেন।</p>
+      <div class="acts"><button class="btn solid" id="tdBkBtn">পুরো ব্যাকআপ ডাউনলোড</button><button class="btn" id="tdBkCopy">ব্যাকআপ কপি</button><label class="btn filebtn">ফাইল থেকে রিস্টোর<input type="file" id="tdRestore" accept=".json,application/json"></label></div>
+      <details style="margin-top:10px"><summary>কপি করা ব্যাকআপ পেস্ট করে রিস্টোর</summary><textarea id="tdPaste" rows="3" placeholder="ব্যাকআপের লেখা এখানে পেস্ট করুন"></textarea><button class="btn" id="tdPasteGo" style="margin-top:6px">রিস্টোর</button></details>
+      <p class="hint" id="tdMsg"></p></div>
+  </div>
+</section>
 
 <section class="page wrap" id="p-plan" hidden>
   <div class="ph"><h2>মার্কেট রিসার্চ ও সিজনাল প্ল্যানিং</h2><p>সামনের ১২ মাসের উৎসব আর কবের মধ্যে আপলোড করা উচিত। ইসলামিক উৎসবের তারিখ চাঁদ দেখার উপর নির্ভর করে, তাই আনুমানিক।</p></div>
@@ -616,13 +649,30 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
   <div class="drop" id="imDrop"><p><b>ছবি এখানে টেনে আনুন</b> বা</p><label class="btn solid filebtn">ছবি বেছে নিন<input type="file" id="imFile" accept="image/jpeg,image/png,image/webp" multiple></label><p class="hint">একবারে ২০–৩০টা দিলে দুর্বল কম্পিউটারেও দ্রুত চলে</p></div>
   <div class="acts" style="margin-top:12px">
     <label class="fl inl">সাজানো<select id="imSort"><option value="name">ফাইলের নাম অনুযায়ী</option><option value="date">তৈরির সময় অনুযায়ী</option></select></label>
+    <label class="fl inl">ZIP-এ যাবে<select id="imPick"><option value="notred">🔴 বাদে সব</option><option value="green">শুধু 🟢 তৈরি</option><option value="all">সব ছবি</option></select></label>
+    <label class="ck2"><input type="checkbox" id="imResize"> ৮MP-এর বেশি হলে ৮MP-তে নামাও</label>
+    <label class="ck2"><input type="checkbox" id="imJpg"> PNG/WebP হলে JPEG বানাও</label>
+  </div>
+  <div class="acts" style="margin-top:8px">
     <button class="btn solid" id="imZip">ZIP ডাউনলোড (নতুন নাম + CSV)</button><button class="btn" id="imCsv">CSV কপি</button><button class="btn" id="imClear">সব সরান</button>
   </div>
   <p class="hint" id="imMsg"></p><div id="imSum"></div>
   <div class="scroll"><table class="tbl" id="imTbl"></table></div>
+  <div class="panel pfbox"><h3>পোর্টফোলিও মেমোরি (নিজের ছবির সাথে মিল)</h3><p class="hint" id="pfInfo"></p>
+    <div class="acts"><button class="btn" id="pfAddBatch">এই ব্যাচ পোর্টফোলিওতে যোগ</button><label class="btn filebtn">পুরোনো জমা দেওয়া ছবি যোগ<input type="file" id="pfOld" accept="image/*" multiple></label><button class="btn" id="pfClear">মুছুন</button></div>
+    <p class="hint">শুধু প্রতিটা ছবির ছোট একটা "ছাপ" এই ব্রাউজারে রাখা হয়, ছবি নয়। পুরো ব্যাকআপে এটাও থাকে।</p><p class="hint" id="pfMsg"></p></div>
+  <p class="hint">রেডি: 🟢 মানে সব চেক পাস আর 100% জুম রিভিউ শেষ। 🟡 মানে সতর্কতা আছে বা রিভিউ বাকি। 🔴 মানে জমা দেবেন না।</p>
   <p class="hint">শার্পনেস আর "একই রকম" চেক আনুমানিক। সাদামাটা ব্যাকগ্রাউন্ডে শার্পনেস স্কোর এমনিতেই কম আসে, তাই চূড়ান্ত সিদ্ধান্ত 100% জুমে নিজের চোখে দেখে নিন।</p>
 </section>
 
+<div class="zm" id="zm" hidden><div class="zmbox" role="dialog" aria-label="100% জুম রিভিউ"><div class="zmhead"><div><b id="zmT"></b><div class="meta2" id="zmP"></div></div><button class="btn sm" id="zmX" aria-label="বন্ধ">✕</button></div>
+  <div class="zmview" id="zmV"><img id="zmI" alt=""></div><div class="zmmap" id="zmMap"></div>
+  <div class="acts" style="justify-content:center;margin-top:10px"><button class="btn" id="zmPrev">◀ আগের</button><button class="btn" id="zmBad">✕ সমস্যা</button><button class="btn solid" id="zmOk">✓ ঠিক আছে</button><button class="btn solid" id="zmDone" hidden>শেষ, বন্ধ করুন</button></div>
+  <p class="hint" style="text-align:center">হাত, আঙুল, লেখা, কিনারা আর ফাঁকা অংশ দেখুন। কিবোর্ড: → বা Enter = ঠিক আছে, X = সমস্যা, ← = আগের, Esc = বন্ধ। একরঙা ফাঁকা টুকরো (ধূসর) নিজে থেকে বাদ যায়, দরকার হলে ছোট ছকে চাপ দিয়ে দেখুন।</p></div></div>
+<div class="zm" id="mk" hidden><div class="zmbox" role="dialog" aria-label="মকআপ"><div class="zmhead"><b>মকআপ প্রিভিউ</b><button class="btn sm" id="mkX" aria-label="বন্ধ">✕</button></div>
+  <div class="chips" id="mkKinds"></div><input id="mkTxt" type="text" placeholder="লেখা (ঐচ্ছিক), যেমন আপনার পোর্টফোলিওর নাম; সোশ্যাল আর কোলাজে বসবে" style="margin-top:8px">
+  <img id="mkOut" class="mkimg" alt="মকআপ"><div class="acts" style="justify-content:center"><button class="btn solid" id="mkDl">JPG ডাউনলোড</button></div>
+  <p class="hint" style="text-align:center">মকআপ শুধু ফেসবুক বা পোর্টফোলিও প্রচারের জন্য, Adobe-এ জমা দেবেন না।</p><p class="hint" id="mkMsg" style="text-align:center"></p></div></div>
 <div class="pal" id="pal" hidden><div class="palbox" role="dialog" aria-label="খুঁজুন"><input id="palIn" type="text" placeholder="টপিক, সেকশন বা কাজ খুঁজুন… (Esc বন্ধ)" autocomplete="off"><ul id="palList"></ul></div></div>
 <div class="mbar" id="mbar"><button class="btn" id="mbCopy">সব কপি</button><button class="go" id="mbGo">প্রম্পট বানাও</button></div>
 
@@ -794,7 +844,7 @@ function genHolo(){
     const inter=it.t.replace('{topic}',topic).replace(/\{He\}/g,pr.He).replace(/\{his\}/g,pr.his).replace(/\{him\}/g,pr.him);
     const txt=tset.has(i),place=PLACE[Math.floor(r()*PLACE.length)];
     let p=`${frame}. A ${pp[1]}, with ${SKIN[(i+g0*3)%SKIN.length]} skin tone visible on the hands, is ${set}. ${inter}. The hologram shows ${icons}${txt?`, with the text "${topic}" in bold, clean sans-serif letters ${place}`:''}. ${y[1]}${HPL(i)?', '+HPL(i):''}.${U?' '+U.t+'.':''} ${CLEAN} ${FACE}${it.dev?' '+DEV[it.dev]:''} No logos, no brand names, no watermark. ${txt?`The text must be spelled exactly "${topic}" and appear only once.`:'No text, letters or numbers anywhere in the image; icons only.'} Photorealistic commercial stock photo, ${LENS[i%3]}, the hands and the hologram in tack-sharp focus with crisp, clean edges, no motion blur, no soft focus, ultra detailed, 8K.`;
-    p+=rulesText('holo')+toolSfx(arFor(i),'face, logo, watermark, messy lines');
+    p=vary(p,i,'holo',!!U);p+=rulesText('holo')+toolSfx(arFor(i),'face, logo, watermark, messy lines');
     out.push({p,title:`${pp[0]} ${it.v} holographic ${topic} interface with ${ic.length?ic[0]+' and '+(ic[1]||'digital'):'digital'} icons`,kw:rankKw([topic,...twords(topic),'hologram','holographic interface',pp[0],'hand','touching','futuristic technology',...ic,...(U?U.kw:[]),...(placeFor(i)?['copy space','space for text']:[]),y[0]],[...catKw(cat),...GEN]),tags:[txt?['t','লেখা: '+topic]:['nt','লেখা নেই'],['',g==='m'?'পুরুষ':'নারী'],['',pose==='sit'?'ডেস্কে বসে':'দাঁড়িয়ে'],['',y[0]]]});
   }
   kwText=rankKw([topic,...twords(topic),'hologram','holographic interface','hand',...ic,...(U0?U0.kw:[])],[...catKw(cat),...GEN]).join(', ');
@@ -844,7 +894,7 @@ function genGeneral(){
        :`Composition: ${pick(L.comp)}. Lighting: ${pick(L.light)}. Color palette: ${pal[i%pal.length]}. Mood: ${mood[i%mood.length]}. ${pick(L.cam)}. ${L.qual} `)
       +(KS[kind]||KS.scene)+(NOPPL.includes(kind)?' ':' '+GR+' ')
       +(txt?`Include the text "${ct}" in clean, elegant, correctly spelled lettering placed in the empty space; no other text.`:TP.off?'':'No text, letters or numbers anywhere.');
-    p+=rulesText('gen')+toolSfx(kind==='pattern'?'1:1':arFor(i),'face, logo, watermark, text artifacts');
+    p=vary(p,i,'gen',!!U);p+=rulesText('gen')+toolSfx(kind==='pattern'?'1:1':arFor(i),'face, logo, watermark, text artifacts');
     out.push({p,kw:rankKw([topic,ct,...twords(topic),lab,...(pl?['copy space','space for text']:[]),...(U?U.kw:[])],[...catKw(cat),...(KK[kind]||KK.scene),...(pl?['banner','border design','text space']:[])]),title:dedupe(`${cap(topic)} ${lab}${pl?' '+PLCT[pl]:''}`),tags:[txt?['t','লেখা: '+ct]:['nt','লেখা নেই'],['',KINDBN[kind]||'ছবি'],...(pl?[['',PLCBN[pl]]]:[]),['',cap(lab)]]});
   }
   kwText=[...new Set([topic.toLowerCase(),ct.toLowerCase(),...topic.toLowerCase().split(/\s+/).filter(w=>w.length>2),...catKw(cat),...(KK[kind]||KK.scene),...(NOPLACE.includes(kind)||st.placeMode==='off'?[]:['copy space','space for text','banner','border design','text space'])])].slice(0,45).join(', ');
@@ -857,7 +907,7 @@ function make(){if(st.multi&&st.queue.length)makeMulti();else genOne();render()}
 const CROWD=[[/paint splat|ink splash|splatter|splash/i,'পেইন্ট বা কালির ছিটা'],[/watercolou?r (background|texture|wash)/i,'ওয়াটারকালার ব্যাকগ্রাউন্ড'],[/bokeh/i,'বোকেহ'],[/gradient/i,'গ্রেডিয়েন্ট'],[/marble/i,'মার্বেল টেক্সচার'],[/paper texture|grunge|old paper/i,'কাগজ বা গ্রাঞ্জ টেক্সচার'],[/wood(en)? (texture|background)/i,'কাঠের টেক্সচার'],[/abstract (background|wave|lines)/i,'অ্যাবস্ট্র্যাক্ট ব্যাকগ্রাউন্ড'],[/smoke|glitter|confetti|bubbles?/i,'ধোঁয়া, গ্লিটার বা কনফেটি'],[/brush ?stroke/i,'ব্রাশ স্ট্রোক'],[/mandala/i,'মান্ডালা'],[/geometric pattern|seamless pattern/i,'সাধারণ প্যাটার্ন']];
 function crowdWarn(){const t=st.multi&&st.queue.length?st.queue.join(' | '):st.topic,h=CROWD.find(c=>c[0].test(t)),el=$('crowd');if(!el)return;
   if(!h){el.hidden=true;return}el.hidden=false;
-  el.innerHTML=`<b>ভিড়ের টপিক: ${h[1]}।</b> Adobe-এ এমন ছবি অনেক আছে, তাই "Similar content" রিজেকশন বেশি হয়। আলাদা কম্পোজিশন, অপ্রত্যাশিত রঙ আর নির্দিষ্ট ব্যবহার (যেমন কার্ড, প্যাকেজিং, ব্যানার) দিন। একই সেট থেকে মাত্র ২–৩টা বাছাই করে জমা দিন। ${RULES.on.unique?'<span class="sc ok" style="display:inline-block;padding:2px 8px">✓ "আলাদা ধাঁচ" নিয়ম চালু</span>':'<button class="btn sm" id="crowdOn">"আলাদা ধাঁচ" নিয়ম চালু করো</button>'}`}
+  el.innerHTML=`<b>ভিড়ের টপিক: ${h[1]}।</b> Adobe-এ এমন ছবি অনেক আছে, তাই "Similar content" রিজেকশন বেশি হয়। আলাদা কম্পোজিশন, অপ্রত্যাশিত রঙ আর নির্দিষ্ট ব্যবহার (যেমন কার্ড, প্যাকেজিং, ব্যানার) দিন। একই সেট থেকে মাত্র ২–৩টা বাছাই করে জমা দিন। ${RULES.on.unique&&st.vary?'<span class="sc ok" style="display:inline-block;padding:2px 8px">✓ "আলাদা ধাঁচ" আর ভিন্নতার ছক চালু</span>':'<button class="btn sm" id="crowdOn">"আলাদা ধাঁচ" + ভিন্নতার ছক চালু করো</button>'}`}
 function render(){
   $('rt').textContent=st.topic;crowdWarn();
   $('rs').textContent=`${MODEBN[st.mode]} · ${st.n}টা প্রম্পট · ${ntCount?`${ntCount}টায় টপিকের নাম আছে, ${st.n-ntCount}টায় নেই`:'কোনোটায় লেখা নেই'}`;
@@ -931,10 +981,10 @@ function goGen(topic,mode){if(topic){pick(topic)}if(mode){st.mode=mode;renderMod
 const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'image';
 
 /* ---------- routing ---------- */
-const PAGES=['gen','board','mycat','images','plan','check','platforms','tools','export','series','track','video'];
+const PAGES=['today','gen','board','mycat','images','plan','check','platforms','tools','export','series','track','video'];
 const RENDER={};
 function route(){
-  let h=(location.hash||'#gen').slice(1);if(!PAGES.includes(h))h='gen';
+  let h=(location.hash||'#today').slice(1);if(!PAGES.includes(h))h='today';
   document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='p-'+h);document.body.classList.toggle('on-gen',h==='gen');
   document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.p===h?'page':'false'));
   if(RENDER[h])RENDER[h]();
@@ -1265,7 +1315,7 @@ $('itxt').addEventListener('change',()=>{st.itxt=$('itxt').value;save();make()})
 $('use').addEventListener('change',()=>{st.use=$('use').value;const u=USE[st.use];if(u&&st.useMode!=='off'){st.ar=u.ar;$('ar').value=u.ar;if(u.place==='auto')st.placeMode='off';else{st.place=u.place;st.placeMode='fix'}}save();renderTri();make()});
 $('ar').addEventListener('change',drawLp);
 
-const PKEYS=['mode','n','tool','ar','lay','itxt','txtMode','use','useMode','place','placeMode','ab'];
+const PKEYS=['mode','n','tool','ar','lay','itxt','txtMode','use','useMode','place','placeMode','ab','vary'];
 const BUILTIN=[
  {name:'ক্লিন',s:{useMode:'off',placeMode:'off',txtMode:'off',ab:false}},
  {name:'ব্যানার প্যাক',s:{useMode:'fix',use:'hero',placeMode:'fix',place:'lr',txtMode:'fix',itxt:'0',ar:'16:9'}},
@@ -1597,6 +1647,199 @@ const SKN={neon:'নিয়ন গ্লাস',sunset:'সানসেট',fr
 function setSkin(v){if(!SKN[v])v='neon';document.documentElement.dataset.skin=v;LS.set('sps-skin',v);document.querySelectorAll('#skins .sk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===v));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKC[v]}
 $('skins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b)setSkin(b.dataset.skin)});
 setSkin(LS.get('sps-skin','neon'));
+/* ================= v8: variation matrix ================= */
+const VPAL=['teal and coral','navy blue and warm gold','emerald green and cream','violet and soft pink','charcoal and neon lime','terracotta and sage green','cobalt blue and white','sunset orange and magenta','black and metallic gold','pastel mint and lavender'];
+const VUSE=['website hero banner','social media post','presentation slide background','greeting card','product packaging','blog article header','mobile app onboarding screen','printed poster','email newsletter header','corporate report cover'];
+const VVIEW=['eye-level side view','gentle high-angle view','low-angle view looking slightly up','over-the-shoulder view','close-up crop on the hands and the hologram','wide shot with generous surroundings','three-quarter view from the left','three-quarter view from the right','view from behind the desk with a soft blurred foreground','straight-on frontal view of the hologram'];
+const VCOMP=['centered symmetrical arrangement','dynamic diagonal arrangement','one bold element with lots of negative space','dense layered cluster in one corner','circular wreath-like arrangement','loosely scattered arrangement','top-down flat lay','close-up macro detail','low arrangement along the bottom edge','asymmetric cluster balanced by a small accent'];
+const VMED=['crisp flat vector look','soft gouache brush style','layered paper-cut style','fine ink line with flat color fills','soft 3D clay render','glossy 3D render','minimal geometric style','smooth gradient mesh style','embossed relief style','clean semi-realistic digital painting'];
+function vIdx(i,k){const b=(st.seed||1)%10;return(b+k*i+Math.floor(i/10)*(k===1?0:1))%10}
+function vary(p,i,mode,hasU){
+  if(!st.vary||mode==='icon')return p;
+  const S=SER(),palOk=!S&&!RULES.on.warm&&!RULES.on.cool,pal=VPAL[vIdx(i,3)],use=VUSE[vIdx(i,7)];
+  if(mode==='gen'){
+    const comp=VCOMP[vIdx(i,1)],med=VMED[vIdx(i,1)];
+    if(/Composition: [^.]*\./.test(p)&&!S)p=p.replace(/Composition: [^.]*\./,`Composition: ${comp}.`);else if(!S)p+=` Rendering style: ${med}.`;
+    if(palOk)p=/Color palette: [^.]*\./.test(p)?p.replace(/Color palette: [^.]*\./,`Color palette: ${pal}.`):p+` Color palette: ${pal}.`;
+  }else{
+    p+=` Camera: ${VVIEW[vIdx(i,1)]}.`;if(palOk)p+=` Background accent colors: ${pal}.`;
+  }
+  if(!hasU)p+=` Designed to work as a ${use}.`;
+  return p;
+}
+const _genOne8=genOne;
+genOne=function(){_genOne8();if(st.vary&&st.mode!=='icon')out.forEach((o,i)=>o.tags.push(['vr','ভিন্ন #'+(i+1)+': '+(st.mode==='gen'?'কম্পোজিশন':'ভিউ')+(SER()?'':', রঙ')+', ব্যবহার']))};
+
+/* ================= v8: portfolio memory ================= */
+let HASH=LS.get('sps-hashes',[]);
+const hex=b=>{let s='';for(let i=0;i<64;i+=4)s+=((b[i]<<3)|(b[i+1]<<2)|(b[i+2]<<1)|b[i+3]).toString(16);return s};
+const unhex=h=>{const b=[];for(const c of h){const v=parseInt(c,16);b.push(v>>3&1,v>>2&1,v>>1&1,v&1)}return b};
+function hdist(a,b){let d=0;for(let k=0;k<64;k++)if(a[k]!==b[k])d++;return d}
+function pfMatch(bits){let best=null;for(const e of HASH){const d=hdist(bits,e.b||(e.b=unhex(e.h)));if(d<=8&&(!best||d<best.d))best={d,e}}return best}
+async function hashOnly(file){const url=URL.createObjectURL(file),img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');c.width=9;c.height=8;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,9,8);URL.revokeObjectURL(url);const d=x.getImageData(0,0,9,8).data,b=[];for(let y=0;y<8;y++)for(let i=0;i<8;i++){const a=(y*9+i)*4,q=(y*9+i+1)*4;b.push((d[a]+d[a+1]+d[a+2])>(d[q]+d[q+1]+d[q+2])?1:0)}return b}
+function pfAdd(list){let n=0;for(const x of list){const h=hex(x.bits);if(!HASH.some(e=>e.h===h)){HASH.push({h,n:x.name,d:today()});n++}}LS.set('sps-hashes',HASH.map(({h,n,d})=>({h,n,d})));return n}
+function renderPf(){$('pfInfo').textContent=HASH.length?`পোর্টফোলিও মেমোরিতে ${HASH.length}টা ছবির ছাপ আছে। নতুন ছবি এগুলোর কোনোটার মতো হলে সতর্ক করবে।`:'পোর্টফোলিও মেমোরি খালি। আগে জমা দেওয়া ছবিগুলো একবার যোগ করে নিন।'}
+$('pfAddBatch').addEventListener('click',()=>{if(!IMG.length){$('pfMsg').textContent='আগে উপরে ছবি যোগ করুন।';return}const n=pfAdd(IMG.map(m=>({bits:m.hash,name:m.file.name})));$('pfMsg').textContent=`${n}টা নতুন ছাপ যোগ হলো।`;renderPf();renderImages()});
+$('pfOld').addEventListener('change',async e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.type));e.target.value='';if(!fs.length)return;const L=[];let k=0;
+  for(const f of fs){k++;if(k%10===0)$('pfMsg').textContent=`${k}/${fs.length} পড়া হচ্ছে…`;try{L.push({bits:await hashOnly(f),name:f.name})}catch(x){}}
+  const n=pfAdd(L);$('pfMsg').textContent=`${fs.length}টা পুরোনো ছবি পড়া হলো, ${n}টা নতুন ছাপ যোগ হলো। ছবিগুলো কোথাও আপলোড হয়নি।`;renderPf();renderImages()});
+$('pfClear').addEventListener('click',()=>{if(!confirm('পোর্টফোলিও মেমোরি মুছবেন?'))return;HASH=[];LS.set('sps-hashes',[]);renderPf();renderImages()});
+
+/* ================= v8: image options, ready score, resize ================= */
+let IMO=Object.assign({resize:true,jpg:true,pick:'notred'},LS.get('sps-imopt',{}));
+function syncImo(){$('imResize').checked=IMO.resize;$('imJpg').checked=IMO.jpg;$('imPick').value=IMO.pick}
+['imResize','imJpg','imPick'].forEach(id=>$(id).addEventListener('change',()=>{IMO={resize:$('imResize').checked,jpg:$('imJpg').checked,pick:$('imPick').value};LS.set('sps-imopt',IMO);renderImages()}));
+const _imgRows8=imgRows;
+imgRows=function(){return _imgRows8().map(r=>{const m=r.m;
+  if(IMO.jpg&&!m.jpeg){r.warn=r.warn.filter(w=>w!=='JPEG নয়');r.info.push('ZIP-এ JPEG বানানো হবে');if(r.name)r.name=r.name.replace(/\.[a-z0-9]+$/,'.jpg')}
+  if(IMO.resize&&m.mp>8.5){r.warn=r.warn.filter(w=>!/৮MP-এর বেশি/.test(w));r.info.push(`ZIP-এ ৮MP-তে নামানো হবে (এখন ${m.mp.toFixed(1)}MP)`)}
+  const pm=pfMatch(m.hash);if(pm)r.warn.push(`আগে জমা দেওয়া "${pm.e.n}" (${pm.e.d})-এর মতো`);
+  if(m.review&&m.review.bad.length)r.bad.push(`জুম রিভিউ: ${m.review.bad.length}টা টুকরোয় সমস্যা`);
+  r.ready=r.bad.length?'red':(!r.warn.length&&m.review&&m.review.done)?'green':'yellow';
+  r.why=r.bad.length?'সমস্যা ঠিক না করে জমা দেবেন না':r.warn.length?'সতর্কতাগুলো দেখে নিন':(m.review&&m.review.done)?'জমা দেওয়ার জন্য তৈরি':'100% জুম রিভিউ বাকি';
+  return r})};
+const RDOT={green:['🟢','তৈরি'],yellow:['🟡','দেখে নিন'],red:['🔴','সমস্যা']};
+const _renderImages8=renderImages;
+renderImages=function(){
+  _renderImages8();if(!IMG.length)return;
+  const R=imgRows(),c={green:0,yellow:0,red:0};R.forEach(r=>c[r.ready]++);
+  $('imSum').innerHTML=`<span class="st now">🟢 তৈরি ${c.green}টা</span> <span class="st last">🟡 দেখে নিন ${c.yellow}টা</span> <span class="st late">🔴 সমস্যা ${c.red}টা</span> · ZIP-এ যাবে ${R.filter(zipOk).filter(r=>r.o).length}টা`;
+  const tr=$('imTbl').querySelectorAll('tbody tr'),hd=$('imTbl').querySelector('thead tr');
+  hd.insertAdjacentHTML('afterbegin','<th>রেডি</th>');
+  R.forEach((r,i)=>{const row=tr[i];if(!row)return;row.insertAdjacentHTML('afterbegin',`<td data-l="রেডি"><span class="rdot ${r.ready}" title="${r.why}">${RDOT[r.ready][0]} ${RDOT[r.ready][1]}</span><div class="meta2">${r.why}</div></td>`);
+    const act=row.lastElementChild;act.insertAdjacentHTML('afterbegin',`<button class="btn sm" data-zm="${i}">🔍 জুম রিভিউ</button><button class="btn sm" data-mk="${i}">মকআপ</button>`)});
+};
+RENDER.images=()=>{syncImo();renderPf();renderImages()};
+function zipOk(r){return IMO.pick==='all'?true:IMO.pick==='green'?r.ready==='green':r.ready!=='red'}
+async function fitJpeg(m,toMp){
+  const img=new Image();img.src=m.url;await img.decode();let w=m.w,h=m.h;
+  if(toMp&&m.mp>toMp){const k=Math.sqrt(toMp*1e6/(w*h));w=Math.round(w*k);h=Math.round(h*k)}
+  let src=img,sw=m.w,sh2=m.h;
+  while(sw/2>=w*1.01){const c=document.createElement('canvas');c.width=Math.round(sw/2);c.height=Math.round(sh2/2);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c;sw=c.width;sh2=c.height}
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));const hd=new TextDecoder('latin1').decode(new Uint8Array(await b.slice(0,4096).arrayBuffer()));return hd.includes('ICC_PROFILE')?b:withSrgb(b);
+}
+const _zipBtn=$('imZip');_zipBtn.replaceWith(_zipBtn.cloneNode(true));
+$('imZip').addEventListener('click',async()=>{
+  if(!IMG.length){$('imMsg').textContent='আগে ছবি যোগ করুন।';return}
+  const all=imgRows(),R=all.filter(r=>r.o&&zipOk(r));
+  if(!all.some(r=>r.o)){$('imMsg').textContent='জেনারেটরে আগে প্রম্পট বানান, তারপর ছবি মেলান।';return}
+  if(!R.length){$('imMsg').textContent=IMO.pick==='green'?'কোনো ছবি এখনো 🟢 হয়নি। জুম রিভিউ শেষ করুন, অথবা "ZIP-এ যাবে" বদলান।':'ZIP-এ দেওয়ার মতো ছবি নেই, 🔴 সমস্যাগুলো ঠিক করুন।';return}
+  const files=[];let k=0;
+  for(const r of R){k++;$('imMsg').textContent=`ZIP তৈরি হচ্ছে… ${k}/${R.length}`;const m=r.m;let data;
+    try{if((IMO.resize&&m.mp>8.5)||(IMO.jpg&&!m.jpeg))data=await fitJpeg(m,IMO.resize?8:0);else data=(m.jpeg&&!m.icc&&!m.other)?await withSrgb(m.file):m.file}catch(e){data=m.file}
+    files.push({name:r.name,data})}
+  const z=await makeZip([...files,{name:'adobe-stock-metadata.csv',data:'﻿'+imgCsv(R)}]);
+  let framed=true;try{framed=window.self!==window.top}catch(e){}
+  if(framed){$('imMsg').textContent='এখানে ডাউনলোড বন্ধ। ইনস্টল করা অ্যাপে ZIP ডাউনলোড হবে। এখন "CSV কপি" ব্যবহার করুন।';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=`${slug(clean(st.multi?'batch':st.topic))}-renamed-${today()}.zip`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  const skipped=all.filter(r=>r.o).length-R.length;
+  $('imMsg').textContent=`ZIP ডাউনলোড হয়েছে: ${R.length}টা ছবি + CSV (${(z.size/1e6).toFixed(1)}MB)।${skipped?` ${skipped}টা বাদ গেছে (রেডি নয়)।`:''} জমা দেওয়ার পর "এই ব্যাচ পোর্টফোলিওতে যোগ" চাপুন।`;
+});
+
+/* ================= v8: 100% zoom review ================= */
+let ZM=null;
+async function zmOpen(i){
+  const m=IMG[i];if(!m)return;const vw=Math.max(200,Math.min(900,window.innerWidth-48)),vh=Math.max(180,Math.min(560,window.innerHeight-300));
+  const cols=Math.max(1,Math.ceil(m.w/vw)),rows=Math.max(1,Math.ceil(m.h/vh)),tw=Math.min(vw,m.w),th=Math.min(vh,m.h);
+  const img=new Image();img.src=m.url;await img.decode();
+  const sc=Math.min(1,600/m.w),cw=Math.max(1,Math.round(m.w*sc)),ch=Math.max(1,Math.round(m.h*sc)),c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,cw,ch);const d=x.getImageData(0,0,cw,ch).data;
+  const T=[];for(let ry=0;ry<rows;ry++)for(let cx=0;cx<cols;cx++){const px=cols>1?Math.round(cx*(m.w-tw)/(cols-1)):0,py=rows>1?Math.round(ry*(m.h-th)/(rows-1)):0;
+    const L=(xx,yy)=>{const k=(yy*cw+xx)*4;return .299*d[k]+.587*d[k+1]+.114*d[k+2]};let e=0,n=0;
+    for(let yy=Math.floor(py*sc);yy<Math.min(ch-1,(py+th)*sc);yy++)for(let xx=Math.floor(px*sc);xx<Math.min(cw-1,(px+tw)*sc);xx++){const v=L(xx,yy);e+=Math.abs(L(xx+1,yy)-v)+Math.abs(L(xx,yy+1)-v);n++}
+    T.push({x:px,y:py,st:n&&e/n<1.2?'empty':''})}
+  const prev=m.review&&m.review.tiles&&m.review.tiles.length===T.length?m.review.tiles:null;if(prev)T.forEach((t,k)=>{if(prev[k])t.st=prev[k]});
+  ZM={i,m,T,cols,tw,th,cur:0};zmNext(0);$('zm').hidden=false;zmDraw();$('zmOk').focus();
+}
+function zmNext(from){if(!ZM)return;const k=ZM.T.findIndex((t,j)=>j>=from&&!t.st);ZM.cur=k<0?Math.max(0,Math.min(from,ZM.T.length-1)):k}
+function zmDraw(){if(!ZM)return;const{m,T,cols,tw,th,cur}=ZM,t=T[cur],todo=T.filter(t=>!t.st).length,bad=T.filter(t=>t.st==='bad').length,emp=T.filter(t=>t.st==='empty').length;
+  $('zmT').textContent=m.file.name;$('zmP').textContent=`টুকরো ${cur+1}/${T.length} · বাকি ${todo}টা · সমস্যা ${bad}টা · ফাঁকা বাদ ${emp}টা`;
+  const v=$('zmV');v.style.width=tw+'px';v.style.height=th+'px';const im=$('zmI');im.src=m.url;im.style.width=m.w+'px';im.style.height=m.h+'px';im.style.transform=`translate(${-t.x}px,${-t.y}px)`;
+  $('zmMap').style.gridTemplateColumns=`repeat(${cols},1fr)`;$('zmMap').innerHTML=T.map((t,k)=>`<button class="zt ${t.st||'todo'}${k===cur?' cur':''}" data-zt="${k}" aria-label="টুকরো ${k+1}"></button>`).join('');
+  $('zmDone').hidden=!!todo;
+}
+function zmMark(s){if(!ZM)return;ZM.T[ZM.cur].st=s;zmSave();const n=ZM.T.findIndex((t,j)=>j>ZM.cur&&!t.st);if(n>=0)ZM.cur=n;else{const a=ZM.T.findIndex(t=>!t.st);if(a>=0)ZM.cur=a}zmDraw()}
+function zmSave(){const{m,T}=ZM;m.review={tiles:T.map(t=>t.st),bad:T.map((t,k)=>t.st==='bad'?k:-1).filter(k=>k>=0),done:!T.some(t=>!t.st)}}
+function zmClose(){if(!ZM)return;zmSave();ZM=null;$('zm').hidden=true;renderImages()}
+$('zmOk').addEventListener('click',()=>zmMark('ok'));$('zmBad').addEventListener('click',()=>zmMark('bad'));
+$('zmPrev').addEventListener('click',()=>{if(ZM&&ZM.cur>0){ZM.cur--;zmDraw()}});
+$('zmX').addEventListener('click',zmClose);$('zmDone').addEventListener('click',zmClose);
+$('zm').addEventListener('click',e=>{if(e.target.id==='zm')zmClose()});
+$('zmMap').addEventListener('click',e=>{const b=e.target.closest('[data-zt]');if(!b||!ZM)return;ZM.cur=+b.dataset.zt;if(ZM.T[ZM.cur].st==='empty')ZM.T[ZM.cur].st='';zmDraw()});
+document.addEventListener('keydown',e=>{if(!ZM)return;const k=e.key.toLowerCase();if(k==='escape'){e.preventDefault();zmClose()}else if(k==='arrowright'||k==='enter'){e.preventDefault();zmMark('ok')}else if(k==='x'||k==='delete'){e.preventDefault();zmMark('bad')}else if(k==='arrowleft'){e.preventDefault();if(ZM.cur>0){ZM.cur--;zmDraw()}}});
+
+/* ================= v8: mockups ================= */
+let MK={i:0,kind:'laptop'};
+const MKK=[['laptop','ল্যাপটপ'],['phone','ফোন'],['poster','দেয়ালে পোস্টার'],['social','সোশ্যাল পোস্ট'],['collage','প্রচারের কোলাজ']];
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function cover(x,img,X,Y,W,H){const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),sw=W/s,sh2=H/s;x.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh2)/2,sw,sh2,X,Y,W,H)}
+async function loadImg(u){const i=new Image();i.src=u;await i.decode();return i}
+async function mkDraw(){
+  const m=IMG[MK.i];if(!m)return;const img=await loadImg(m.url),txt=$('mkTxt').value.trim();
+  const sz={laptop:[1600,1000],phone:[1200,1200],poster:[1400,1000],social:[1080,1080],collage:[1200,630]}[MK.kind],c=document.createElement('canvas');c.width=sz[0];c.height=sz[1];const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  const bg=x.createLinearGradient(0,0,sz[0],sz[1]);bg.addColorStop(0,'#eef2f7');bg.addColorStop(1,'#d9e1ec');x.fillStyle=bg;x.fillRect(0,0,sz[0],sz[1]);
+  const shadow=(b,oy)=>{x.shadowColor=`rgba(15,25,45,${b})`;x.shadowBlur=60;x.shadowOffsetY=oy||24};const noSh=()=>{x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0};
+  if(MK.kind==='laptop'){const W=1120,H=700,X=(1600-W)/2,Y=110;shadow(.25);x.fillStyle='#1d222b';rr(x,X-28,Y-28,W+56,H+56,26);x.fill();noSh();cover(x,img,X,Y,W,H);
+    x.fillStyle='#c9cfd8';x.beginPath();x.moveTo(X-120,Y+H+28);x.lineTo(X+W+120,Y+H+28);x.lineTo(X+W+60,Y+H+70);x.lineTo(X-60,Y+H+70);x.closePath();x.fill();x.fillStyle='#aeb6c2';rr(x,800-90,Y+H+28,180,14,7);x.fill()}
+  if(MK.kind==='phone'){const W=500,H=1000,X=350,Y=100;shadow(.3);x.fillStyle='#14171c';rr(x,X,Y,W,H,70);x.fill();noSh();x.save();rr(x,X+22,Y+22,W-44,H-44,52);x.clip();cover(x,img,X+22,Y+22,W-44,H-44);x.restore();x.fillStyle='#14171c';rr(x,X+W/2-60,Y+40,120,30,15);x.fill()}
+  if(MK.kind==='poster'){x.fillStyle='#e9e4dc';x.fillRect(0,0,1400,1000);x.fillStyle='#d8d0c4';x.fillRect(0,820,1400,180);const r=img.naturalWidth/img.naturalHeight,H=r>=1?480:620,W=Math.round(H*r),X=(1400-W)/2-30,Y=130;
+    shadow(.28,18);x.fillStyle='#2b2b2b';x.fillRect(X-40,Y-40,W+80,H+80);noSh();x.fillStyle='#fff';x.fillRect(X-26,Y-26,W+52,H+52);x.drawImage(img,X,Y,W,H)}
+  if(MK.kind==='social'){shadow(.18,14);x.fillStyle='#fff';rr(x,90,90,900,900,28);x.fill();noSh();x.save();rr(x,90,90,900,txt?760:900,28);x.clip();cover(x,img,90,90,900,txt?760:900);x.restore();
+    if(txt){x.fillStyle='#1b2430';x.font='600 44px system-ui,sans-serif';x.textAlign='center';x.fillText(txt.slice(0,40),540,905,820)}}
+  if(MK.kind==='collage'){const L=IMG.slice(0,4),ims=await Promise.all(L.map(q=>loadImg(q.url)));x.fillStyle='#10131a';x.fillRect(0,0,1200,630);const g=12,top=txt?90:g;
+    const cells=ims.length===1?[[g,top,1200-2*g,630-top-g]]:ims.length===2?[[g,top,588-g,630-top-g],[600+g/2,top,588-g,630-top-g]]:ims.length===3?[[g,top,700,630-top-g],[724,top,1200-724-g,(630-top-g*2)/2],[724,top+(630-top-g*2)/2+g,1200-724-g,(630-top-g*2)/2]]:[[g,top,588-g,(630-top-g*2)/2],[600+g/2,top,588-g,(630-top-g*2)/2],[g,top+(630-top-g*2)/2+g,588-g,(630-top-g*2)/2],[600+g/2,top+(630-top-g*2)/2+g,588-g,(630-top-g*2)/2]];
+    ims.forEach((im,k)=>{const[X,Y,W,H]=cells[k];x.save();rr(x,X,Y,W,H,14);x.clip();cover(x,im,X,Y,W,H);x.restore()});
+    if(txt){x.fillStyle='#fff';x.font='700 44px system-ui,sans-serif';x.textAlign='center';x.fillText(txt.slice(0,48),600,62,1120)}}
+  MK.c=c;$('mkOut').src=c.toDataURL('image/jpeg',.9);
+}
+function mkOpen(i){MK.i=i;$('mk').hidden=false;$('mkKinds').innerHTML=MKK.map(k=>`<button class="chip" data-mkk="${k[0]}" aria-pressed="${MK.kind===k[0]}">${k[1]}</button>`).join('');$('mkMsg').textContent=MK.kind==='collage'?'প্রথম ৪টা ছবি দিয়ে ফেসবুক প্রচারের ছবি (1200×630)।':'';mkDraw()}
+$('mkKinds').addEventListener('click',e=>{const b=e.target.closest('[data-mkk]');if(!b)return;MK.kind=b.dataset.mkk;mkOpen(MK.i)});
+$('mkTxt').addEventListener('change',mkDraw);
+$('mkX').addEventListener('click',()=>{$('mk').hidden=true});$('mk').addEventListener('click',e=>{if(e.target.id==='mk')$('mk').hidden=true});
+$('mkDl').addEventListener('click',()=>{if(!MK.c)return;MK.c.toBlob(b=>{const ok=dl(`mockup-${MK.kind}-${today()}.jpg`,b,'image/jpeg');$('mkMsg').textContent=ok?'ডাউনলোড হয়েছে। এটা শুধু প্রচারের জন্য, Adobe-এ জমা দেবেন না।':'এখানে ডাউনলোড বন্ধ। ছবিতে রাইট-ক্লিক বা লং-প্রেস করে সেভ করুন।'},'image/jpeg',.9)});
+$('imTbl').addEventListener('click',e=>{const z=e.target.closest('[data-zm]'),k=e.target.closest('[data-mk]');if(z)zmOpen(+z.dataset.zm);if(k)mkOpen(+k.dataset.mk)});
+
+/* ================= v8: full backup ================= */
+function bkData(){const keys={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sps-')&&k!=='sps-bkdate')keys[k]=localStorage.getItem(k)}return{app:'stock-prompt-studio',v:3,date:new Date().toISOString(),keys}}
+function bkRestore(text){const d=JSON.parse(text);let keys=d.keys;
+  if(!keys){keys={};const M={track:'sps-track',series:'sps-series',checklist:'sps-ck',my:'sps-my',fav:'sps-fav',used:'sps-used',presets:'sps-presets',rules:'sps-rules',board:'sps-board',settings:'sps-v2'};for(const k in M)if(d[k]!==undefined)keys[M[k]]=JSON.stringify(d[k])}
+  const n=Object.keys(keys).length;if(!n)throw new Error('empty');for(const k in keys)if(k.startsWith('sps-'))localStorage.setItem(k,keys[k]);return n}
+function bkMark(){LS.set('sps-bkdate',today())}
+function bkDo(msgEl){const ok=dl('stock-prompt-studio-backup-'+today()+'.json',JSON.stringify(bkData()),'application/json');if(ok)bkMark();$(msgEl).textContent=ok?'পুরো ব্যাকআপ ডাউনলোড হয়েছে। ফাইলটা Google Drive বা পেনড্রাইভে রেখে দিন।':'এখানে ডাউনলোড বন্ধ। "ব্যাকআপ কপি" চেপে লেখাটা কোথাও সেভ করে রাখুন।';renderToday8&&$('p-today')&&!$('p-today').hidden&&renderToday8()}
+function bkFile(f,msgEl){const r=new FileReader();r.onload=()=>{try{const n=bkRestore(r.result);$(msgEl).textContent=`রিস্টোর হয়েছে (${n}টা অংশ)। অ্যাপ নতুন করে চালু হচ্ছে…`;setTimeout(()=>location.reload(),900)}catch(x){$(msgEl).textContent='ফাইলটা পড়া গেল না, ঠিক ব্যাকআপ ফাইল কিনা দেখুন।'}};r.readAsText(f)}
+for(const [b,rs,msg] of [['tkBackup','tkRestore','tkMsg']]){const o=$(b);o.replaceWith(o.cloneNode(true));$(b).addEventListener('click',()=>bkDo(msg));const q=$(rs);q.replaceWith(q.cloneNode(true));$(rs).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)bkFile(f,msg)})}
+
+/* ================= v8: today page ================= */
+function renderToday8(){
+  const done=BD.log[today()]||0,t=Math.max(1,+BD.target||20),pct=Math.min(100,Math.round(done/t*100));
+  const acc=TK.filter(x=>['accepted','sold'].includes(x.status)).length,rej=TK.filter(x=>x.status==='rejected').length,wait=TK.filter(x=>x.status==='submitted').length;
+  const h=new Date().getHours(),greet=h<12?'শুভ সকাল':h<17?'শুভ দুপুর':'শুভ সন্ধ্যা';
+  $('tdHead').textContent=`${greet}! আজ ${fmtD(new Date())}`;
+  $('tdStats').innerHTML=`<div class="stat"><span>আজ জমা</span><b>${done}/${t}</b><div class="bt" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div class="stat"><span>টানা কাজ</span><b>${streak()} দিন</b></div><div class="stat"><span>অ্যাকসেপ্ট রেট</span><b>${acc+rej?Math.round(acc/(acc+rej)*100)+'%':'—'}</b></div><div class="stat"><span>রিভিউতে আছে</span><b>${wait}</b></div><div class="stat"><span>ঠিক করার মতো রিজেক্ট</span><b>${rej}</b></div>`;
+  const ev=events().filter(e=>['now','last'].includes(evStatus(e)[0])).slice(0,4);
+  $('tdMake').innerHTML=(ev.length?ev.map(e=>`<div class="ev ${evStatus(e)[0]}"><div><b>${esc(e.bn)}</b><div class="meta2">${esc(e.topic)} · আপলোডের শেষ সময় ${fmtD(new Date(e.d-e.lead*864e5))}</div></div><button class="btn sm" data-tg="${esc(e.topic)}">প্রম্পট বানাও</button></div>`).join(''):'<p class="hint">এই মুহূর্তে কোনো উৎসবের আপলোডের সময় চলছে না।</p>')+`<p class="hint" style="margin-top:8px"><a href="#plan">পুরো প্ল্যান আর সবসময় চাহিদার টপিক দেখুন →</a></p>`;
+  const g={};TK.filter(x=>x.status==='rejected').forEach(x=>{const o=g[x.topic]||(g[x.topic]={n:0,r:{}});o.n++;const k=x.reason||'other';o.r[k]=(o.r[k]||0)+1});
+  const fx=Object.entries(g).sort((a,b)=>b[1].n-a[1].n).slice(0,5);
+  $('tdFix').innerHTML=fx.length?fx.map(([tp,o])=>{const rs=Object.entries(o.r).sort((a,b)=>b[1]-a[1])[0][0];return `<div class="ev last"><div><b>${esc(tp)}</b> <span class="meta2">${o.n}টা রিজেক্ট · ${(RSN.find(r=>r[0]===rs)||RSN[7])[1]}</span><div class="meta2">${esc(FIX[rs]||FIX.other)}</div></div><button class="btn sm" data-tf="${esc(tp)}" data-rs="${rs}">নতুন করে বানাও</button></div>`}).join(''):'<p class="hint">ট্র্যাকারে কোনো রিজেক্ট নেই। রিজেক্ট হলে ট্র্যাকারে অবস্থা আর কারণ দিন, এখানে ঠিক করার পরামর্শ আসবে।</p>';
+  const run=BD.cards.filter(c=>c.col>0&&c.col<5);
+  $('tdRun').innerHTML=run.length?run.map(c=>`<div class="ev soon"><div><b>${esc(c.topic)}</b><div class="meta2">${c.count}টা · এখন: ${COLS[c.col]}</div></div><a class="btn sm" href="#board">বোর্ডে দেখুন</a></div>`).join(''):'<p class="hint">কোনো ব্যাচ চলছে না। জেনারেটরে প্রম্পট বানিয়ে "কাজের বোর্ড"-এ যোগ করুন।</p>';
+  const last=LS.get('sps-bkdate',''),days=last?Math.floor((new Date(today())-new Date(last))/864e5):null;
+  $('tdBk').innerHTML=last?(days>=7?`<div class="sc warn">শেষ ব্যাকআপ ${days} দিন আগে (${esc(last)})। এখনই নিন।</div>`:`<div class="sc ok">✓ শেষ ব্যাকআপ: ${days===0?'আজ':days+' দিন আগে'}</div>`):'<div class="sc warn">এখনো কোনো ব্যাকআপ নেওয়া হয়নি। ব্রাউজার পরিষ্কার করলে সব ডেটা মুছে যেতে পারে।</div>';
+}
+RENDER.today=renderToday8;
+$('tdMake').addEventListener('click',e=>{const b=e.target.closest('[data-tg]');if(b)goGen(b.dataset.tg)});
+$('tdFix').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b)return;const rs=b.dataset.rs;
+  if(rs==='similar'){RULES.on.unique=true;st.vary=true}if(rs==='quality'){RULES.on.hands=true;RULES.on.cleanbg=true}LS.set('sps-rules',RULES);renderRules();$('vary').checked=!!st.vary;save();goGen(b.dataset.tf)});
+$('tdBkBtn').addEventListener('click',()=>bkDo('tdMsg'));
+$('tdBkCopy').addEventListener('click',e=>{copy(JSON.stringify(bkData()),e.currentTarget);bkMark();$('tdMsg').textContent='ব্যাকআপ কপি হয়েছে। Google Keep, নোট বা ইমেইলে পেস্ট করে রাখুন।';setTimeout(renderToday8,300)});
+$('tdRestore').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)bkFile(f,'tdMsg')});
+$('tdPasteGo').addEventListener('click',()=>{const t=$('tdPaste').value.trim();if(!t)return;try{const n=bkRestore(t);$('tdMsg').textContent=`রিস্টোর হয়েছে (${n}টা অংশ)। অ্যাপ নতুন করে চালু হচ্ছে…`;setTimeout(()=>location.reload(),900)}catch(x){$('tdMsg').textContent='লেখাটা ঠিক ব্যাকআপ নয়। পুরোটা কপি করে আবার পেস্ট করুন।'}});
+
+/* ================= v8: vary toggle + crowd button ================= */
+$('vary').checked=!!st.vary;
+$('vary').addEventListener('change',()=>{st.vary=$('vary').checked;save();make()});
+document.addEventListener('click',e=>{if(e.target.id!=='crowdOn')return;st.vary=true;$('vary').checked=true;save()},true);
+
 renderMode();renderTri();renderPresets();renderRules();renderQueue();renderSec();renderCats();renderTopics();renderHist();make();
 serBar();route();
 }
